@@ -1,0 +1,35 @@
+# Roadmap
+
+Delivery log for the portfolio. Each line is one pull request against `main`.
+
+## Done
+
+- [x] **#1** `chore: initialize repository` — ignore rules and README baseline
+- [x] **#2** `chore: scaffold Vite + React + TypeScript foundation` — build setup and strict tsconfig
+- [x] **#3** `chore(tooling): set up ESLint, Prettier and Vitest`
+- [x] **#4** `feat(design-system): add editorial theme tokens and base styles`
+- [x] **#5** `feat(types): add domain models for the portfolio data layer`
+- [x] **#6** `feat(data): add profile, projects and work experience from CV`
+- [x] **#7** `feat(skills): add technology experience engine`
+- [x] **#8** `test(skills): cover experience engine edge cases`
+- [x] **#9** `feat(layout): add app shell, routing and UI primitives`
+- [x] **#10** `feat(home): build home page sections`
+- [x] **#11** `feat(skills): build skills page with experience visualisations`
+- [x] **#12** `refactor: write all content, UI copy and comments in English`
+- [x] **#13** `feat(a11y,seo): add metadata, favicon, sitemap and an accessibility pass`
+- [x] **#14** `docs: add README and project roadmap`
+
+## Next steps
+
+- [ ] Run `npm install` and `npm run build`, then fix anything the full
+      type-check surfaces (the project was authored without a local
+      `node_modules`).
+- [ ] Review both pages in a browser at 390px, 768px, 1280px and 1920px.
+- [ ] Fill in the pending data listed in the README (LinkedIn, store links,
+      certificate URLs, missing project stacks).
+- [ ] Replace the inherited employer periods with real project dates where they
+      are known, and switch those entries to `precision: 'exact'`.
+- [ ] Set `VITE_SITE_URL` to the production origin and deploy.
+- [ ] Optional: self-host Fraunces and Inter as subset woff2 files to drop the
+      Google Fonts request.
+- [ ] Optional: add a dark colour scheme on top of the existing tokens.
