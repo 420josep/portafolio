@@ -42,7 +42,8 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/*.config.{ts,js}', 'src/test/**/*.ts'],
+    // Build helpers and config files live outside the typed projects.
+    files: ['**/*.config.{ts,js}', 'scripts/**/*.mjs', 'src/test/**/*.ts'],
     extends: [tseslint.configs.disableTypeChecked],
   },
   prettierConfig,
