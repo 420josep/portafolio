@@ -1,4 +1,4 @@
-import type { PeriodPrecision, YearMonth } from './common';
+import type { MonthInterval, PeriodPrecision, YearMonth } from './common';
 
 export type TechnologyCategoryId =
   | 'languages'
@@ -96,6 +96,8 @@ export interface TechnologyExperience {
   readonly effortMonths: number;
   readonly firstUse: YearMonth | null;
   readonly lastUse: YearMonth | null;
+  /** Tramos de uso ya unidos, para dibujar la evolución con sus huecos reales. */
+  readonly intervals: readonly MonthInterval[];
   readonly projectCount: number;
   readonly projectIds: readonly string[];
   /** `approximate` si algún periodo asociado es aproximado. */

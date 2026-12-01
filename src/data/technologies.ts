@@ -137,6 +137,21 @@ export const DECLARED_TECHNOLOGIES: readonly TechnologyId[] = [
   'scrum',
 ];
 
+/**
+ * Especialización principal según el CV. Es una declaración del documento, no
+ * un cálculo: se muestra junto a las cifras medidas, nunca en su lugar.
+ */
+export const PRIMARY_SPECIALIZATION: readonly TechnologyId[] = [
+  'react',
+  'react-native',
+  'typescript',
+  'javascript',
+  'expo',
+  'frontend-architecture',
+  'cross-platform-mobile',
+  'design-systems',
+];
+
 export function getTechnologyCategory(id: TechnologyCategoryId): TechnologyCategory {
   const category = TECHNOLOGY_CATEGORIES.find((item) => item.id === id);
 
