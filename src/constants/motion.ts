@@ -9,10 +9,11 @@ export const DURATION = {
   slow: 0.7,
 } as const;
 
-export const EASE = {
-  editorial: [0.22, 1, 0.36, 1],
-  exit: [0.4, 0, 1, 1],
-} as const;
+export type EaseTuple = [number, number, number, number];
+
+/** Curva principal: entrada rápida y salida larga, típica del movimiento editorial. */
+export const EASE_EDITORIAL: EaseTuple = [0.22, 1, 0.36, 1];
+export const EASE_EXIT: EaseTuple = [0.4, 0, 1, 1];
 
 /** Desplazamiento vertical por defecto de las entradas al hacer scroll. */
 export const REVEAL_OFFSET = 18;
