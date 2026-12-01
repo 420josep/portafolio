@@ -3,6 +3,13 @@ import type { TechnologyId } from './technology';
 
 export type ProjectKind = 'mobile' | 'web' | 'library' | 'infrastructure' | 'integration';
 
+/**
+ * `academic` marks work done outside a client or employer. It still counts
+ * towards technology experience, but it is kept out of the project showcase so
+ * nothing reads as a commercial product when it is not.
+ */
+export type ProjectContext = 'commercial' | 'academic';
+
 export type ProjectLinkKind = 'store' | 'repository' | 'package' | 'site';
 
 export interface ProjectLink {
@@ -33,6 +40,8 @@ export interface Project {
   /** Company or context the work was done in. */
   readonly company: string;
   readonly kind: ProjectKind;
+  /** Defaults to `commercial` when omitted. */
+  readonly context?: ProjectContext;
   readonly period: Period;
   readonly summary: string;
   /** Problem the project solves, as described in the CV. */

@@ -167,6 +167,12 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
                   {isSupporting ? (
                     <span className="text-ink-subtle font-mono text-[0.625rem]"> · supporting</span>
                   ) : null}
+                  {project.context === 'academic' ? (
+                    <span className="text-ink-subtle font-mono text-[0.625rem]">
+                      {' '}
+                      · non-commercial
+                    </span>
+                  ) : null}
                 </span>
                 <span className="text-ink-subtle font-mono text-[0.6875rem]">
                   {formatPeriod(project.period)}

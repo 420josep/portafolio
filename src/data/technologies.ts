@@ -134,7 +134,6 @@ export const DECLARED_TECHNOLOGIES: readonly TechnologyId[] = [
   'graphql',
   'apollo-server',
   'apollo-client',
-  'postgresql',
   'html5',
   'css3',
   'cicd',

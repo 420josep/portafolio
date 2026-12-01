@@ -91,6 +91,7 @@ export const PROJECTS: readonly Project[] = [
       'cross-platform-mobile',
       'rest-apis',
       'api-integration',
+      'postgresql',
       'google-play',
     ],
     metrics: [{ label: 'Google Play', value: '5K+ downloads' }],
@@ -178,7 +179,13 @@ export const PROJECTS: readonly Project[] = [
       'Designed and implemented the microfrontend and its integration with the existing platform.',
       'Adapted the warehouse workflows to barcode-scanner use.',
     ],
-    technologies: ['react', 'microfrontends', 'frontend-architecture', 'rest-apis'],
+    technologies: [
+      'react',
+      'microfrontends',
+      'frontend-architecture',
+      'rest-apis',
+      'postgresql',
+    ],
     metrics: [],
     links: [],
     featured: true,
@@ -198,7 +205,14 @@ export const PROJECTS: readonly Project[] = [
       'Built the orchestration for more than ten internal services.',
       'Included databases, Redis, RabbitMQ, consumers and retry workers.',
     ],
-    technologies: ['docker', 'docker-compose', 'redis', 'rabbitmq', 'microservices'],
+    technologies: [
+      'docker',
+      'docker-compose',
+      'postgresql',
+      'redis',
+      'rabbitmq',
+      'microservices',
+    ],
     metrics: [{ label: 'Services orchestrated', value: '10+' }],
     links: [],
     featured: true,
@@ -223,6 +237,7 @@ export const PROJECTS: readonly Project[] = [
       'rabbitmq',
       'laravel',
       'microservices',
+      'postgresql',
       'claude-code',
       'ai-assisted-development',
     ],
@@ -265,7 +280,7 @@ export const PROJECTS: readonly Project[] = [
       'Implemented frontend enhancements with Angular and backend work with Laravel.',
       'Worked specifically on the logistics modules for replacement shipping labels.',
     ],
-    technologies: ['laravel', 'php', 'rest-apis'],
+    technologies: ['laravel', 'php', 'rest-apis', 'postgresql'],
     supportingTechnologies: ['angular'],
     metrics: [],
     links: [],
@@ -326,6 +341,48 @@ export const PROJECTS: readonly Project[] = [
     visual: { tone: 'olive', monogram: 'EA', caption: 'End-to-end product' },
   },
   {
+    id: 'estrellas-web',
+    name: 'Estrellas web',
+    company: 'Dreamcode Soft',
+    kind: 'web',
+    period: DREAMCODE_PERIOD,
+    summary:
+      'Web counterpart of Estrellas, built with React alongside the mobile application and its backend.',
+    problem:
+      'Part of the audience worked from a desktop, so the product needed a web surface on top of the same backend.',
+    contribution: [
+      'Built the web version with React against the API I had developed for the mobile app.',
+    ],
+    technologies: ['react', 'rest-apis'],
+    metrics: [],
+    links: [],
+    featured: false,
+    visual: { tone: 'olive', monogram: 'EW', caption: 'Web counterpart' },
+  },
+  {
+    id: 'university-react',
+    name: 'University and personal React work',
+    company: 'Universidad del Valle · personal projects',
+    kind: 'web',
+    context: 'academic',
+    period: {
+      start: '2019-01',
+      end: '2024-04',
+      precision: 'approximate',
+      note: 'Non-commercial React work, running from the start of my degree until my fourth month at Dropi.',
+    },
+    summary:
+      'React used continuously outside commercial products: university coursework and personal projects.',
+    problem:
+      'Keeping the framework current between the roles where it was not the day-to-day stack.',
+    contribution: ['Built university assignments and personal projects with React.'],
+    technologies: ['react'],
+    metrics: [],
+    links: [],
+    featured: false,
+    visual: { tone: 'petrol', monogram: 'UR', caption: 'Non-commercial work' },
+  },
+  {
     id: 'credirebaja-app',
     name: 'CrediRebaja',
     company: 'Casapp',
@@ -340,11 +397,16 @@ export const PROJECTS: readonly Project[] = [
       'Implemented card details, statement history and card block/unblock from the app.',
     ],
     technologies: ['react-native', 'typescript', 'cross-platform-mobile', 'google-play'],
-    metrics: [],
-    links: [{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.credirebaja', kind: 'store' }],
+    metrics: [{ label: 'Google Play', value: '10K+ downloads' }],
+    links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.credirebaja',
+        kind: 'store',
+      },
+    ],
     featured: false,
     visual: { tone: 'clay', monogram: 'CR', caption: 'Consumer finance app' },
-    pending: ['Download count on Google Play.'],
   },
   {
     id: 'vaf-legal',
@@ -558,6 +620,11 @@ export const PROJECTS: readonly Project[] = [
 
 export const FEATURED_PROJECTS: readonly Project[] = PROJECTS.filter(
   (project) => project.featured,
+);
+
+/** Client and employer work, which is what the project showcase lists. */
+export const COMMERCIAL_PROJECTS: readonly Project[] = PROJECTS.filter(
+  (project) => project.context !== 'academic',
 );
 
 export function getProjectById(id: string): Project | undefined {

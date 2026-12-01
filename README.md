@@ -112,8 +112,7 @@ the skills page.
 
 | Item | Where |
 | --- | --- |
-| CrediRebaja download count | `PROJECTS[].metrics` |
-| Framework and database used on VAF Legal and AYH Grupo | `PROJECTS[].pending` |
+| Framework used on VAF Legal and AYH Grupo | `PROJECTS[].pending` |
 | Stack for the Casapp mobile features and the Global Circuit applications | `PROJECTS[].pending` |
 
 Nothing in the catalog is invented: where the CV is silent, the field stays

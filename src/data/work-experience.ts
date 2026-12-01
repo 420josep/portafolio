@@ -44,9 +44,10 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
       'Independently developed its backend using Node.js, Express and MongoDB, including database modelling, APIs and integrations.',
       "Integrated the application with Dropi's logistics services to support existing order fulfilment workflows.",
       'Configured backend infrastructure and deployments on AWS; the stack moved to Google Cloud Platform later, once I joined Dropi directly.',
+      'Built the web counterpart of the product with React on top of the same backend.',
       'Delivered the initial product version, subsequently published on Google Play.',
     ],
-    projectIds: ['estrellas-app'],
+    projectIds: ['estrellas-app', 'estrellas-web'],
   },
   {
     id: 'casapp',
