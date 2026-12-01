@@ -1,4 +1,5 @@
 import type { Project } from '@/types';
+import { sortProjectsByRecency } from '@/utils/project-order';
 
 /**
  * Project catalog extracted from my CV.
@@ -69,7 +70,7 @@ const LEAD_IS_PERIOD = {
   note: 'Derived from my role at Lead IS Consulting.',
 } as const;
 
-export const PROJECTS: readonly Project[] = [
+const CATALOG: readonly Project[] = [
   {
     id: 'ecom-scanner',
     name: 'Ecom Scanner',
@@ -617,6 +618,9 @@ export const PROJECTS: readonly Project[] = [
     visual: { tone: 'olive', monogram: 'LR', caption: 'Retail' },
   },
 ];
+
+/** Catalog ordered most recent first, which is how both pages read it. */
+export const PROJECTS: readonly Project[] = sortProjectsByRecency(CATALOG);
 
 export const FEATURED_PROJECTS: readonly Project[] = PROJECTS.filter(
   (project) => project.featured,

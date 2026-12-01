@@ -63,6 +63,14 @@ describe('project catalog', () => {
     }
   });
 
+  it('is ordered most recent first', () => {
+    const ends = PROJECTS.map((project) =>
+      project.period.end === 'present' ? REFERENCE : project.period.end,
+    );
+
+    expect([...ends]).toEqual([...ends].sort().reverse());
+  });
+
   it('keeps several featured projects', () => {
     expect(PROJECTS.filter((project) => project.featured).length).toBeGreaterThanOrEqual(4);
   });
