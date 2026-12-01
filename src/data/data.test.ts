@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import type { TechnologyId } from '@/types';
 
-import { buildTechnologyExperience, calendarMonths, isYearMonth, resolvePeriod } from '@/utils';
+import {
+  buildExperienceSummary,
+  buildTechnologyExperience,
+  calendarMonths,
+  isYearMonth,
+  resolvePeriod,
+} from '@/utils';
 
 import { PROFILE } from './profile';
 import { COMMERCIAL_PROJECTS, PROJECTS } from './projects';
@@ -111,6 +117,19 @@ describe('professional experience', () => {
         expect(projectInterval.end).toBeLessThanOrEqual(jobInterval.end);
       }
     }
+  });
+
+  it('reports professional time only, leaving non-commercial work out', () => {
+    const technologies = buildTechnologyExperience({
+      projects: PROJECTS,
+      technologies: TECHNOLOGIES,
+      referenceMonth: REFERENCE,
+    });
+    const summary = buildExperienceSummary(technologies, COMMERCIAL_PROJECTS, REFERENCE);
+    const jobs = WORK_EXPERIENCE.map((job) => resolvePeriod(job.period, REFERENCE));
+
+    expect(summary.totalCalendarMonths).toBe(calendarMonths(jobs));
+    expect(summary.projectCount).toBe(COMMERCIAL_PROJECTS.length);
   });
 
   it('covers the same calendar months as the commercial catalog', () => {
