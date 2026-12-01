@@ -1,6 +1,10 @@
 import { ActionLink } from '@/components/ui';
+import { PAGE_META } from '@/constants/seo';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export default function NotFoundPage() {
+  useDocumentMeta(PAGE_META.notFound);
+
   return (
     <div className="shell py-section flex min-h-[60vh] flex-col justify-center">
       <p className="eyebrow text-ink-subtle">Error 404</p>

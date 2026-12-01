@@ -15,6 +15,7 @@ export function Header() {
   const scrolled = useScrolled();
   const location = useLocation();
   const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useBodyScrollLock(open);
 
@@ -38,6 +39,8 @@ export function Header() {
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
+      // Returning focus to the toggle keeps keyboard navigation in place.
+      toggleRef.current?.focus();
     };
   }, [open]);
 
@@ -94,6 +97,7 @@ export function Header() {
         </nav>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}

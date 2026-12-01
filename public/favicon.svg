@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JP monogram">
+  <rect width="64" height="64" rx="12" fill="#0f3d44" />
+  <rect x="8" y="46" width="48" height="2" fill="#a34a29" />
+  <text
+    x="32"
+    y="38"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="30"
+    fill="#f4f1ea"
+  >JP</text>
+</svg>
