@@ -42,9 +42,13 @@ export default tseslint.config(
     },
   },
   {
-    // Build helpers and config files live outside the typed projects.
+    // Build helpers and config files live outside the typed projects and run
+    // on Node, not in the browser.
     files: ['**/*.config.{ts,js}', 'scripts/**/*.mjs', 'src/test/**/*.ts'],
     extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: {
+      globals: globals.node,
+    },
   },
   prettierConfig,
 );
