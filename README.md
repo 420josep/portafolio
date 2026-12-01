@@ -12,29 +12,29 @@ Router 8 · Motion · Lucide · Vitest.
 ## Requirements
 
 - Node.js **22.12 or newer** (Vite 8 and Vitest 5 require it)
-- npm 10 or newer
+- Yarn
 
 ## Getting started
 
 ```bash
-npm install
+yarn install
 cp .env.example .env     # set VITE_SITE_URL to your deployed origin
-npm run dev              # http://localhost:5173
+yarn dev                 # http://localhost:5173
 ```
 
 ## Scripts
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Development server with HMR |
-| `npm run build` | Generates SEO files, type-checks the project and builds to `dist/` |
-| `npm run preview` | Serves the production build locally |
-| `npm run typecheck` | `tsc -b` over both project references |
-| `npm run lint` / `lint:fix` | ESLint with type-aware rules |
-| `npm run format` / `format:check` | Prettier |
-| `npm test` / `test:watch` | Vitest |
-| `npm run test:coverage` | Coverage for the engine and components |
-| `npm run seo` | Regenerates `public/robots.txt` and `public/sitemap.xml` |
+| `yarn dev` | Development server with HMR |
+| `yarn build` | Generates SEO files, type-checks the project, builds to `dist/` and writes the SPA fallback |
+| `yarn preview` | Serves the production build locally |
+| `yarn typecheck` | `tsc -b` over both project references |
+| `yarn lint` / `yarn lint:fix` | ESLint with type-aware rules |
+| `yarn format` / `yarn format:check` | Prettier |
+| `yarn test` / `yarn test:watch` | Vitest |
+| `yarn test:coverage` | Coverage for the engine and components |
+| `yarn seo` | Regenerates `public/robots.txt` and `public/sitemap.xml` |
 
 ## Environment variables
 
@@ -150,7 +150,7 @@ every chart. WCAG 2.2 AA is the target.
 ## Testing
 
 ```bash
-npm test
+yarn test
 ```
 
 The suite covers the date maths, interval merging, the experience engine, the
@@ -160,9 +160,22 @@ with the calculation).
 
 ## Deployment
 
-Any static host serves `dist/`. Configure the host to rewrite unknown paths to
-`index.html` so `/skills` resolves on a hard refresh, and set `VITE_SITE_URL`
-before building.
+### GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+Enable it once in **Settings → Pages → Build and deployment → Source: GitHub
+Actions**; the workflow sets `BASE_PATH` and `VITE_SITE_URL` from the repository
+name, and `postbuild` writes `dist/404.html` so a hard refresh on `/skills`
+resolves on a host with no rewrite rules.
+
+For a custom domain, add a `CNAME` file to `public/`, drop the `BASE_PATH`
+environment variable from the workflow and point `VITE_SITE_URL` at the domain.
+
+### Any other static host
+
+Serve `dist/`, rewrite unknown paths to `index.html`, and set `VITE_SITE_URL`
+before building. Leave `BASE_PATH` unset unless the site lives in a
+subdirectory.
 
 ## License
 
