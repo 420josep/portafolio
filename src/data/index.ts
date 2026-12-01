@@ -2,6 +2,7 @@ export { PROFILE } from './profile';
 export { FEATURED_PROJECTS, PROJECTS, getProjectById } from './projects';
 export {
   DECLARED_TECHNOLOGIES,
+  PRIMARY_SPECIALIZATION,
   TECHNOLOGIES,
   TECHNOLOGY_CATEGORIES,
   getTechnologyCategory,
