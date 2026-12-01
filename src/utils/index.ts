@@ -20,6 +20,7 @@ export {
   formatYears,
 } from './format';
 export { boundsOf, calendarMonths, effortMonths, mergeIntervals } from './intervals';
+export { compareProjectsByRecency, sortProjectsByRecency } from './project-order';
 export {
   compareYearMonth,
   currentYearMonth,
