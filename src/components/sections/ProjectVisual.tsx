@@ -9,11 +9,11 @@ const TONES = {
 } as const;
 
 const KIND_LABELS: Record<ProjectKind, string> = {
-  mobile: 'Aplicación móvil',
-  web: 'Aplicación web',
-  library: 'Librería',
-  infrastructure: 'Infraestructura',
-  integration: 'Integración',
+  mobile: 'Mobile app',
+  web: 'Web app',
+  library: 'Library',
+  infrastructure: 'Infrastructure',
+  integration: 'Integration',
 };
 
 interface ProjectVisualProps {
@@ -22,9 +22,9 @@ interface ProjectVisualProps {
 }
 
 /**
- * Representación visual construida con CSS. No se usan capturas ni imágenes de
- * archivo: el proyecto se identifica con su monograma, su tipo y su periodo,
- * de modo que nada en la página sugiera un producto que no existe.
+ * Visual built entirely with CSS. No screenshots and no stock imagery: a project
+ * is identified by its monogram, kind and period, so nothing on the page
+ * suggests a product that does not exist.
  */
 export function ProjectVisual({ project, className }: ProjectVisualProps) {
   return (
@@ -35,7 +35,7 @@ export function ProjectVisual({ project, className }: ProjectVisualProps) {
         className,
       )}
     >
-      {/* Pauta horizontal regular, como una hoja de registro de bodega. */}
+      {/* Regular horizontal ruling, like a warehouse log sheet. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-[0.18]"

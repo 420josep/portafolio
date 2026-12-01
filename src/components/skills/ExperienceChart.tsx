@@ -9,9 +9,9 @@ interface ExperienceChartProps {
 const YEAR = 12;
 
 /**
- * Línea temporal de uso. Cada tramo corresponde a un periodo real de proyecto,
- * de modo que los huecos entre tramos también son información: no se dibuja una
- * barra continua donde no hubo uso registrado.
+ * Usage timeline. Each span matches a real project period, so the gaps between
+ * spans carry information too: no continuous bar is drawn where there was no
+ * recorded use.
  */
 export function ExperienceChart({ technologies, limit = 10 }: ExperienceChartProps) {
   const rows = technologies
@@ -39,7 +39,7 @@ export function ExperienceChart({ technologies, limit = 10 }: ExperienceChartPro
     <div className="overflow-x-auto pb-2">
       <div className="min-w-[44rem]">
         <div className="grid grid-cols-[9rem_1fr] gap-x-5">
-          <p className="eyebrow text-ink-subtle self-end pb-2">Tecnología</p>
+          <p className="eyebrow text-ink-subtle self-end pb-2">Technology</p>
           <div className="border-line relative h-6 border-b">
             {years.map((year) => (
               <span

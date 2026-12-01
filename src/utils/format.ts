@@ -3,25 +3,25 @@ import type { ExperienceLevel, Period, PeriodPrecision, YearMonth } from '@/type
 import { formatYearMonth } from './year-month';
 
 const LEVEL_LABELS: Record<ExperienceLevel, string> = {
-  core: 'Núcleo',
-  advanced: 'Avanzada',
-  intermediate: 'Intermedia',
-  foundational: 'Inicial',
-  declared: 'Declarada',
+  core: 'Core',
+  advanced: 'Advanced',
+  intermediate: 'Intermediate',
+  foundational: 'Early',
+  declared: 'Declared',
 };
 
 const LEVEL_DESCRIPTIONS: Record<ExperienceLevel, string> = {
-  core: '36 meses o más en 3 proyectos o más.',
-  advanced: '18 meses o más en 2 proyectos o más.',
-  intermediate: '6 meses o más de experiencia registrada.',
-  foundational: 'Menos de 6 meses de experiencia registrada.',
-  declared: 'Declarada en el CV, sin proyectos con fechas asociadas.',
+  core: '36 months or more across 3 projects or more.',
+  advanced: '18 months or more across 2 projects or more.',
+  intermediate: '6 months or more of recorded experience.',
+  foundational: 'Less than 6 months of recorded experience.',
+  declared: 'Listed in my CV, with no dated projects attached.',
 };
 
-/** Duración legible: "3 años 2 meses", "11 meses", "1 mes". */
+/** Readable duration: "3 years 2 months", "11 months", "1 month". */
 export function formatMonths(months: number): string {
   if (months <= 0) {
-    return 'Sin periodo registrado';
+    return 'No recorded period';
   }
 
   const years = Math.floor(months / 12);
@@ -29,17 +29,17 @@ export function formatMonths(months: number): string {
   const parts: string[] = [];
 
   if (years > 0) {
-    parts.push(`${years} ${years === 1 ? 'año' : 'años'}`);
+    parts.push(`${years} ${years === 1 ? 'year' : 'years'}`);
   }
 
   if (remainder > 0) {
-    parts.push(`${remainder} ${remainder === 1 ? 'mes' : 'meses'}`);
+    parts.push(`${remainder} ${remainder === 1 ? 'month' : 'months'}`);
   }
 
   return parts.join(' ');
 }
 
-/** Duración compacta para espacios reducidos: "3a 2m". */
+/** Compact duration for tight spaces: "3y 2m". */
 export function formatMonthsCompact(months: number): string {
   if (months <= 0) {
     return '—';
@@ -52,16 +52,14 @@ export function formatMonthsCompact(months: number): string {
     return `${remainder}m`;
   }
 
-  return remainder === 0 ? `${years}a` : `${years}a ${remainder}m`;
+  return remainder === 0 ? `${years}y` : `${years}y ${remainder}m`;
 }
 
 export function formatYears(months: number): string {
-  const years = months / 12;
-
-  return `${years.toFixed(1).replace('.', ',')} años`;
+  return `${(months / 12).toFixed(1)} years`;
 }
 
-export function formatPeriod(period: Period, referenceLabel = 'actualidad'): string {
+export function formatPeriod(period: Period, referenceLabel = 'present'): string {
   const start = formatYearMonth(period.start);
   const end = period.end === 'present' ? referenceLabel : formatYearMonth(period.end);
 
@@ -73,7 +71,9 @@ export function formatRange(start: YearMonth | null, end: YearMonth | null): str
     return '—';
   }
 
-  return start === end ? formatYearMonth(start) : `${formatYearMonth(start)} — ${formatYearMonth(end)}`;
+  return start === end
+    ? formatYearMonth(start)
+    : `${formatYearMonth(start)} — ${formatYearMonth(end)}`;
 }
 
 export function formatLevel(level: ExperienceLevel): string {
@@ -85,13 +85,13 @@ export function describeLevel(level: ExperienceLevel): string {
 }
 
 export function formatPrecision(precision: PeriodPrecision): string | null {
-  return precision === 'approximate' ? 'Estimación aproximada' : null;
+  return precision === 'approximate' ? 'Approximate estimate' : null;
 }
 
 export function formatProjectCount(count: number): string {
   if (count === 0) {
-    return 'Sin proyectos con fechas';
+    return 'No dated projects';
   }
 
-  return `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`;
+  return `${count} ${count === 1 ? 'project' : 'projects'}`;
 }

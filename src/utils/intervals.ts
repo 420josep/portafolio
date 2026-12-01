@@ -1,13 +1,13 @@
 import type { MonthInterval } from '@/types';
 
 /**
- * Une intervalos de meses solapados o contiguos.
+ * Merges overlapping or adjacent month intervals.
  *
- * Dos intervalos se fusionan cuando el siguiente empieza antes de que termine
- * el anterior o justo en el mes siguiente: ene–mar y abr–jun describen un único
- * tramo continuo de ene–jun. Esta es la pieza que evita contar dos veces el
- * mismo mes de calendario cuando una tecnología se usa en varios proyectos a la
- * vez.
+ * Two intervals merge when the next one starts before the previous one ends, or
+ * exactly on the following month: Jan–Mar and Apr–Jun describe a single
+ * continuous Jan–Jun span. This is the piece that stops the same calendar month
+ * from being counted twice when a technology is used in several projects at
+ * once.
  */
 export function mergeIntervals(intervals: readonly MonthInterval[]): MonthInterval[] {
   if (intervals.length === 0) {
@@ -34,7 +34,7 @@ export function mergeIntervals(intervals: readonly MonthInterval[]): MonthInterv
   return merged;
 }
 
-/** Meses de calendario únicos cubiertos por un conjunto de intervalos. */
+/** Unique calendar months covered by a set of intervals. */
 export function calendarMonths(intervals: readonly MonthInterval[]): number {
   return mergeIntervals(intervals).reduce(
     (total, interval) => total + (interval.end - interval.start + 1),
@@ -43,9 +43,9 @@ export function calendarMonths(intervals: readonly MonthInterval[]): number {
 }
 
 /**
- * Suma de la duración de cada intervalo sin unir solapamientos. Representa
- * esfuerzo acumulado por proyecto y nunca debe presentarse como años de
- * experiencia de calendario.
+ * Sum of every interval's length without merging overlaps. It represents effort
+ * accumulated per project and must never be presented as calendar years of
+ * experience.
  */
 export function effortMonths(intervals: readonly MonthInterval[]): number {
   return intervals.reduce((total, interval) => total + (interval.end - interval.start + 1), 0);

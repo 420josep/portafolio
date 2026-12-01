@@ -14,14 +14,14 @@ export interface TechnologyCategory {
   readonly id: TechnologyCategoryId;
   readonly label: string;
   readonly description: string;
-  /** Orden de aparición en la página de skills. */
+  /** Display order on the skills page. */
   readonly order: number;
 }
 
 /**
- * Identificadores de tecnología. Se declaran de forma explícita para que los
- * proyectos solo puedan referenciar tecnologías existentes y para que el
- * registro de tecnologías sea obligatoriamente exhaustivo.
+ * Technology identifiers. Declared explicitly so that projects can only
+ * reference technologies that exist, and so that the technology registry is
+ * necessarily exhaustive.
  */
 export type TechnologyId =
   | 'typescript'
@@ -67,21 +67,21 @@ export type TechnologyId =
   | 'api-integration';
 
 /**
- * `project` indica experiencia respaldada por proyectos con fechas.
- * `declared` indica conocimiento declarado en el CV sin periodo verificable.
+ * `project` means experience backed by dated projects.
+ * `declared` means knowledge listed in the CV with no verifiable period.
  */
 export type TechnologyEvidence = 'project' | 'declared';
 
 export interface TechnologyDefinition {
   readonly name: string;
   readonly category: TechnologyCategoryId;
-  /** Nota corta visible en la ficha de la tecnología. */
+  /** Short note shown on the technology detail panel. */
   readonly note?: string;
 }
 
 /**
- * Nivel derivado exclusivamente de datos: meses de experiencia y número de
- * proyectos. No existe ningún nivel asignado de forma subjetiva.
+ * Level derived purely from data: months of experience and project count. No
+ * level is ever assigned subjectively.
  */
 export type ExperienceLevel = 'core' | 'advanced' | 'intermediate' | 'foundational' | 'declared';
 
@@ -90,17 +90,17 @@ export interface TechnologyExperience {
   readonly name: string;
   readonly category: TechnologyCategoryId;
   readonly evidence: TechnologyEvidence;
-  /** Meses de calendario únicos: unión de intervalos, sin duplicar solapamientos. */
+  /** Unique calendar months: merged intervals, with no double counting. */
   readonly calendarMonths: number;
-  /** Suma de meses por proyecto. Mide esfuerzo acumulado, no tiempo de calendario. */
+  /** Sum of months per project. Measures effort, not calendar time. */
   readonly effortMonths: number;
   readonly firstUse: YearMonth | null;
   readonly lastUse: YearMonth | null;
-  /** Tramos de uso ya unidos, para dibujar la evolución con sus huecos reales. */
+  /** Merged usage spans, used to draw the timeline with its real gaps. */
   readonly intervals: readonly MonthInterval[];
   readonly projectCount: number;
   readonly projectIds: readonly string[];
-  /** `approximate` si algún periodo asociado es aproximado. */
+  /** `approximate` when any attached period is approximate. */
   readonly precision: PeriodPrecision;
   readonly level: ExperienceLevel;
   readonly note?: string;
@@ -109,12 +109,12 @@ export interface TechnologyExperience {
 export interface TechnologyCategoryGroup {
   readonly category: TechnologyCategory;
   readonly technologies: readonly TechnologyExperience[];
-  /** Mayor número de meses del grupo, usado para escalar las barras. */
+  /** Highest month count in the group, used to scale the bars. */
   readonly maxCalendarMonths: number;
 }
 
 export interface ExperienceSummary {
-  /** Meses de calendario únicos cubiertos por todos los proyectos. */
+  /** Unique calendar months covered by every project. */
   readonly totalCalendarMonths: number;
   readonly technologiesWithProjects: number;
   readonly declaredTechnologies: number;

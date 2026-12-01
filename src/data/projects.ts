@@ -1,73 +1,72 @@
 import type { Project } from '@/types';
 
 /**
- * Catálogo de proyectos extraído del CV.
+ * Project catalog extracted from my CV.
  *
- * Criterio de fechas: el CV no detalla fechas por proyecto, solo los periodos de
- * cada puesto. Por eso cada proyecto hereda el periodo de su empresa y queda
- * marcado como `approximate`. El motor de experiencia une los intervalos por
- * tecnología, de modo que varios proyectos simultáneos en la misma empresa
- * nunca suman meses de calendario duplicados.
+ * Dating rule: the CV dates roles, not individual projects. Each project
+ * therefore inherits its employer's period and is flagged `approximate`. The
+ * experience engine merges intervals per technology, so several concurrent
+ * projects at the same company never add duplicated calendar months.
  *
- * Nada de lo que no aparece en el CV se completa aquí: cuando el documento no
- * nombra el stack de un proyecto, `technologies` queda vacío y el detalle se
- * registra en `pending`.
+ * Nothing absent from the CV is filled in here: when the document does not name
+ * a project's stack, `technologies` stays empty and the gap is recorded in
+ * `pending`.
  */
 
 const DROPI_PERIOD = {
   start: '2024-01',
   end: '2026-10',
   precision: 'approximate',
-  note: 'Periodo derivado del puesto en Dropi; el CV no especifica fechas por proyecto.',
+  note: 'Derived from my role at Dropi; the CV does not date individual projects.',
 } as const;
 
 const DREAMCODE_PERIOD = {
   start: '2023-10',
   end: '2023-12',
   precision: 'approximate',
-  note: 'Periodo derivado del puesto en Dreamcode Soft.',
+  note: 'Derived from my role at Dreamcode Soft.',
 } as const;
 
 const CASAPP_PERIOD = {
   start: '2021-11',
   end: '2023-07',
   precision: 'approximate',
-  note: 'Periodo derivado del puesto en Casapp.',
+  note: 'Derived from my role at Casapp.',
 } as const;
 
 const INFODEC_PERIOD = {
   start: '2021-08',
   end: '2021-10',
   precision: 'approximate',
-  note: 'Periodo derivado de la consultoría en Infodec.',
+  note: 'Derived from my consulting engagement at Infodec.',
 } as const;
 
 const FREELANCE_PERIOD = {
   start: '2020-02',
   end: '2020-12',
   precision: 'approximate',
-  note: 'Periodo derivado de la etapa freelance.',
+  note: 'Derived from my freelance period.',
 } as const;
 
 const VICTORUM_PERIOD = {
   start: '2019-01',
   end: '2019-11',
   precision: 'approximate',
-  note: 'Periodo derivado del puesto en Victorum Group.',
+  note: 'Derived from my role at Victorum Group.',
 } as const;
 
 const GLOBAL_CIRCUIT_PERIOD = {
   start: '2016-09',
   end: '2018-03',
   precision: 'approximate',
-  note: 'Periodo derivado del puesto en Global Circuit.',
+  note: 'Derived from my role at Global Circuit.',
 } as const;
 
 const LEAD_IS_PERIOD = {
   start: '2015-08',
   end: '2015-12',
   precision: 'approximate',
-  note: 'Periodo derivado del puesto en Lead IS Consulting.',
+  note: 'Derived from my role at Lead IS Consulting.',
 } as const;
 
 export const PROJECTS: readonly Project[] = [
@@ -78,20 +77,27 @@ export const PROJECTS: readonly Project[] = [
     kind: 'mobile',
     period: DROPI_PERIOD,
     summary:
-      'Aplicación móvil de operación logística para bodegas: escaneo de códigos de barras, gestión de devoluciones y generación de guías de envío.',
+      'Warehouse operations app: barcode scanning, returns management and shipping label workflows integrated with multiple logistics providers.',
     problem:
-      'Las operaciones de bodega dependían de procesos manuales y de la coordinación con varias transportadoras, lo que ralentizaba el alistamiento y las devoluciones.',
+      'Warehouse operations relied on manual steps and on coordination with several carriers, which slowed down fulfilment and returns.',
     contribution: [
-      'Lideré la evolución del producto en su segunda y tercera versión.',
-      'Desarrollé los flujos de escaneo de códigos de barras, operación de bodega, gestión de devoluciones y guías de envío.',
-      'Integré los flujos con múltiples proveedores logísticos.',
+      'Led the evolution of the product across its second and third versions.',
+      'Built the barcode scanning, warehouse operation, returns management and shipping label workflows.',
+      'Integrated those workflows with multiple logistics providers.',
     ],
-    technologies: ['react-native', 'typescript', 'cross-platform-mobile', 'rest-apis', 'api-integration', 'google-play'],
-    metrics: [{ label: 'Google Play', value: '5K+ descargas' }],
+    technologies: [
+      'react-native',
+      'typescript',
+      'cross-platform-mobile',
+      'rest-apis',
+      'api-integration',
+      'google-play',
+    ],
+    metrics: [{ label: 'Google Play', value: '5K+ downloads' }],
     links: [],
     featured: true,
-    visual: { tone: 'petrol', monogram: 'ES', caption: 'Operación de bodega' },
-    pending: ['Enlace a la ficha de Google Play.'],
+    visual: { tone: 'petrol', monogram: 'ES', caption: 'Warehouse operations' },
+    pending: ['Google Play listing link.'],
   },
   {
     id: 'dropi-app',
@@ -100,19 +106,25 @@ export const PROJECTS: readonly Project[] = [
     kind: 'mobile',
     period: DROPI_PERIOD,
     summary:
-      'Aplicación móvil comercial de Dropi, construida a partir de la adaptación de Estrellas.app a los requerimientos de negocio de la compañía.',
+      "Dropi's commercial mobile app, built by adapting and customising the existing Estrellas.app application to the company's business requirements.",
     problem:
-      'Dropi necesitaba una app propia en producción sin reconstruir desde cero una base móvil que ya existía y funcionaba.',
+      'Dropi needed its own app in production without rebuilding a mobile codebase that already existed and worked.',
     contribution: [
-      'Desarrollé la primera versión adaptando y personalizando la aplicación móvil existente de Estrellas.app.',
-      'Ajusté la arquitectura y los flujos al modelo de negocio de Dropi.',
+      'Developed the first version by adapting and customising the existing Estrellas.app mobile application.',
+      "Aligned its architecture and flows with Dropi's business model.",
     ],
-    technologies: ['react-native', 'typescript', 'cross-platform-mobile', 'rest-apis', 'google-play'],
-    metrics: [{ label: 'Google Play', value: '100K+ descargas' }],
+    technologies: [
+      'react-native',
+      'typescript',
+      'cross-platform-mobile',
+      'rest-apis',
+      'google-play',
+    ],
+    metrics: [{ label: 'Google Play', value: '100K+ downloads' }],
     links: [],
     featured: true,
-    visual: { tone: 'clay', monogram: 'DA', caption: 'Producto comercial' },
-    pending: ['Enlaces a las fichas de Google Play y App Store.'],
+    visual: { tone: 'clay', monogram: 'DA', caption: 'Commercial product' },
+    pending: ['Google Play and App Store listing links.'],
   },
   {
     id: 'dropi-design-system',
@@ -121,25 +133,25 @@ export const PROJECTS: readonly Project[] = [
     kind: 'library',
     period: DROPI_PERIOD,
     summary:
-      'Librería de componentes reutilizables para React Native con tokens de diseño, tipografía y componentes de interfaz compartidos, publicada como paquete npm.',
+      'Reusable React Native component library with shared design tokens, typography and UI components, published as an npm package.',
     problem:
-      'Cada aplicación móvil resolvía su interfaz por separado, lo que duplicaba trabajo y producía inconsistencias visuales entre productos.',
+      'Every mobile app solved its interface separately, duplicating work and producing visual inconsistencies across products.',
     contribution: [
-      'Creé y publiqué la librería como paquete npm.',
-      'Definí los tokens de diseño, la tipografía y los componentes base.',
-      'La librería fue adoptada por el equipo móvil en las aplicaciones de la compañía.',
+      'Created and published the library as an npm package.',
+      'Defined the design tokens, typography and base components.',
+      'The library was adopted by the mobile team across the company applications.',
     ],
     technologies: ['react-native', 'typescript', 'design-systems', 'npm'],
-    metrics: [{ label: 'Adopción', value: 'Equipo móvil de la compañía' }],
+    metrics: [{ label: 'Adoption', value: 'Company mobile team' }],
     links: [
       {
-        label: 'Paquete npm',
+        label: 'npm package',
         href: 'https://www.npmjs.com/package/@dropi/react-native-design-system',
         kind: 'package',
       },
     ],
     featured: true,
-    visual: { tone: 'olive', monogram: 'DS', caption: 'Librería de componentes' },
+    visual: { tone: 'olive', monogram: 'DS', caption: 'Component library' },
   },
   {
     id: 'ecom-web',
@@ -148,18 +160,18 @@ export const PROJECTS: readonly Project[] = [
     kind: 'web',
     period: DROPI_PERIOD,
     summary:
-      'Microfrontend en React para la operación de bodega desde portátiles con lectores de códigos de barras.',
+      'React-based microfrontend for warehouse operations run from laptops with barcode scanners.',
     problem:
-      'Parte de la operación de bodega se realiza en equipos de escritorio, donde una app móvil no es el soporte adecuado.',
+      'Part of the warehouse operation happens on desktop machines, where a mobile app is the wrong surface.',
     contribution: [
-      'Diseñé e implementé el microfrontend y su integración con la plataforma existente.',
-      'Adapté los flujos de bodega al uso con lector de códigos de barras.',
+      'Designed and implemented the microfrontend and its integration with the existing platform.',
+      'Adapted the warehouse workflows to barcode-scanner use.',
     ],
     technologies: ['react', 'microfrontends', 'frontend-architecture', 'rest-apis'],
     metrics: [],
     links: [],
     featured: true,
-    visual: { tone: 'ink', monogram: 'EW', caption: 'Microfrontend de bodega' },
+    visual: { tone: 'ink', monogram: 'EW', caption: 'Warehouse microfrontend' },
   },
   {
     id: 'dropi-stack',
@@ -168,98 +180,105 @@ export const PROJECTS: readonly Project[] = [
     kind: 'infrastructure',
     period: DROPI_PERIOD,
     summary:
-      'Entorno local con Docker Compose que orquesta más de diez servicios internos: bases de datos, Redis, RabbitMQ, consumidores y workers de reintento.',
+      'Docker Compose environment orchestrating more than ten internal services: databases, Redis, RabbitMQ, consumers and retry workers.',
     problem:
-      'Levantar el ecosistema completo en local era lento y propenso a errores, lo que frenaba el desarrollo y la depuración de los servicios.',
+      'Bringing up the full ecosystem locally was slow and error-prone, which held back development and debugging across services.',
     contribution: [
-      'Construí la orquestación de más de diez servicios internos.',
-      'Incluí bases de datos, Redis, RabbitMQ, consumidores y workers de reintento.',
+      'Built the orchestration for more than ten internal services.',
+      'Included databases, Redis, RabbitMQ, consumers and retry workers.',
     ],
     technologies: ['docker', 'docker-compose', 'redis', 'rabbitmq', 'microservices'],
-    metrics: [{ label: 'Servicios orquestados', value: '10+' }],
+    metrics: [{ label: 'Services orchestrated', value: '10+' }],
     links: [],
     featured: true,
-    visual: { tone: 'petrol', monogram: 'DK', caption: 'Entorno de desarrollo' },
+    visual: { tone: 'petrol', monogram: 'DK', caption: 'Development environment' },
   },
   {
     id: 'logistics-microservices',
-    name: 'Microservicios de logística',
+    name: 'Logistics microservices',
     company: 'Dropi',
     kind: 'infrastructure',
     period: DROPI_PERIOD,
     summary:
-      'Microservicios de logística desarrollados con asistencia de IA, integrados con RabbitMQ y con el ecosistema Laravel existente.',
+      'Logistics microservices built with AI-assisted implementation, integrated with RabbitMQ and the existing Laravel ecosystem.',
     problem:
-      'Los procesos logísticos necesitaban servicios desacoplados que convivieran con el monolito Laravel ya en producción.',
+      'Logistics processes needed decoupled services that could coexist with the Laravel monolith already in production.',
     contribution: [
-      'Implementé los servicios en Go con desarrollo asistido por Claude Code, manteniendo la dirección técnica y la responsabilidad de implementación.',
-      'Integré la mensajería con RabbitMQ y la comunicación con el ecosistema Laravel.',
+      'Implemented the services in Go with AI-assisted development using Claude Code, keeping technical direction and implementation responsibility.',
+      'Integrated messaging through RabbitMQ and communication with the Laravel ecosystem.',
     ],
-    technologies: ['go', 'rabbitmq', 'laravel', 'microservices', 'claude-code', 'ai-assisted-development'],
+    technologies: [
+      'go',
+      'rabbitmq',
+      'laravel',
+      'microservices',
+      'claude-code',
+      'ai-assisted-development',
+    ],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'olive', monogram: 'ML', caption: 'Servicios desacoplados' },
+    visual: { tone: 'olive', monogram: 'ML', caption: 'Decoupled services' },
   },
   {
     id: 'returns-carriers-integration',
-    name: 'Integración de transportadoras en devoluciones',
+    name: 'Carrier integration for returns',
     company: 'Dropi',
     kind: 'integration',
     period: DROPI_PERIOD,
     summary:
-      'Integración de TCC, Coordinadora e Interrapidísimo en el flujo de gestión de devoluciones mediante APIs REST con autenticación OAuth.',
+      'Integration of TCC, Coordinadora and Interrapidísimo into the returns management workflow through REST APIs with OAuth-based authentication.',
     problem:
-      'Cada transportadora expone su propio contrato de integración, lo que dificultaba unificar el proceso de devoluciones.',
+      'Each carrier exposes its own integration contract, which made a unified returns process hard to build.',
     contribution: [
-      'Integré los servicios logísticos de TCC, Coordinadora e Interrapidísimo.',
-      'Implementé la autenticación basada en OAuth para el consumo de sus APIs.',
+      'Integrated the logistics services of TCC, Coordinadora and Interrapidísimo.',
+      'Implemented OAuth-based authentication for consuming their APIs.',
     ],
     technologies: ['rest-apis', 'oauth', 'api-integration'],
-    metrics: [{ label: 'Transportadoras integradas', value: '3' }],
+    metrics: [{ label: 'Carriers integrated', value: '3' }],
     links: [],
     featured: false,
-    visual: { tone: 'clay', monogram: 'IT', caption: 'Integración logística' },
+    visual: { tone: 'clay', monogram: 'IT', caption: 'Logistics integration' },
   },
   {
     id: 'dropi-web-logistics',
-    name: 'Plataforma web de Dropi — módulos logísticos',
+    name: 'Dropi web platform — logistics modules',
     company: 'Dropi',
     kind: 'web',
     period: DROPI_PERIOD,
     summary:
-      'Mejoras de frontend y backend en la plataforma web de Dropi, con foco en los módulos logísticos de reposición de guías de envío.',
+      "Frontend and backend enhancements across Dropi's web platform, focused on the logistics modules handling replacement shipping labels.",
     problem:
-      'La reposición de guías requería intervención manual en los módulos logísticos de la plataforma.',
+      'Issuing replacement labels required manual intervention inside the platform logistics modules.',
     contribution: [
-      'Implementé mejoras de frontend con Angular y de backend con Laravel.',
-      'Trabajé específicamente sobre los módulos logísticos de guías de reposición.',
+      'Implemented frontend enhancements with Angular and backend work with Laravel.',
+      'Worked specifically on the logistics modules for replacement shipping labels.',
     ],
     technologies: ['angular', 'laravel', 'php', 'rest-apis'],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'ink', monogram: 'PW', caption: 'Plataforma web' },
+    visual: { tone: 'ink', monogram: 'PW', caption: 'Web platform' },
   },
   {
     id: 'aws-to-gcp-migration',
-    name: 'Migración de AWS a Google Cloud Platform',
+    name: 'AWS to Google Cloud Platform migration',
     company: 'Dropi',
     kind: 'infrastructure',
     period: DROPI_PERIOD,
     summary:
-      'Participación en la migración de infraestructura de AWS a Google Cloud Platform, con configuración de infraestructura y despliegue de aplicaciones.',
+      'Participation in the infrastructure migration from AWS to Google Cloud Platform, implementing configurations and application deployments.',
     problem:
-      'La compañía trasladó su infraestructura de proveedor cloud manteniendo los servicios en operación.',
+      'The company moved cloud providers while keeping its services running.',
     contribution: [
-      'Implementé configuraciones de infraestructura en el nuevo proveedor.',
-      'Ejecuté despliegues de aplicaciones durante la migración.',
+      'Implemented infrastructure configurations on the new provider.',
+      'Ran application deployments during the migration.',
     ],
     technologies: ['aws', 'gcp'],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'petrol', monogram: 'MG', caption: 'Migración cloud' },
+    visual: { tone: 'petrol', monogram: 'MG', caption: 'Cloud migration' },
   },
   {
     id: 'estrellas-app',
@@ -268,21 +287,32 @@ export const PROJECTS: readonly Project[] = [
     kind: 'mobile',
     period: DREAMCODE_PERIOD,
     summary:
-      'Aplicación móvil y backend propio desarrollados de extremo a extremo, integrados con los servicios logísticos de Dropi y publicados en Google Play.',
+      "Mobile app and its own backend built end to end, integrated with Dropi's logistics services and published on Google Play.",
     problem:
-      'El producto necesitaba una primera versión completa —app, API y despliegue— capaz de apoyarse en flujos de fulfillment ya existentes.',
+      'The product needed a complete first version — app, API and deployment — able to build on existing fulfilment workflows.',
     contribution: [
-      'Diseñé y desarrollé la aplicación móvil inicial con React Native y TypeScript.',
-      'Desarrollé de forma autónoma el backend con Node.js, Express y MongoDB, incluyendo el modelado de datos, las APIs y las integraciones.',
-      'Integré la aplicación con los servicios logísticos de Dropi.',
-      'Configuré la infraestructura de backend y los despliegues en Google Cloud Platform.',
+      'Designed and developed the initial mobile application with React Native and TypeScript.',
+      'Independently developed the backend with Node.js, Express and MongoDB, including database modelling, APIs and integrations.',
+      "Integrated the application with Dropi's logistics services.",
+      'Configured backend infrastructure and deployments on Google Cloud Platform.',
     ],
-    technologies: ['react-native', 'typescript', 'nodejs', 'express', 'mongodb', 'gcp', 'rest-apis', 'api-integration', 'cross-platform-mobile', 'google-play'],
-    metrics: [{ label: 'Google Play', value: '10K+ descargas' }],
+    technologies: [
+      'react-native',
+      'typescript',
+      'nodejs',
+      'express',
+      'mongodb',
+      'gcp',
+      'rest-apis',
+      'api-integration',
+      'cross-platform-mobile',
+      'google-play',
+    ],
+    metrics: [{ label: 'Google Play', value: '10K+ downloads' }],
     links: [],
     featured: true,
-    visual: { tone: 'olive', monogram: 'EA', caption: 'Producto de extremo a extremo' },
-    pending: ['Enlace a la ficha de Google Play.'],
+    visual: { tone: 'olive', monogram: 'EA', caption: 'End-to-end product' },
+    pending: ['Google Play listing link.'],
   },
   {
     id: 'credirebaja-app',
@@ -291,18 +321,17 @@ export const PROJECTS: readonly Project[] = [
     kind: 'mobile',
     period: CASAPP_PERIOD,
     summary:
-      'Aplicación móvil desarrollada desde cero con React Native, implementando la funcionalidad disponible en su versión publicada.',
-    problem:
-      'El cliente requería una aplicación móvil propia a partir de cero.',
+      'Mobile application developed from scratch with React Native, implementing the functionality available in its published version.',
+    problem: 'The client required its own mobile application, starting from nothing.',
     contribution: [
-      'Desarrollé la aplicación desde cero con React Native.',
-      'Implementé la funcionalidad disponible en su versión publicada.',
+      'Developed the application from scratch with React Native.',
+      'Implemented the functionality available in its published version.',
     ],
     technologies: ['react-native', 'cross-platform-mobile'],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'clay', monogram: 'CR', caption: 'App financiera' },
+    visual: { tone: 'clay', monogram: 'CR', caption: 'Consumer finance app' },
   },
   {
     id: 'vaf-legal',
@@ -311,17 +340,17 @@ export const PROJECTS: readonly Project[] = [
     kind: 'web',
     period: CASAPP_PERIOD,
     summary:
-      'Aplicación web desarrollada de extremo a extremo: frontend, backend, modelado de base de datos, arquitectura y despliegues.',
-    problem: 'El cliente necesitaba una aplicación web propia y su infraestructura asociada.',
+      'Web application developed end to end: frontend, backend, database modelling, architecture and deployments.',
+    problem: 'The client needed its own web application and the infrastructure behind it.',
     contribution: [
-      'Cubrí frontend, backend, modelado de base de datos, arquitectura y despliegues.',
+      'Covered frontend, backend, database modelling, architecture and deployments.',
     ],
     technologies: [],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'ink', monogram: 'VL', caption: 'Aplicación web' },
-    pending: ['Stack técnico específico: el CV no detalla las tecnologías de este proyecto.'],
+    visual: { tone: 'ink', monogram: 'VL', caption: 'Web application' },
+    pending: ["Specific stack: the CV does not detail this project's technologies."],
   },
   {
     id: 'ayh-grupo',
@@ -330,111 +359,107 @@ export const PROJECTS: readonly Project[] = [
     kind: 'web',
     period: CASAPP_PERIOD,
     summary:
-      'Aplicación web desarrollada de extremo a extremo: frontend, backend, modelado de base de datos, arquitectura y despliegues.',
-    problem: 'El cliente necesitaba una aplicación web propia y su infraestructura asociada.',
+      'Web application developed end to end: frontend, backend, database modelling, architecture and deployments.',
+    problem: 'The client needed its own web application and the infrastructure behind it.',
     contribution: [
-      'Cubrí frontend, backend, modelado de base de datos, arquitectura y despliegues.',
+      'Covered frontend, backend, database modelling, architecture and deployments.',
     ],
     technologies: [],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'olive', monogram: 'AG', caption: 'Aplicación web' },
-    pending: ['Stack técnico específico: el CV no detalla las tecnologías de este proyecto.'],
+    visual: { tone: 'olive', monogram: 'AG', caption: 'Web application' },
+    pending: ["Specific stack: the CV does not detail this project's technologies."],
   },
   {
     id: 'casapp-modules',
-    name: 'Módulos sobre aplicaciones Angular y React',
+    name: 'Modules for Angular and React applications',
     company: 'Casapp',
     kind: 'web',
     period: CASAPP_PERIOD,
-    summary:
-      'Construcción y mantenimiento de módulos dentro de aplicaciones Angular y React ya en producción.',
-    problem:
-      'Los productos existentes requerían nuevas funcionalidades sin interrumpir su operación.',
-    contribution: ['Construí y mantuve módulos en aplicaciones Angular y React existentes.'],
+    summary: 'Modules built and maintained inside existing Angular and React applications.',
+    problem: 'Existing products required new functionality without disrupting their operation.',
+    contribution: ['Built and maintained modules for existing Angular and React applications.'],
     technologies: ['angular', 'react'],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'petrol', monogram: 'MA', caption: 'Mantenimiento evolutivo' },
+    visual: { tone: 'petrol', monogram: 'MA', caption: 'Ongoing development' },
   },
   {
     id: 'casapp-mobile-features',
-    name: 'Funcionalidades móviles: red social y tarjetas de crédito',
+    name: 'Mobile features: social networking and credit cards',
     company: 'Casapp',
     kind: 'mobile',
     period: CASAPP_PERIOD,
     summary:
-      'Desarrollo de funcionalidades para aplicaciones móviles de red social y de gestión de tarjetas de crédito.',
+      'Features developed for social networking and credit card management mobile applications.',
     problem:
-      'Los productos móviles del cliente necesitaban ampliar funcionalidades sobre bases ya existentes.',
+      "The client's mobile products needed to extend functionality on top of existing codebases.",
     contribution: [
-      'Desarrollé funcionalidades para una aplicación de red social y para una de gestión de tarjetas de crédito.',
+      'Developed features for a social networking app and for a credit card management app.',
     ],
     technologies: [],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'clay', monogram: 'FM', caption: 'Funcionalidades móviles' },
-    pending: ['Stack técnico específico: el CV no detalla las tecnologías de estas aplicaciones.'],
+    visual: { tone: 'clay', monogram: 'FM', caption: 'Mobile features' },
+    pending: ['Specific stack: the CV does not detail these applications technologies.'],
   },
   {
     id: 'tresuelve',
     name: 'TResuelve',
-    company: 'Infodec · cliente Claro',
+    company: 'Infodec · client Claro',
     kind: 'web',
     period: INFODEC_PERIOD,
     summary:
-      'Funcionalidades de frontend para el módulo T-Resuelve dentro de la aplicación Angular de Claro.',
+      "Frontend functionality for the T-Resuelve module inside Claro's Angular application.",
     problem:
-      'El módulo requería nuevas funcionalidades de cara al usuario dentro de una aplicación corporativa en operación.',
-    contribution: ['Desarrollé funcionalidades de frontend para el módulo T-Resuelve.'],
+      'The module required new user-facing functionality inside a corporate application already in operation.',
+    contribution: ['Developed frontend functionality for the T-Resuelve module.'],
     technologies: ['angular'],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'ink', monogram: 'TR', caption: 'Módulo corporativo' },
+    visual: { tone: 'ink', monogram: 'TR', caption: 'Corporate module' },
   },
   {
     id: 'coupons-platform',
-    name: 'Plataforma de cupones para e-commerce',
+    name: 'E-commerce coupon platform',
     company: 'Freelance',
     kind: 'web',
     period: FREELANCE_PERIOD,
-    summary:
-      'Plataforma web de cupones para comercio electrónico junto con su aplicación móvil.',
+    summary: 'E-commerce coupon platform together with its mobile application.',
     problem:
-      'El cliente necesitaba una plataforma de cupones accesible tanto desde web como desde dispositivos móviles.',
+      'The client needed a coupon platform reachable from both the web and mobile devices.',
     contribution: [
-      'Desarrollé la plataforma web con Angular, PHP y MySQL.',
-      'Desarrollé la aplicación móvil con React Native.',
+      'Developed the web platform with Angular, PHP and MySQL.',
+      'Developed the mobile application with React Native.',
     ],
     technologies: ['angular', 'php', 'mysql', 'react-native'],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'olive', monogram: 'PC', caption: 'Web y móvil' },
+    visual: { tone: 'olive', monogram: 'PC', caption: 'Web and mobile' },
   },
   {
     id: 'victorum-web',
-    name: 'Victorum — web y landings',
+    name: 'Victorum — web and landing pages',
     company: 'Victorum Group',
     kind: 'web',
     period: VICTORUM_PERIOD,
     summary:
-      'Interfaces web, páginas de aterrizaje y funcionalidades de aplicación para los productos de la compañía.',
-    problem:
-      'La compañía necesitaba presencia web y evolución continua de sus productos digitales.',
+      'Web interfaces, landing pages and application features for the company products.',
+    problem: 'The company needed a web presence and continuous evolution of its digital products.',
     contribution: [
-      'Desarrollé interfaces web, landings y funcionalidades con React, Angular, JavaScript y PHP.',
-      'Apoyé la gestión de bases de datos y la operación de servidores monolíticos.',
+      'Developed web interfaces, landing pages and application features with React, Angular, JavaScript and PHP.',
+      'Supported database management and monolithic server operations.',
     ],
     technologies: ['react', 'angular', 'javascript', 'php'],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'petrol', monogram: 'VW', caption: 'Interfaces y landings' },
+    visual: { tone: 'petrol', monogram: 'VW', caption: 'Interfaces and landings' },
   },
   {
     id: 'custos-app',
@@ -442,47 +467,47 @@ export const PROJECTS: readonly Project[] = [
     company: 'Victorum Group',
     kind: 'mobile',
     period: VICTORUM_PERIOD,
-    summary:
-      'Mantenimiento de la aplicación móvil publicada de la compañía.',
-    problem: 'La aplicación en producción requería mantenimiento continuo.',
-    contribution: ['Realicé el mantenimiento de la aplicación móvil publicada.'],
+    summary: 'Maintenance of the company published mobile application.',
+    problem: 'The application in production required continuous maintenance.',
+    contribution: ['Maintained the published mobile application.'],
     technologies: ['google-play'],
-    metrics: [{ label: 'Google Play', value: '50K+ descargas' }],
+    metrics: [{ label: 'Google Play', value: '50K+ downloads' }],
     links: [],
     featured: false,
-    visual: { tone: 'clay', monogram: 'CA', caption: 'App en producción' },
-    pending: ['Stack técnico específico: el CV no detalla las tecnologías de la aplicación.'],
+    visual: { tone: 'clay', monogram: 'CA', caption: 'App in production' },
+    pending: ["Specific stack: the CV does not detail the application's technologies."],
   },
   {
     id: 'global-circuit-ops',
-    name: 'Funcionalidades web/Android y reportería operativa',
+    name: 'Web/Android features and operational reporting',
     company: 'Global Circuit',
     kind: 'web',
     period: GLOBAL_CIRCUIT_PERIOD,
     summary:
-      'Desarrollo de funcionalidades para aplicaciones web y Android, y generación de reportes operativos con MySQL.',
+      'Features for web and Android applications, plus operational reports generated with MySQL.',
     problem:
-      'La operación requería reportes fiables y ajustes continuos sobre las aplicaciones internas.',
+      'Operations needed reliable reporting and continuous adjustments to the internal applications.',
     contribution: [
-      'Desarrollé funcionalidades de aplicaciones web y Android.',
-      'Generé reportes operativos con MySQL.',
+      'Developed web and Android application features.',
+      'Generated operational reports with MySQL.',
     ],
     technologies: ['mysql'],
     metrics: [],
     links: [],
     featured: false,
-    visual: { tone: 'ink', monogram: 'GC', caption: 'Operación y datos' },
-    pending: ['Stack de las aplicaciones web y Android: no detallado en el CV.'],
+    visual: { tone: 'ink', monogram: 'GC', caption: 'Operations and data' },
+    pending: ['Stack of the web and Android applications: not detailed in the CV.'],
   },
   {
     id: 'lead-is-retail',
-    name: 'Aplicación web retail',
+    name: 'Retail web application',
     company: 'Lead IS Consulting',
     kind: 'web',
     period: LEAD_IS_PERIOD,
-    summary: 'Apoyo al desarrollo y mantenimiento de una aplicación web de retail basada en Angular.',
-    problem: 'La aplicación en operación necesitaba soporte y mantenimiento continuos.',
-    contribution: ['Apoyé el desarrollo y el mantenimiento de la aplicación.'],
+    summary:
+      'Support for the development and maintenance of an Angular-based retail web application.',
+    problem: 'The application in operation needed ongoing support and maintenance.',
+    contribution: ['Supported the development and maintenance of the application.'],
     technologies: ['angular'],
     metrics: [],
     links: [],

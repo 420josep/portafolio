@@ -8,57 +8,57 @@ import type {
 export const TECHNOLOGY_CATEGORIES: readonly TechnologyCategory[] = [
   {
     id: 'languages',
-    label: 'Lenguajes de programación',
-    description: 'Lenguajes con los que escribo la lógica de aplicación y los servicios.',
+    label: 'Programming languages',
+    description: 'Languages I write application logic and services in.',
     order: 1,
   },
   {
     id: 'frameworks',
-    label: 'Frameworks y librerías',
-    description: 'Herramientas sobre las que construyo interfaces, apps móviles y APIs.',
+    label: 'Frameworks and libraries',
+    description: 'Tools I build interfaces, mobile apps and APIs on top of.',
     order: 2,
   },
   {
     id: 'frontend',
-    label: 'Frontend y arquitectura de interfaz',
-    description: 'Fundamentos de la capa visual y decisiones de estructura en el cliente.',
+    label: 'Frontend and interface architecture',
+    description: 'Foundations of the view layer and client-side structure decisions.',
     order: 3,
   },
   {
     id: 'backend',
-    label: 'Backend y servicios',
-    description: 'Diseño e integración de APIs, servicios y comunicación entre sistemas.',
+    label: 'Backend and services',
+    description: 'API design and integration, services and communication between systems.',
     order: 4,
   },
   {
     id: 'databases',
-    label: 'Bases de datos y mensajería',
-    description: 'Persistencia, caché y transporte asíncrono de mensajes.',
+    label: 'Databases and messaging',
+    description: 'Persistence, caching and asynchronous message transport.',
     order: 5,
   },
   {
     id: 'devops',
-    label: 'DevOps e infraestructura',
-    description: 'Contenedores, despliegues y operación en la nube.',
+    label: 'DevOps and infrastructure',
+    description: 'Containers, deployments and cloud operations.',
     order: 6,
   },
   {
     id: 'tools',
-    label: 'Herramientas y plataformas',
-    description: 'Entorno de trabajo diario y plataformas de distribución.',
+    label: 'Tools and platforms',
+    description: 'Day-to-day working environment and distribution platforms.',
     order: 7,
   },
   {
     id: 'practices',
-    label: 'Prácticas y otros conocimientos',
-    description: 'Metodologías y enfoques de trabajo aplicados en los proyectos.',
+    label: 'Practices and other skills',
+    description: 'Methodologies and working approaches applied across the projects.',
     order: 8,
   },
 ] as const;
 
 /**
- * Registro único de tecnologías. El tipo `Record<TechnologyId, …>` obliga a que
- * cada identificador declarado en los tipos exista aquí y viceversa.
+ * Single technology registry. The `Record<TechnologyId, …>` type forces every
+ * identifier declared in the types to exist here, and the other way round.
  */
 export const TECHNOLOGIES: Record<TechnologyId, TechnologyDefinition> = {
   typescript: { name: 'TypeScript', category: 'languages' },
@@ -78,17 +78,17 @@ export const TECHNOLOGIES: Record<TechnologyId, TechnologyDefinition> = {
 
   html5: { name: 'HTML5', category: 'frontend' },
   css3: { name: 'CSS3', category: 'frontend' },
-  microfrontends: { name: 'Arquitectura microfrontend', category: 'frontend' },
-  'frontend-architecture': { name: 'Arquitectura frontend', category: 'frontend' },
+  microfrontends: { name: 'Microfrontend architecture', category: 'frontend' },
+  'frontend-architecture': { name: 'Frontend architecture', category: 'frontend' },
 
   nodejs: { name: 'Node.js', category: 'backend' },
-  'rest-apis': { name: 'APIs REST', category: 'backend' },
+  'rest-apis': { name: 'REST APIs', category: 'backend' },
   graphql: { name: 'GraphQL', category: 'backend' },
-  microservices: { name: 'Microservicios', category: 'backend' },
+  microservices: { name: 'Microservices', category: 'backend' },
   oauth: {
     name: 'OAuth',
     category: 'backend',
-    note: 'Autenticación de servicios logísticos externos.',
+    note: 'Authentication for external logistics services.',
   },
 
   mongodb: { name: 'MongoDB', category: 'databases' },
@@ -107,21 +107,21 @@ export const TECHNOLOGIES: Record<TechnologyId, TechnologyDefinition> = {
   'claude-code': {
     name: 'Claude Code',
     category: 'tools',
-    note: 'Desarrollo asistido por IA manteniendo la dirección técnica.',
+    note: 'AI-assisted development while keeping technical direction.',
   },
-  npm: { name: 'npm', category: 'tools', note: 'Publicación de paquetes internos.' },
-  'google-play': { name: 'Google Play', category: 'tools', note: 'Publicación de aplicaciones.' },
+  npm: { name: 'npm', category: 'tools', note: 'Publishing internal packages.' },
+  'google-play': { name: 'Google Play', category: 'tools', note: 'Application releases.' },
 
   scrum: { name: 'Scrum', category: 'practices' },
   'design-systems': { name: 'Design Systems', category: 'practices' },
-  'ai-assisted-development': { name: 'Desarrollo asistido por IA', category: 'practices' },
-  'cross-platform-mobile': { name: 'Móvil multiplataforma', category: 'practices' },
-  'api-integration': { name: 'Integración de APIs', category: 'practices' },
+  'ai-assisted-development': { name: 'AI-assisted development', category: 'practices' },
+  'cross-platform-mobile': { name: 'Cross-platform mobile', category: 'practices' },
+  'api-integration': { name: 'API integration', category: 'practices' },
 };
 
 /**
- * Tecnologías listadas en el CV que no tienen proyectos con fechas asociadas.
- * Se muestran como conocimiento declarado, nunca como experiencia calculada.
+ * Technologies listed in the CV with no dated projects attached. They are shown
+ * as declared knowledge, never as calculated experience.
  */
 export const DECLARED_TECHNOLOGIES: readonly TechnologyId[] = [
   'nextjs',
@@ -138,8 +138,9 @@ export const DECLARED_TECHNOLOGIES: readonly TechnologyId[] = [
 ];
 
 /**
- * Especialización principal según el CV. Es una declaración del documento, no
- * un cálculo: se muestra junto a las cifras medidas, nunca en su lugar.
+ * Primary specialisation as stated in the CV. It is a claim from the document,
+ * not a calculation: it is shown next to the measured figures, never instead of
+ * them.
  */
 export const PRIMARY_SPECIALIZATION: readonly TechnologyId[] = [
   'react',
@@ -156,7 +157,7 @@ export function getTechnologyCategory(id: TechnologyCategoryId): TechnologyCateg
   const category = TECHNOLOGY_CATEGORIES.find((item) => item.id === id);
 
   if (!category) {
-    throw new Error(`Categoría de tecnología desconocida: ${id}`);
+    throw new Error(`Unknown technology category: ${id}`);
   }
 
   return category;

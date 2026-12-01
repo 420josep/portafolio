@@ -15,72 +15,72 @@ import {
 } from './format';
 
 describe('formatMonths', () => {
-  it('describe duraciones en español', () => {
-    expect(formatMonths(0)).toBe('Sin periodo registrado');
-    expect(formatMonths(1)).toBe('1 mes');
-    expect(formatMonths(11)).toBe('11 meses');
-    expect(formatMonths(12)).toBe('1 año');
-    expect(formatMonths(13)).toBe('1 año 1 mes');
-    expect(formatMonths(37)).toBe('3 años 1 mes');
+  it('describes durations in plain English', () => {
+    expect(formatMonths(0)).toBe('No recorded period');
+    expect(formatMonths(1)).toBe('1 month');
+    expect(formatMonths(11)).toBe('11 months');
+    expect(formatMonths(12)).toBe('1 year');
+    expect(formatMonths(13)).toBe('1 year 1 month');
+    expect(formatMonths(37)).toBe('3 years 1 month');
   });
 });
 
 describe('formatMonthsCompact', () => {
-  it('abrevia para espacios reducidos', () => {
+  it('abbreviates for tight spaces', () => {
     expect(formatMonthsCompact(0)).toBe('—');
     expect(formatMonthsCompact(5)).toBe('5m');
-    expect(formatMonthsCompact(24)).toBe('2a');
-    expect(formatMonthsCompact(37)).toBe('3a 1m');
+    expect(formatMonthsCompact(24)).toBe('2y');
+    expect(formatMonthsCompact(37)).toBe('3y 1m');
   });
 });
 
 describe('formatYears', () => {
-  it('usa un decimal con coma', () => {
-    expect(formatYears(69)).toBe('5,8 años');
-    expect(formatYears(12)).toBe('1,0 años');
+  it('uses a single decimal', () => {
+    expect(formatYears(69)).toBe('5.8 years');
+    expect(formatYears(12)).toBe('1.0 years');
   });
 });
 
 describe('formatPeriod', () => {
-  it('formatea periodos cerrados y abiertos', () => {
+  it('formats closed and open periods', () => {
     const closed = { start: '2024-01', end: '2026-10', precision: 'exact' } as Period;
     const open = { start: '2024-01', end: 'present', precision: 'exact' } as Period;
 
-    expect(formatPeriod(closed)).toBe('ene 2024 — oct 2026');
-    expect(formatPeriod(open)).toBe('ene 2024 — actualidad');
+    expect(formatPeriod(closed)).toBe('Jan 2024 — Oct 2026');
+    expect(formatPeriod(open)).toBe('Jan 2024 — present');
   });
 });
 
 describe('formatRange', () => {
-  it('colapsa un rango de un solo mes', () => {
-    expect(formatRange('2024-01', '2024-01')).toBe('ene 2024');
+  it('collapses a single-month range', () => {
+    expect(formatRange('2024-01', '2024-01')).toBe('Jan 2024');
   });
 
-  it('devuelve un guion cuando falta un extremo', () => {
+  it('returns a dash when an end is missing', () => {
     expect(formatRange(null, '2024-01')).toBe('—');
     expect(formatRange(null, null)).toBe('—');
   });
 });
 
-describe('etiquetas de nivel', () => {
-  it('traduce el nivel y su justificación', () => {
-    expect(formatLevel('core')).toBe('Núcleo');
-    expect(formatLevel('declared')).toBe('Declarada');
-    expect(describeLevel('core')).toContain('36 meses');
+describe('level labels', () => {
+  it('exposes the label and its justification', () => {
+    expect(formatLevel('core')).toBe('Core');
+    expect(formatLevel('declared')).toBe('Declared');
+    expect(describeLevel('core')).toContain('36 months');
   });
 });
 
 describe('formatPrecision', () => {
-  it('solo advierte en estimaciones aproximadas', () => {
-    expect(formatPrecision('approximate')).toBe('Estimación aproximada');
+  it('only warns on approximate estimates', () => {
+    expect(formatPrecision('approximate')).toBe('Approximate estimate');
     expect(formatPrecision('exact')).toBeNull();
   });
 });
 
 describe('formatProjectCount', () => {
-  it('concuerda en número', () => {
-    expect(formatProjectCount(0)).toBe('Sin proyectos con fechas');
-    expect(formatProjectCount(1)).toBe('1 proyecto');
-    expect(formatProjectCount(4)).toBe('4 proyectos');
+  it('agrees in number', () => {
+    expect(formatProjectCount(0)).toBe('No dated projects');
+    expect(formatProjectCount(1)).toBe('1 project');
+    expect(formatProjectCount(4)).toBe('4 projects');
   });
 });

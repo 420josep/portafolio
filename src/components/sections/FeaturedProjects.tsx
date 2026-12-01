@@ -12,16 +12,16 @@ export function FeaturedProjects() {
 
   return (
     <section
-      id="proyectos"
-      aria-labelledby="proyectos-titulo"
+      id="projects"
+      aria-labelledby="projects-title"
       className="bg-canvas-raised border-line border-y"
     >
       <div className="shell py-section">
         <SectionHeading
-          index="02 — Proyectos"
-          title="Trabajo destacado"
-          id="proyectos-titulo"
-          description="Productos en producción, librerías internas e infraestructura. Cada ficha indica el problema que resolvía y mi participación concreta."
+          index="02 — Projects"
+          title="Selected work"
+          id="projects-title"
+          description="Products in production, internal libraries and infrastructure. Each entry states the problem it solved and exactly what I did."
         />
 
         <div className="mt-20 space-y-20">
@@ -42,8 +42,8 @@ export function FeaturedProjects() {
               className="border-line-strong hover:border-ink hover:bg-canvas rounded-full border px-7 py-3 text-sm transition-colors duration-200"
             >
               {showAll
-                ? 'Ver solo los destacados'
-                : `Ver los ${String(rest.length)} proyectos restantes`}
+                ? 'Show only the featured ones'
+                : `Show the other ${String(rest.length)} projects`}
             </button>
           </div>
         ) : null}

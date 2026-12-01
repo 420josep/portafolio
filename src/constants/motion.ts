@@ -1,6 +1,6 @@
 /**
- * Tokens de movimiento compartidos. Centralizarlos evita que cada componente
- * invente duraciones y mantiene las transiciones coherentes en todo el sitio.
+ * Shared motion tokens. Centralising them stops each component from inventing
+ * its own durations and keeps transitions coherent across the site.
  */
 export const DURATION = {
   instant: 0.12,
@@ -11,12 +11,12 @@ export const DURATION = {
 
 export type EaseTuple = [number, number, number, number];
 
-/** Curva principal: entrada rápida y salida larga, típica del movimiento editorial. */
+/** Main curve: quick entry, long settle — the editorial feel. */
 export const EASE_EDITORIAL: EaseTuple = [0.22, 1, 0.36, 1];
 export const EASE_EXIT: EaseTuple = [0.4, 0, 1, 1];
 
-/** Desplazamiento vertical por defecto de las entradas al hacer scroll. */
+/** Default vertical offset for scroll-triggered entrances. */
 export const REVEAL_OFFSET = 18;
 
-/** Retardo entre hijos de una lista animada en cascada. */
+/** Delay between children of a staggered list. */
 export const STAGGER = 0.06;

@@ -11,14 +11,14 @@ import { WORK_EXPERIENCE } from './work-experience';
 
 const REFERENCE = '2026-12' as const;
 
-describe('catálogo de proyectos', () => {
-  it('no tiene identificadores repetidos', () => {
+describe('project catalog', () => {
+  it('has no duplicate identifiers', () => {
     const ids = PROJECTS.map((project) => project.id);
 
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('solo referencia tecnologías registradas', () => {
+  it('only references registered technologies', () => {
     const known = new Set(Object.keys(TECHNOLOGIES));
 
     for (const project of PROJECTS) {
@@ -28,7 +28,7 @@ describe('catálogo de proyectos', () => {
     }
   });
 
-  it('usa fechas válidas y periodos coherentes', () => {
+  it('uses valid dates and coherent periods', () => {
     for (const project of PROJECTS) {
       expect(isYearMonth(project.period.start)).toBe(true);
       expect(project.period.end === 'present' || isYearMonth(project.period.end)).toBe(true);
@@ -36,7 +36,7 @@ describe('catálogo de proyectos', () => {
     }
   });
 
-  it('describe cada proyecto con resumen, problema y aportación', () => {
+  it('describes every project with summary, problem and contribution', () => {
     for (const project of PROJECTS) {
       expect(project.summary.length).toBeGreaterThan(0);
       expect(project.problem.length).toBeGreaterThan(0);
@@ -44,7 +44,7 @@ describe('catálogo de proyectos', () => {
     }
   });
 
-  it('declara el stack pendiente cuando no hay tecnologías conocidas', () => {
+  it('records a pending stack when no technologies are known', () => {
     for (const project of PROJECTS) {
       if (project.technologies.length === 0) {
         expect(project.pending?.length ?? 0).toBeGreaterThan(0);
@@ -52,20 +52,20 @@ describe('catálogo de proyectos', () => {
     }
   });
 
-  it('mantiene varios proyectos destacados', () => {
+  it('keeps several featured projects', () => {
     expect(PROJECTS.filter((project) => project.featured).length).toBeGreaterThanOrEqual(4);
   });
 });
 
-describe('experiencia profesional', () => {
-  it('asocia cada proyecto a un único puesto', () => {
+describe('professional experience', () => {
+  it('attaches every project to exactly one role', () => {
     const referenced = WORK_EXPERIENCE.flatMap((job) => job.projectIds);
 
     expect(new Set(referenced).size).toBe(referenced.length);
     expect([...referenced].sort()).toEqual([...PROJECTS.map((p) => p.id)].sort());
   });
 
-  it('contiene cada proyecto dentro del periodo de su puesto', () => {
+  it('contains every project inside its role period', () => {
     for (const job of WORK_EXPERIENCE) {
       const jobInterval = resolvePeriod(job.period, REFERENCE);
 
@@ -86,7 +86,7 @@ describe('experiencia profesional', () => {
     }
   });
 
-  it('cubre los mismos meses de calendario que el catálogo de proyectos', () => {
+  it('covers the same calendar months as the project catalog', () => {
     const jobs = WORK_EXPERIENCE.map((job) => resolvePeriod(job.period, REFERENCE));
     const projects = PROJECTS.map((project) => resolvePeriod(project.period, REFERENCE));
 
@@ -94,8 +94,8 @@ describe('experiencia profesional', () => {
   });
 });
 
-describe('registro de tecnologías', () => {
-  it('asigna cada tecnología a una categoría existente', () => {
+describe('technology registry', () => {
+  it('assigns every technology to an existing category', () => {
     const categories = new Set(TECHNOLOGY_CATEGORIES.map((category) => category.id));
 
     for (const definition of Object.values(TECHNOLOGIES)) {
@@ -103,13 +103,13 @@ describe('registro de tecnologías', () => {
     }
   });
 
-  it('no repite el orden de las categorías', () => {
+  it('does not repeat category ordering', () => {
     const orders = TECHNOLOGY_CATEGORIES.map((category) => category.order);
 
     expect(new Set(orders).size).toBe(orders.length);
   });
 
-  it('coincide la lista de conocimiento declarado con el cálculo', () => {
+  it('matches the declared knowledge list with the calculation', () => {
     const computed = buildTechnologyExperience({
       projects: PROJECTS,
       technologies: TECHNOLOGIES,
@@ -121,7 +121,7 @@ describe('registro de tecnologías', () => {
     expect([...computed].sort()).toEqual([...DECLARED_TECHNOLOGIES].sort());
   });
 
-  it('no deja tecnologías registradas fuera de la especialización ni del cálculo', () => {
+  it('keeps the registry free of duplicate identifiers', () => {
     const ids = Object.keys(TECHNOLOGIES) as TechnologyId[];
 
     expect(ids.length).toBeGreaterThan(0);
@@ -129,8 +129,8 @@ describe('registro de tecnologías', () => {
   });
 });
 
-describe('perfil', () => {
-  it('expone un enlace en cada canal disponible salvo la ubicación', () => {
+describe('profile', () => {
+  it('exposes a link on every available channel except location', () => {
     for (const channel of PROFILE.contact) {
       if (channel.status === 'available' && channel.id !== 'location') {
         expect(channel.href).not.toBeNull();
@@ -142,13 +142,13 @@ describe('perfil', () => {
     }
   });
 
-  it('describe el perfil con resumen y propuesta de valor', () => {
+  it('describes the profile with summary and value proposition', () => {
     expect(PROFILE.summary.length).toBeGreaterThan(0);
     expect(PROFILE.valueProposition.length).toBeGreaterThan(0);
     expect(PROFILE.focusAreas.length).toBeGreaterThanOrEqual(3);
   });
 
-  it('usa periodos válidos en formación', () => {
+  it('uses valid periods for education', () => {
     for (const item of PROFILE.education) {
       expect(() => resolvePeriod(item.period, REFERENCE)).not.toThrow();
     }

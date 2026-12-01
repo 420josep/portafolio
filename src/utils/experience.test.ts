@@ -32,8 +32,8 @@ function project(
     company: 'Fixture',
     kind: 'web',
     period,
-    summary: 'Resumen de prueba.',
-    problem: 'Problema de prueba.',
+    summary: 'Test summary.',
+    problem: 'Test problem.',
     contribution: [],
     technologies,
     metrics: [],
@@ -52,38 +52,38 @@ const registry = {
 } as unknown as Readonly<Record<TechnologyId, TechnologyDefinition>>;
 
 describe('resolvePeriod', () => {
-  it('resuelve un periodo cerrado', () => {
+  it('resolves a closed period', () => {
     expect(resolvePeriod(exact('2024-01', '2024-12'), REFERENCE)).toEqual({
       start: 24288,
       end: 24299,
     });
   });
 
-  it('resuelve un periodo abierto contra el mes de referencia', () => {
+  it('resolves an open period against the reference month', () => {
     const open = { start: '2026-01', end: 'present', precision: 'exact' } as Period;
     const resolved = resolvePeriod(open, REFERENCE);
 
     expect(resolved.end - resolved.start + 1).toBe(12);
   });
 
-  it('lanza error si el periodo termina antes de empezar', () => {
+  it('throws when a period ends before it starts', () => {
     expect(() => resolvePeriod(exact('2024-12', '2024-01'), REFERENCE)).toThrow();
   });
 });
 
 describe('deriveLevel', () => {
-  it('marca como declarada cualquier tecnología sin proyectos', () => {
+  it('marks any technology without projects as declared', () => {
     expect(deriveLevel(0, 0)).toBe('declared');
     expect(deriveLevel(120, 0)).toBe('declared');
   });
 
-  it('exige meses y proyectos para el nivel núcleo', () => {
+  it('requires both months and projects for the core level', () => {
     expect(deriveLevel(36, 3)).toBe('core');
     expect(deriveLevel(35, 3)).toBe('advanced');
     expect(deriveLevel(36, 2)).toBe('advanced');
   });
 
-  it('aplica los umbrales intermedios', () => {
+  it('applies the intermediate thresholds', () => {
     expect(deriveLevel(18, 2)).toBe('advanced');
     expect(deriveLevel(18, 1)).toBe('intermediate');
     expect(deriveLevel(6, 1)).toBe('intermediate');
@@ -92,7 +92,7 @@ describe('deriveLevel', () => {
 });
 
 describe('buildTechnologyExperience', () => {
-  it('suma periodos separados de la misma tecnología', () => {
+  it('adds separate periods of the same technology', () => {
     const technologies = buildTechnologyExperience({
       projects: [
         project('a', exact('2022-01', '2022-12'), ['react', 'typescript']),
@@ -112,7 +112,7 @@ describe('buildTechnologyExperience', () => {
     expect(react?.level).toBe('advanced');
   });
 
-  it('no duplica meses cuando dos proyectos coinciden en el tiempo', () => {
+  it('does not duplicate months when two projects overlap', () => {
     const technologies = buildTechnologyExperience({
       projects: [
         project('a', exact('2024-01', '2024-12'), ['react']),
@@ -128,7 +128,7 @@ describe('buildTechnologyExperience', () => {
     expect(react?.projectCount).toBe(2);
   });
 
-  it('separa el esfuerzo acumulado de los meses de calendario', () => {
+  it('keeps accumulated effort apart from calendar months', () => {
     const technologies = buildTechnologyExperience({
       projects: [
         project('a', exact('2024-01', '2024-12'), ['react']),
@@ -144,7 +144,7 @@ describe('buildTechnologyExperience', () => {
     expect(react?.effortMonths).toBe(36);
   });
 
-  it('marca como aproximada la experiencia derivada de un periodo aproximado', () => {
+  it('flags experience derived from an approximate period', () => {
     const technologies = buildTechnologyExperience({
       projects: [
         project('a', exact('2024-01', '2024-06'), ['react']),
@@ -159,7 +159,7 @@ describe('buildTechnologyExperience', () => {
     expect(technologies.find((item) => item.id === 'typescript')?.precision).toBe('exact');
   });
 
-  it('expone sin experiencia las tecnologías declaradas sin proyectos', () => {
+  it('exposes declared technologies with no experience', () => {
     const technologies = buildTechnologyExperience({
       projects: [project('a', exact('2024-01', '2024-06'), ['react'])],
       technologies: registry,
@@ -174,7 +174,7 @@ describe('buildTechnologyExperience', () => {
     expect(next?.level).toBe('declared');
   });
 
-  it('no repite un proyecto que lista la misma tecnología dos veces', () => {
+  it('does not count a project twice when it lists a technology twice', () => {
     const technologies = buildTechnologyExperience({
       projects: [project('a', exact('2024-01', '2024-06'), ['react', 'react'])],
       technologies: registry,
@@ -184,17 +184,17 @@ describe('buildTechnologyExperience', () => {
     expect(technologies.find((item) => item.id === 'react')?.projectCount).toBe(1);
   });
 
-  it('lanza error si un proyecto referencia una tecnología inexistente', () => {
+  it('throws when a project references an unknown technology', () => {
     expect(() =>
       buildTechnologyExperience({
         projects: [project('a', exact('2024-01', '2024-06'), ['angular'])],
         technologies: registry,
         referenceMonth: REFERENCE,
       }),
-    ).toThrow(/tecnología inexistente/);
+    ).toThrow(/unknown technology/);
   });
 
-  it('ordena de mayor a menor experiencia de calendario', () => {
+  it('sorts by calendar experience, highest first', () => {
     const technologies = buildTechnologyExperience({
       projects: [
         project('a', exact('2020-01', '2024-12'), ['react']),
@@ -209,7 +209,7 @@ describe('buildTechnologyExperience', () => {
 });
 
 describe('buildExperienceSummary', () => {
-  it('une los periodos de todos los proyectos', () => {
+  it('merges the periods of every project', () => {
     const projects = [
       project('a', exact('2024-01', '2024-12'), ['react']),
       project('b', approximate('2024-06', '2025-06'), ['typescript']),
@@ -229,7 +229,7 @@ describe('buildExperienceSummary', () => {
     expect(summary.hasApproximateData).toBe(true);
   });
 
-  it('informa cuando no hay datos aproximados', () => {
+  it('reports when no data is approximate', () => {
     const projects = [project('a', exact('2024-01', '2024-12'), ['react'])];
     const technologies = buildTechnologyExperience({
       projects,
@@ -244,7 +244,7 @@ describe('buildExperienceSummary', () => {
 });
 
 describe('groupTechnologiesByCategory', () => {
-  it('agrupa, ordena y descarta categorías vacías', () => {
+  it('groups, sorts and drops empty categories', () => {
     const technologies = buildTechnologyExperience({
       projects: [project('a', exact('2024-01', '2024-12'), ['react', 'typescript'])],
       technologies: registry,

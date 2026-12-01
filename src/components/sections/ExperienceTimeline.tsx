@@ -7,15 +7,15 @@ const VISIBLE_HIGHLIGHTS = 3;
 export function ExperienceTimeline() {
   return (
     <section
-      id="experiencia"
-      aria-labelledby="experiencia-titulo"
+      id="experience"
+      aria-labelledby="experience-title"
       className="bg-canvas-raised border-line border-y"
     >
       <div className="shell py-section">
         <SectionHeading
-          index="04 — Trayectoria"
-          title="Experiencia profesional"
-          id="experiencia-titulo"
+          index="04 — Career"
+          title="Professional experience"
+          id="experience-title"
         />
 
         <ol className="mt-20">
@@ -61,7 +61,7 @@ export function ExperienceTimeline() {
                       <details className="group mt-5">
                         <summary className="text-ink hover:text-clay marker:content-none inline-flex cursor-pointer items-center gap-2 text-sm transition-colors">
                           <span className="border-ink/30 group-hover:border-clay border-b pb-0.5">
-                            {`Ver ${String(extra.length)} responsabilidades más`}
+                            {`Show ${String(extra.length)} more responsibilities`}
                           </span>
                         </summary>
                         <ul className="mt-4 space-y-3">

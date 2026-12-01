@@ -52,13 +52,13 @@ export function Header() {
         <Link
           to="/"
           className="group flex items-baseline gap-3"
-          aria-label={`${PROFILE.name}, ir al inicio`}
+          aria-label={`${PROFILE.name}, back to home`}
         >
           <span className="font-display text-xl tracking-tight">{PROFILE.name}</span>
           <span className="eyebrow text-ink-subtle hidden sm:inline">{PROFILE.title}</span>
         </Link>
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
           {NAVIGATION.map((item) => (
             <NavLink
               key={item.to}
@@ -86,10 +86,10 @@ export function Header() {
             </NavLink>
           ))}
           <a
-            href="/#contacto"
+            href="/#contact"
             className="border-line-strong hover:border-ink rounded-full border px-5 py-2 text-sm transition-colors duration-200"
           >
-            Contacto
+            Contact
           </a>
         </nav>
 
@@ -97,8 +97,8 @@ export function Header() {
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
-          aria-controls="menu-movil"
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
           className="border-line-strong hover:border-ink flex size-11 items-center justify-center rounded-full border transition-colors duration-200 md:hidden"
         >
           {open ? (
@@ -112,19 +112,19 @@ export function Header() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            id="menu-movil"
+            id="mobile-menu"
             ref={panelRef}
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
-            aria-label="Menú de navegación"
+            aria-label="Navigation menu"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
             className="bg-canvas border-line fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto border-t md:hidden"
           >
-            <nav aria-label="Navegación móvil" className="shell flex flex-col py-10">
+            <nav aria-label="Mobile navigation" className="shell flex flex-col py-10">
               {NAVIGATION.map((item) => (
                 <Link
                   key={item.to}
@@ -136,7 +136,7 @@ export function Header() {
                   <span className="text-ink-subtle text-right text-xs">{item.description}</span>
                 </Link>
               ))}
-              <p className="eyebrow text-ink-subtle mt-10 mb-4">En esta página</p>
+              <p className="eyebrow text-ink-subtle mt-10 mb-4">On this page</p>
               {HOME_SECTIONS.map((item) => (
                 <a
                   key={item.to}

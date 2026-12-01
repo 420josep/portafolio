@@ -11,15 +11,15 @@ export interface ProjectLink {
   readonly kind: ProjectLinkKind;
 }
 
-/** Dato cuantitativo tomado literalmente del CV. Nunca se estima ni se redondea. */
+/** Quantitative figure taken literally from the CV. Never estimated or rounded. */
 export interface ProjectMetric {
   readonly label: string;
   readonly value: string;
 }
 
 /**
- * Composición visual del proyecto. El portafolio no usa capturas falsas: cada
- * proyecto se representa con una composición tipográfica generada con CSS.
+ * Visual composition for the project. The portfolio uses no fake screenshots:
+ * each project is represented by a typographic composition built with CSS.
  */
 export interface ProjectVisual {
   readonly tone: 'petrol' | 'olive' | 'clay' | 'ink';
@@ -30,20 +30,20 @@ export interface ProjectVisual {
 export interface Project {
   readonly id: string;
   readonly name: string;
-  /** Empresa o contexto en el que se desarrolló. */
+  /** Company or context the work was done in. */
   readonly company: string;
   readonly kind: ProjectKind;
   readonly period: Period;
   readonly summary: string;
-  /** Problema que resuelve el proyecto, según lo descrito en el CV. */
+  /** Problem the project solves, as described in the CV. */
   readonly problem: string;
-  /** Aportaciones propias, en primera persona implícita. */
+  /** My own contributions. */
   readonly contribution: readonly string[];
   readonly technologies: readonly TechnologyId[];
   readonly metrics: readonly ProjectMetric[];
   readonly links: readonly ProjectLink[];
   readonly featured: boolean;
   readonly visual: ProjectVisual;
-  /** Información pendiente de confirmar o completar. */
+  /** Information still to be confirmed or completed. */
   readonly pending?: readonly string[];
 }

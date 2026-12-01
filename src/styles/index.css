@@ -1,14 +1,13 @@
 @import 'tailwindcss';
 
 /*
- * Sistema de diseño — dirección editorial contemporánea.
+ * Design system — contemporary editorial direction.
  *
- * Paleta: crema cálida como lienzo (menos clínica que el blanco puro y propia de
- * la impresión editorial), grafito para el texto, azul petróleo como color de
- * marca en superficies invertidas, arcilla como único acento de interacción y
- * oliva reservado exclusivamente para las visualizaciones de experiencia.
- * Tipografía: Fraunces (serif variable) como protagonista e Inter para la
- * interfaz y los datos.
+ * Palette: warm cream as the canvas (less clinical than pure white and closer to
+ * print), graphite for text, petrol blue as the brand colour on inverted
+ * surfaces, clay as the single interaction accent and olive reserved for the
+ * experience visualisations.
+ * Type: Fraunces (variable serif) leads, Inter carries the interface and data.
  */
 @theme {
   --color-canvas: #f1ede4;
@@ -120,7 +119,7 @@
     border-radius: 2px;
   }
 
-  /* Oculta el foco anillado solo cuando el puntero es el origen. */
+  /* Drops the focus ring only when the pointer is the origin. */
   :focus:not(:focus-visible) {
     outline: none;
   }
@@ -140,7 +139,7 @@
   }
 }
 
-/* Contenedor editorial: márgenes generosos y ancho máximo tipográfico. */
+/* Editorial container: generous margins and a typographic max width. */
 @utility shell {
   width: 100%;
   max-width: 86rem;
@@ -156,14 +155,14 @@
   }
 }
 
-/* Filete fino reutilizado como separador de secciones. */
+/* Hairline rule reused as a section separator. */
 @utility rule {
   border: 0;
   border-top: 1px solid var(--color-line);
   margin: 0;
 }
 
-/* Grano sutil que aporta textura impresa sin recurrir a degradados. */
+/* Subtle grain that adds print texture without resorting to gradients. */
 @utility grain {
   position: relative;
 
@@ -177,7 +176,7 @@
   }
 }
 
-/* Numeración de secciones en versalitas monoespaciadas. */
+/* Section numbering in monospaced small caps. */
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);

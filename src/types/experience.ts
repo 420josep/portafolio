@@ -7,6 +7,6 @@ export interface WorkExperience {
   readonly period: Period;
   readonly location?: string;
   readonly highlights: readonly string[];
-  /** Proyectos del catálogo asociados a este puesto. */
+  /** Catalog projects attached to this role. */
   readonly projectIds: readonly string[];
 }

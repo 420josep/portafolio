@@ -3,8 +3,8 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 
 import { RootLayout } from '@/layouts/RootLayout';
 
-/* Carga diferida por ruta: la página de skills y su motor de cálculo no se
-   descargan hasta que alguien la visita. */
+/* Route-level lazy loading: the skills page and its calculation engine are not
+   downloaded until someone visits it. */
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const SkillsPage = lazy(() => import('@/pages/SkillsPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));

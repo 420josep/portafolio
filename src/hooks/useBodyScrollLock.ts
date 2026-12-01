@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-/** Bloquea el scroll del documento mientras una capa modal está abierta. */
+/** Locks document scrolling while a modal layer is open. */
 export function useBodyScrollLock(locked: boolean): void {
   useEffect(() => {
     if (!locked) {

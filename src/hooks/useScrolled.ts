@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/** Indica si la página ha pasado de cierto desplazamiento vertical. */
+/** Whether the page has scrolled past a given vertical offset. */
 export function useScrolled(threshold = 8): boolean {
   const [scrolled, setScrolled] = useState(false);
 

@@ -1,6 +1,6 @@
-# Portafolio — J. Sebastián Palacio
+# Portfolio — J. Sebastián Palacio
 
-Portafolio web personal construido con React, TypeScript, Vite y Tailwind CSS 4.
+Personal portfolio built with React, TypeScript, Vite and Tailwind CSS 4.
 
-La documentación completa de instalación, ejecución y mantenimiento se añade al
-cierre del proyecto. Ver `docs/ROADMAP.md` para el estado de avance.
+Full installation, usage and maintenance documentation lands with the final
+commit. See `docs/ROADMAP.md` for progress.
