@@ -16,6 +16,10 @@ export const METHODOLOGY_RULES: readonly { readonly title: string; readonly body
     body: 'My CV dates roles, not individual projects. Each project inherits its employer window and is flagged as approximate.',
   },
   {
+    title: 'Primary and supporting use',
+    body: 'Months are split between what a project was built with and what I only touched for a specific fix or a maintained module, so occasional use never outranks daily use.',
+  },
+  {
     title: 'Declared knowledge',
     body: 'Technologies listed in my CV without dated projects appear as declared knowledge, at zero months, instead of receiving an estimate.',
   },

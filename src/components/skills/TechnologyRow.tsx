@@ -16,15 +16,21 @@ import {
 
 interface TechnologyRowProps {
   readonly technology: TechnologyExperience;
-  /** Global month maximum: keeps bars comparable across categories. */
+  /** Global primary-month maximum: keeps bars comparable across categories. */
   readonly scaleMax: number;
 }
+
+const clamp = (value: number): number => Math.min(Math.max(value, 0), 100);
 
 export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
   const [open, setOpen] = useState(false);
   const detailId = useId();
   const isDeclared = technology.evidence === 'declared';
-  const width = scaleMax > 0 ? (technology.calendarMonths / scaleMax) * 100 : 0;
+
+  const primaryWidth = scaleMax > 0 ? clamp((technology.primaryMonths / scaleMax) * 100) : 0;
+  const totalWidth = scaleMax > 0 ? clamp((technology.calendarMonths / scaleMax) * 100) : 0;
+  const headlineMonths =
+    technology.primaryMonths > 0 ? technology.primaryMonths : technology.calendarMonths;
 
   const projects = technology.projectIds
     .map((id) => getProjectById(id))
@@ -41,25 +47,32 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
 
       <div className="col-span-12 sm:col-span-4">
         {isDeclared ? (
-          <span className="text-ink-subtle font-mono text-[0.6875rem]">
-            No verifiable period
-          </span>
+          <span className="text-ink-subtle font-mono text-[0.6875rem]">No verifiable period</span>
         ) : (
           <div
             className="bg-line relative h-1.5 w-full rounded-full"
             role="img"
-            aria-label={`${formatMonths(technology.calendarMonths)} of recorded experience`}
+            aria-label={
+              technology.supportingMonths > 0
+                ? `${formatMonths(technology.primaryMonths)} of primary use and ${formatMonths(technology.supportingMonths)} of supporting use`
+                : `${formatMonths(technology.calendarMonths)} of recorded experience`
+            }
           >
+            {/* Lighter segment: months covered only by supporting use. */}
+            <span
+              className="bg-petrol/30 absolute inset-y-0 left-0 block rounded-full"
+              style={{ width: `${String(totalWidth)}%` }}
+            />
             <span
               className="bg-petrol absolute inset-y-0 left-0 block rounded-full"
-              style={{ width: `${String(width)}%` }}
+              style={{ width: `${String(primaryWidth)}%` }}
             />
           </div>
         )}
       </div>
 
       <span className="text-ink-muted col-span-7 text-sm sm:col-span-2">
-        {isDeclared ? '—' : formatMonths(technology.calendarMonths)}
+        {isDeclared ? '—' : formatMonths(headlineMonths)}
       </span>
 
       <span className="text-ink-subtle col-span-2 text-right text-xs sm:col-span-1">
@@ -101,11 +114,18 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
         hidden={!open}
         className="border-line bg-canvas-raised mb-4 rounded-sm border px-5 py-6"
       >
-        <dl className="grid gap-6 sm:grid-cols-3">
+        <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <dt className="eyebrow text-ink-subtle">First and last use</dt>
+            <dd className="mt-2 text-sm">{formatRange(technology.firstUse, technology.lastUse)}</dd>
+          </div>
+          <div>
+            <dt className="eyebrow text-ink-subtle">Supporting use</dt>
             <dd className="mt-2 text-sm">
-              {formatRange(technology.firstUse, technology.lastUse)}
+              {technology.supportingMonths > 0 ? formatMonths(technology.supportingMonths) : '—'}
+              <span className="text-ink-subtle block text-xs">
+                Months covered only by secondary work
+              </span>
             </dd>
           </div>
           <div>
@@ -129,26 +149,31 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
         </dl>
 
         {technology.note ? (
-          <p className="text-ink-muted border-line mt-6 border-t pt-4 text-sm">
-            {technology.note}
-          </p>
+          <p className="text-ink-muted border-line mt-6 border-t pt-4 text-sm">{technology.note}</p>
         ) : null}
 
         <h4 className="eyebrow text-ink-subtle border-line mt-6 border-t pt-4">
           {formatProjectCount(technology.projectCount)}
         </h4>
         <ul className="mt-3 space-y-2">
-          {projects.map((project) => (
-            <li key={project.id} className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-sm">
-                {project.name}
-                <span className="text-ink-subtle"> · {project.company}</span>
-              </span>
-              <span className="text-ink-subtle font-mono text-[0.6875rem]">
-                {formatPeriod(project.period)}
-              </span>
-            </li>
-          ))}
+          {projects.map((project) => {
+            const isSupporting = technology.supportingProjectIds.includes(project.id);
+
+            return (
+              <li key={project.id} className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-sm">
+                  {project.name}
+                  <span className="text-ink-subtle"> · {project.company}</span>
+                  {isSupporting ? (
+                    <span className="text-ink-subtle font-mono text-[0.625rem]"> · supporting</span>
+                  ) : null}
+                </span>
+                <span className="text-ink-subtle font-mono text-[0.6875rem]">
+                  {formatPeriod(project.period)}
+                </span>
+              </li>
+            );
+          })}
         </ul>
 
         {technology.precision === 'approximate' ? (

@@ -73,7 +73,9 @@ export interface TechnologyExperienceInput {
 
 interface TechnologyUsage {
   intervals: MonthInterval[];
+  primaryIntervals: MonthInterval[];
   projectIds: string[];
+  supportingProjectIds: string[];
   precision: PeriodPrecision;
 }
 
@@ -88,6 +90,9 @@ interface TechnologyUsage {
  * 3. A technology with no dated projects stays as declared knowledge, with zero
  *    months, instead of receiving an estimate.
  * 4. If any attached period is approximate, the result is flagged approximate.
+ * 5. Primary use (what a project was built with) is measured apart from
+ *    supporting use (a specific fix or a maintained module), so a technology
+ *    touched occasionally over many years does not outrank a daily one.
  */
 export function buildTechnologyExperience(
   input: TechnologyExperienceInput,
@@ -98,7 +103,12 @@ export function buildTechnologyExperience(
   for (const project of input.projects) {
     const interval = resolvePeriod(project.period, referenceMonth);
 
-    for (const technologyId of project.technologies) {
+    const entries: readonly (readonly [TechnologyId, boolean])[] = [
+      ...project.technologies.map((id) => [id, true] as const),
+      ...(project.supportingTechnologies ?? []).map((id) => [id, false] as const),
+    ];
+
+    for (const [technologyId, isPrimary] of entries) {
       if (!(technologyId in input.technologies)) {
         throw new Error(
           `Project "${project.id}" references an unknown technology: "${technologyId}".`,
@@ -107,14 +117,24 @@ export function buildTechnologyExperience(
 
       const usage = usageByTechnology.get(technologyId) ?? {
         intervals: [],
+        primaryIntervals: [],
         projectIds: [],
+        supportingProjectIds: [],
         precision: 'exact',
       };
 
       usage.intervals.push(interval);
 
+      if (isPrimary) {
+        usage.primaryIntervals.push(interval);
+      }
+
       if (!usage.projectIds.includes(project.id)) {
         usage.projectIds.push(project.id);
+      }
+
+      if (!isPrimary && !project.technologies.includes(technologyId)) {
+        usage.supportingProjectIds.push(project.id);
       }
 
       if (project.period.precision === 'approximate') {
@@ -138,12 +158,15 @@ export function buildTechnologyExperience(
           category: definition.category,
           evidence: 'declared',
           calendarMonths: 0,
+          primaryMonths: 0,
+          supportingMonths: 0,
           effortMonths: 0,
           firstUse: null,
           lastUse: null,
           intervals: [],
           projectCount: 0,
           projectIds: [],
+          supportingProjectIds: [],
           precision: 'exact',
           level: 'declared',
           note: definition.note,
@@ -153,6 +176,8 @@ export function buildTechnologyExperience(
       const merged = mergeIntervals(usage.intervals);
       const bounds = boundsOf(merged);
       const months = calendarMonths(merged);
+      const primaryMonths = calendarMonths(usage.primaryIntervals);
+      const primaryProjectCount = usage.projectIds.length - usage.supportingProjectIds.length;
 
       return {
         id,
@@ -160,22 +185,26 @@ export function buildTechnologyExperience(
         category: definition.category,
         evidence: 'project',
         calendarMonths: months,
+        primaryMonths,
+        supportingMonths: months - primaryMonths,
         effortMonths: effortMonths(usage.intervals),
         firstUse: bounds ? fromMonthIndex(bounds.start) : null,
         lastUse: bounds ? fromMonthIndex(bounds.end) : null,
         intervals: merged,
         projectCount: usage.projectIds.length,
         projectIds: usage.projectIds,
+        supportingProjectIds: usage.supportingProjectIds,
         precision: usage.precision,
-        level: deriveLevel(months, usage.projectIds.length),
+        level: deriveLevel(primaryMonths, primaryProjectCount),
         note: definition.note,
       };
     })
     .sort(
       (a, b) =>
+        b.primaryMonths - a.primaryMonths ||
         b.calendarMonths - a.calendarMonths ||
         b.projectCount - a.projectCount ||
-        a.name.localeCompare(b.name, 'es'),
+        a.name.localeCompare(b.name, 'en'),
     );
 }
 
@@ -192,7 +221,7 @@ export function groupTechnologiesByCategory(
         category,
         technologies: items,
         maxCalendarMonths: items.reduce(
-          (max, technology) => Math.max(max, technology.calendarMonths),
+          (max, technology) => Math.max(max, technology.primaryMonths),
           0,
         ),
       };

@@ -22,7 +22,10 @@ describe('project catalog', () => {
     const known = new Set(Object.keys(TECHNOLOGIES));
 
     for (const project of PROJECTS) {
-      for (const technology of project.technologies) {
+      for (const technology of [
+        ...project.technologies,
+        ...(project.supportingTechnologies ?? []),
+      ]) {
         expect(known.has(technology)).toBe(true);
       }
     }
@@ -48,6 +51,14 @@ describe('project catalog', () => {
     for (const project of PROJECTS) {
       if (project.technologies.length === 0) {
         expect(project.pending?.length ?? 0).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('never lists a technology as primary and supporting at once', () => {
+    for (const project of PROJECTS) {
+      for (const technology of project.supportingTechnologies ?? []) {
+        expect(project.technologies.includes(technology)).toBe(false);
       }
     }
   });

@@ -111,6 +111,11 @@ export const TECHNOLOGIES: Record<TechnologyId, TechnologyDefinition> = {
   },
   npm: { name: 'npm', category: 'tools', note: 'Publishing internal packages.' },
   'google-play': { name: 'Google Play', category: 'tools', note: 'Application releases.' },
+  signnow: {
+    name: 'SignNow',
+    category: 'tools',
+    note: 'Electronic signature integrated into document workflows.',
+  },
 
   scrum: { name: 'Scrum', category: 'practices' },
   'design-systems': { name: 'Design Systems', category: 'practices' },

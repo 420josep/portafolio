@@ -39,7 +39,14 @@ export interface Project {
   readonly problem: string;
   /** My own contributions. */
   readonly contribution: readonly string[];
+  /** Technologies the project was actually built with. */
   readonly technologies: readonly TechnologyId[];
+  /**
+   * Technologies touched in a secondary capacity: specific fixes, maintenance
+   * of an existing module or a one-off integration. They still count as real
+   * usage, but they do not describe what the project was built with.
+   */
+  readonly supportingTechnologies?: readonly TechnologyId[];
   readonly metrics: readonly ProjectMetric[];
   readonly links: readonly ProjectLink[];
   readonly featured: boolean;

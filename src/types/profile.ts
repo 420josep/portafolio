@@ -26,7 +26,7 @@ export interface Certification {
   readonly id: string;
   readonly name: string;
   readonly issuer: string;
-  /** The CV states a verification link exists but does not include the URL. */
+  /** Public verification URL when the issuer provides one. */
   readonly verificationUrl: string | null;
 }
 

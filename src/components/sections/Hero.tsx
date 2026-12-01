@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 
 import { ActionLink } from '@/components/ui';
 import { DURATION, EASE_EDITORIAL } from '@/constants/motion';
-import { PROFILE, WORK_EXPERIENCE } from '@/data';
+import { COMBINED_DOWNLOADS, PROFILE, WORK_EXPERIENCE } from '@/data';
 import type { ExperienceSummary } from '@/types';
 import { formatMonths } from '@/utils';
 
@@ -22,7 +22,7 @@ export function Hero({ summary }: HeroProps) {
     { value: formatMonths(summary.totalCalendarMonths), label: 'Recorded experience' },
     { value: String(summary.projectCount), label: 'Documented projects' },
     { value: String(WORK_EXPERIENCE.length), label: 'Teams and clients' },
-    { value: '100K+', label: 'Dropi App downloads' },
+    { value: COMBINED_DOWNLOADS, label: 'Combined app downloads' },
   ];
 
   const headline = PROFILE.name.split(' ');

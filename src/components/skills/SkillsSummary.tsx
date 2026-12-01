@@ -30,7 +30,7 @@ export function SkillsSummary({ summary }: SkillsSummaryProps) {
 
       <div className="border-line mt-14 border-t pt-10">
         <h2 className="eyebrow text-ink-subtle">How this is calculated</h2>
-        <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {METHODOLOGY_RULES.map((rule, index) => (
             <li key={rule.title}>
               <p className="font-mono text-xs text-clay">{String(index + 1).padStart(2, '0')}</p>

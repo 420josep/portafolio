@@ -60,6 +60,7 @@ export type TechnologyId =
   | 'claude-code'
   | 'npm'
   | 'google-play'
+  | 'signnow'
   | 'scrum'
   | 'design-systems'
   | 'ai-assisted-development'
@@ -92,6 +93,10 @@ export interface TechnologyExperience {
   readonly evidence: TechnologyEvidence;
   /** Unique calendar months: merged intervals, with no double counting. */
   readonly calendarMonths: number;
+  /** Calendar months where the technology was what the project was built with. */
+  readonly primaryMonths: number;
+  /** Calendar months covered only by secondary use. */
+  readonly supportingMonths: number;
   /** Sum of months per project. Measures effort, not calendar time. */
   readonly effortMonths: number;
   readonly firstUse: YearMonth | null;
@@ -100,6 +105,8 @@ export interface TechnologyExperience {
   readonly intervals: readonly MonthInterval[];
   readonly projectCount: number;
   readonly projectIds: readonly string[];
+  /** Subset of `projectIds` where the use was secondary. */
+  readonly supportingProjectIds: readonly string[];
   /** `approximate` when any attached period is approximate. */
   readonly precision: PeriodPrecision;
   readonly level: ExperienceLevel;
@@ -109,7 +116,7 @@ export interface TechnologyExperience {
 export interface TechnologyCategoryGroup {
   readonly category: TechnologyCategory;
   readonly technologies: readonly TechnologyExperience[];
-  /** Highest month count in the group, used to scale the bars. */
+  /** Highest primary month count in the group, used to scale the bars. */
   readonly maxCalendarMonths: number;
 }
 
