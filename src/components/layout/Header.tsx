@@ -9,6 +9,7 @@ import { DURATION, EASE_EDITORIAL } from '@/constants/motion';
 import { PROFILE } from '@/data';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 import { useScrolled } from '@/hooks/useScrolled';
+import { withBase } from '@/utils/base-path';
 import { cn } from '@/utils/cn';
 
 export function Header() {
@@ -93,7 +94,7 @@ export function Header() {
             </NavLink>
           ))}
           <a
-            href="/#contact"
+            href={withBase('/#contact')}
             className="border-line-strong hover:border-ink rounded-full border px-5 py-2 text-sm transition-colors duration-200"
           >
             Contact
@@ -152,7 +153,7 @@ export function Header() {
               {HOME_SECTIONS.map((item) => (
                 <a
                   key={item.to}
-                  href={item.to}
+                  href={withBase(item.to)}
                   onClick={() => setOpen(false)}
                   className="text-ink-muted hover:text-ink py-2 text-base transition-colors"
                 >

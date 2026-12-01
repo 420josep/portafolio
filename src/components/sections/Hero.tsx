@@ -4,7 +4,7 @@ import { ActionLink } from '@/components/ui';
 import { DURATION, EASE_EDITORIAL } from '@/constants/motion';
 import { COMBINED_DOWNLOADS, PROFILE, WORK_EXPERIENCE } from '@/data';
 import type { ExperienceSummary } from '@/types';
-import { formatMonths } from '@/utils';
+import { formatMonths, withBase } from '@/utils';
 
 interface HeroProps {
   readonly summary: ExperienceSummary;
@@ -70,7 +70,7 @@ export function Hero({ summary }: HeroProps) {
               <ActionLink to="/skills" showIcon={false}>
                 Skills and experience
               </ActionLink>
-              <ActionLink href="/#projects" variant="outline" showIcon={false}>
+              <ActionLink href={withBase('/#projects')} variant="outline" showIcon={false}>
                 Projects
               </ActionLink>
             </div>
