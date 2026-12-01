@@ -19,10 +19,12 @@ Delivery log for the portfolio. Each line is one pull request against `main`.
 - [x] **#13** `feat(a11y,seo): add metadata, favicon, sitemap and an accessibility pass`
 - [x] **#14** `docs: add README and project roadmap`
 
+- [x] **#15** `fix(content): correct CV data, add verification links and separate primary from supporting use`
+- [x] **#16** `feat(theme): add a dark theme with a light/dark switch`
+
 ## In review
 
-- [ ] **#15** `fix(content): correct CV data, add verification links and separate primary from supporting use`
-- [ ] **#16** `feat(theme): add a dark theme with a light/dark switch`
+- [ ] **#17** `chore(deploy): publish to GitHub Pages from main`
 
 ## Next steps
 
@@ -30,10 +32,11 @@ Delivery log for the portfolio. Each line is one pull request against `main`.
       type-check surfaces (the project was authored without a local
       `node_modules`).
 - [ ] Review both pages in a browser at 390px, 768px, 1280px and 1920px.
-- [ ] Fill in the pending data listed in the README (LinkedIn, store links,
-      certificate URLs, missing project stacks).
+- [ ] Fill in the pending data listed in the README (framework used on VAF
+      Legal and AYH Grupo, stack of the Casapp mobile features and the Global
+      Circuit applications).
 - [ ] Replace the inherited employer periods with real project dates where they
       are known, and switch those entries to `precision: 'exact'`.
-- [ ] Set `VITE_SITE_URL` to the production origin and deploy.
+- [ ] Enable GitHub Pages with the GitHub Actions source so the workflow can publish.
 - [ ] Optional: self-host Fraunces and Inter as subset woff2 files to drop the
       Google Fonts request.

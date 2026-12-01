@@ -27,7 +27,7 @@ npm run dev              # http://localhost:5173
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Development server with HMR |
-| `npm run build` | Generates SEO files, type-checks the project and builds to `dist/` |
+| `npm run build` | Generates SEO files, type-checks the project, builds to `dist/` and writes the SPA fallback |
 | `npm run preview` | Serves the production build locally |
 | `npm run typecheck` | `tsc -b` over both project references |
 | `npm run lint` / `lint:fix` | ESLint with type-aware rules |
@@ -160,9 +160,22 @@ with the calculation).
 
 ## Deployment
 
-Any static host serves `dist/`. Configure the host to rewrite unknown paths to
-`index.html` so `/skills` resolves on a hard refresh, and set `VITE_SITE_URL`
-before building.
+### GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+Enable it once in **Settings → Pages → Build and deployment → Source: GitHub
+Actions**; the workflow sets `BASE_PATH` and `VITE_SITE_URL` from the repository
+name, and `postbuild` writes `dist/404.html` so a hard refresh on `/skills`
+resolves on a host with no rewrite rules.
+
+For a custom domain, add a `CNAME` file to `public/`, drop the `BASE_PATH`
+environment variable from the workflow and point `VITE_SITE_URL` at the domain.
+
+### Any other static host
+
+Serve `dist/`, rewrite unknown paths to `index.html`, and set `VITE_SITE_URL`
+before building. Leave `BASE_PATH` unset unless the site lives in a
+subdirectory.
 
 ## License
 

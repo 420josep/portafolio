@@ -6,6 +6,11 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  /*
+   * GitHub project pages are served from /<repo>/, so the asset prefix comes
+   * from the environment. It stays '/' for a custom domain or any other host.
+   */
+  base: process.env.BASE_PATH ?? '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
