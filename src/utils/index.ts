@@ -1,3 +1,4 @@
+export { withBase } from './base-path';
 export {
   LEVEL_THRESHOLDS,
   buildExperienceSummary,
