@@ -208,6 +208,81 @@ describe('buildTechnologyExperience', () => {
   });
 });
 
+describe('primary and supporting use', () => {
+  it('counts supporting use in calendar months but not in primary months', () => {
+    const technologies = buildTechnologyExperience({
+      projects: [
+        project('a', exact('2020-01', '2020-06'), ['react']),
+        project('b', exact('2024-01', '2024-12'), ['typescript'], {
+          supportingTechnologies: ['react'],
+        }),
+      ],
+      technologies: registry,
+      referenceMonth: REFERENCE,
+    });
+    const react = technologies.find((item) => item.id === 'react');
+
+    expect(react?.calendarMonths).toBe(18);
+    expect(react?.primaryMonths).toBe(6);
+    expect(react?.supportingMonths).toBe(12);
+    expect(react?.projectCount).toBe(2);
+    expect(react?.supportingProjectIds).toEqual(['b']);
+  });
+
+  it('derives the level from primary use only', () => {
+    const technologies = buildTechnologyExperience({
+      projects: [
+        project('a', exact('2015-01', '2015-03'), ['react']),
+        project('b', exact('2016-01', '2024-12'), ['typescript'], {
+          supportingTechnologies: ['react'],
+        }),
+      ],
+      technologies: registry,
+      referenceMonth: REFERENCE,
+    });
+    const react = technologies.find((item) => item.id === 'react');
+
+    expect(react?.calendarMonths).toBeGreaterThan(100);
+    expect(react?.level).toBe('foundational');
+  });
+
+  it('ranks daily use above occasional use spread over years', () => {
+    const technologies = buildTechnologyExperience({
+      projects: [
+        project('a', exact('2015-01', '2015-03'), ['react-native'], {
+          supportingTechnologies: ['angular'],
+        }),
+        project('b', exact('2016-01', '2024-12'), ['typescript'], {
+          supportingTechnologies: ['angular'],
+        }),
+        project('c', exact('2022-01', '2024-12'), ['react']),
+      ],
+      technologies: { ...registry, angular: { name: 'Angular', category: 'frameworks' } },
+      referenceMonth: REFERENCE,
+    });
+
+    expect(technologies[0]?.id).toBe('typescript');
+    expect(technologies[1]?.id).toBe('react');
+  });
+
+  it('keeps a technology primary when a project lists it in both sets', () => {
+    const technologies = buildTechnologyExperience({
+      projects: [
+        project('a', exact('2024-01', '2024-06'), ['react'], {
+          supportingTechnologies: ['react'],
+        }),
+      ],
+      technologies: registry,
+      referenceMonth: REFERENCE,
+    });
+    const react = technologies.find((item) => item.id === 'react');
+
+    expect(react?.projectCount).toBe(1);
+    expect(react?.supportingProjectIds).toEqual([]);
+    expect(react?.primaryMonths).toBe(6);
+  });
+});
+
 describe('buildExperienceSummary', () => {
   it('merges the periods of every project', () => {
     const projects = [

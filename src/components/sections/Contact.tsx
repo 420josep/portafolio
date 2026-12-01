@@ -6,7 +6,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="shell py-section">
       <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionHeading index="05 — Contact" title="Let\u2019s talk" id="contact-title" />
+          <SectionHeading index="05 — Contact" title="Let’s talk" id="contact-title" />
           <p className="text-ink-muted mt-8 max-w-md text-base leading-relaxed">
             {PROFILE.availability}. Email is the fastest way to reach me, and WhatsApp works
             just as well. My code is on GitHub.

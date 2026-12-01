@@ -112,10 +112,8 @@ the skills page.
 
 | Item | Where |
 | --- | --- |
-| LinkedIn profile URL | `PROFILE.contact` (`status: 'pending'`) |
-| Google Play / App Store links for Ecom Scanner, Dropi App, Estrellas.app | `PROJECTS[].links` |
-| Certificate verification URLs (Anthropic, Udemy, HackerRank) | `PROFILE.certifications` |
-| Stack for VAF Legal, AYH Grupo, Casapp mobile features, Custos App, Global Circuit | `PROJECTS[].pending` |
+| Framework used on VAF Legal and AYH Grupo | `PROJECTS[].pending` |
+| Stack for the Casapp mobile features and the Global Circuit applications | `PROJECTS[].pending` |
 
 Nothing in the catalog is invented: where the CV is silent, the field stays
 empty and the gap is recorded in `pending`.

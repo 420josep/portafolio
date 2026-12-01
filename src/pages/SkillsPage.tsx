@@ -29,7 +29,7 @@ export default function SkillsPage() {
   const [includeDeclared, setIncludeDeclared] = useState(true);
 
   const scaleMax = useMemo(
-    () => technologies.reduce((max, technology) => Math.max(max, technology.calendarMonths), 0),
+    () => technologies.reduce((max, technology) => Math.max(max, technology.primaryMonths), 0),
     [technologies],
   );
 

@@ -37,16 +37,20 @@ export const PROFILE: Profile = {
     },
     {
       title: 'Infrastructure and deployments',
+      description: 'Docker, Google Cloud Platform and AWS.',
+    },
+    {
+      title: 'Databases',
       description:
-        'Docker Compose environments, Google Cloud Platform deployments and migrations between cloud providers.',
+        'Data modelling and persistence with PostgreSQL, MongoDB and MySQL, plus Redis for caching and RabbitMQ for messaging.',
     },
   ],
   contact: [
     {
       id: 'email',
       label: 'Email',
-      value: 'joan.palacio@correounivalle.edu.co',
-      href: 'mailto:joan.palacio@correounivalle.edu.co',
+      value: 'josepmateo8@gmail.com',
+      href: 'mailto:josepmateo8@gmail.com',
       status: 'available',
     },
     {
@@ -66,9 +70,9 @@ export const PROFILE: Profile = {
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      value: 'Profile available on request',
-      href: null,
-      status: 'pending',
+      value: 'linkedin.com/in/joan-palacio-6833a7b7',
+      href: 'https://www.linkedin.com/in/joan-palacio-6833a7b7/',
+      status: 'available',
     },
     {
       id: 'location',
@@ -110,19 +114,19 @@ export const PROFILE: Profile = {
       id: 'claude-code-in-action',
       name: 'Claude Code in Action',
       issuer: 'Anthropic',
-      verificationUrl: null,
+      verificationUrl: 'https://verify.skilljar.com/c/or9skvcysb6a',
     },
     {
       id: 'react-avanzado',
       name: 'React Avanzado: Fullstack Next.js, Apollo, MongoDB y GraphQL',
       issuer: 'Udemy',
-      verificationUrl: null,
+      verificationUrl: 'https://www.udemy.com/certificate/UC-62DI53EG/',
     },
     {
       id: 'css-hackerrank',
       name: 'CSS Skills Certification',
       issuer: 'HackerRank',
-      verificationUrl: null,
+      verificationUrl: 'https://www.hackerrank.com/certificates/ff458bfa8daa',
     },
   ],
   languages: [

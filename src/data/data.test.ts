@@ -5,7 +5,7 @@ import type { TechnologyId } from '@/types';
 import { buildTechnologyExperience, calendarMonths, isYearMonth, resolvePeriod } from '@/utils';
 
 import { PROFILE } from './profile';
-import { PROJECTS } from './projects';
+import { COMMERCIAL_PROJECTS, PROJECTS } from './projects';
 import { DECLARED_TECHNOLOGIES, TECHNOLOGIES, TECHNOLOGY_CATEGORIES } from './technologies';
 import { WORK_EXPERIENCE } from './work-experience';
 
@@ -22,7 +22,10 @@ describe('project catalog', () => {
     const known = new Set(Object.keys(TECHNOLOGIES));
 
     for (const project of PROJECTS) {
-      for (const technology of project.technologies) {
+      for (const technology of [
+        ...project.technologies,
+        ...(project.supportingTechnologies ?? []),
+      ]) {
         expect(known.has(technology)).toBe(true);
       }
     }
@@ -52,17 +55,33 @@ describe('project catalog', () => {
     }
   });
 
+  it('never lists a technology as primary and supporting at once', () => {
+    for (const project of PROJECTS) {
+      for (const technology of project.supportingTechnologies ?? []) {
+        expect(project.technologies.includes(technology)).toBe(false);
+      }
+    }
+  });
+
   it('keeps several featured projects', () => {
     expect(PROJECTS.filter((project) => project.featured).length).toBeGreaterThanOrEqual(4);
   });
 });
 
 describe('professional experience', () => {
-  it('attaches every project to exactly one role', () => {
+  it('attaches every commercial project to exactly one role', () => {
     const referenced = WORK_EXPERIENCE.flatMap((job) => job.projectIds);
 
     expect(new Set(referenced).size).toBe(referenced.length);
-    expect([...referenced].sort()).toEqual([...PROJECTS.map((p) => p.id)].sort());
+    expect([...referenced].sort()).toEqual([...COMMERCIAL_PROJECTS.map((p) => p.id)].sort());
+  });
+
+  it('keeps non-commercial work out of the showcase but inside the catalog', () => {
+    const academic = PROJECTS.filter((project) => project.context === 'academic');
+
+    expect(academic.length).toBeGreaterThan(0);
+    expect(COMMERCIAL_PROJECTS.length).toBe(PROJECTS.length - academic.length);
+    expect(academic.every((project) => !project.featured)).toBe(true);
   });
 
   it('contains every project inside its role period', () => {
@@ -86,9 +105,9 @@ describe('professional experience', () => {
     }
   });
 
-  it('covers the same calendar months as the project catalog', () => {
+  it('covers the same calendar months as the commercial catalog', () => {
     const jobs = WORK_EXPERIENCE.map((job) => resolvePeriod(job.period, REFERENCE));
-    const projects = PROJECTS.map((project) => resolvePeriod(project.period, REFERENCE));
+    const projects = COMMERCIAL_PROJECTS.map((project) => resolvePeriod(project.period, REFERENCE));
 
     expect(calendarMonths(projects)).toBe(calendarMonths(jobs));
   });

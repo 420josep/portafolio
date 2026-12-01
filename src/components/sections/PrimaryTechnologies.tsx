@@ -8,7 +8,7 @@ interface PrimaryTechnologiesProps {
 
 export function PrimaryTechnologies({ technologies }: PrimaryTechnologiesProps) {
   const primary = getPrimaryTechnologies(technologies, 8);
-  const max = primary.reduce((value, technology) => Math.max(value, technology.calendarMonths), 0);
+  const max = primary.reduce((value, technology) => Math.max(value, technology.primaryMonths), 0);
 
   return (
     <section id="stack" aria-labelledby="stack-title" className="shell py-section">
@@ -37,19 +37,19 @@ export function PrimaryTechnologies({ technologies }: PrimaryTechnologiesProps) 
                 <div
                   className="bg-line relative h-px w-full"
                   role="img"
-                  aria-label={`${formatMonths(technology.calendarMonths)} of experience`}
+                  aria-label={`${formatMonths(technology.primaryMonths)} of experience`}
                 >
                   <span
                     className="bg-petrol absolute inset-y-0 left-0 block h-px"
                     style={{
-                      width: max > 0 ? `${String((technology.calendarMonths / max) * 100)}%` : '0%',
+                      width: max > 0 ? `${String((technology.primaryMonths / max) * 100)}%` : '0%',
                     }}
                   />
                 </div>
               </div>
 
               <span className="text-ink-muted col-span-7 text-sm sm:col-span-2">
-                {formatMonths(technology.calendarMonths)}
+                {formatMonths(technology.primaryMonths)}
               </span>
               <span className="text-ink-subtle col-span-5 text-right text-xs sm:col-span-1">
                 {formatProjectCount(technology.projectCount)}

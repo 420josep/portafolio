@@ -20,7 +20,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
       'Integrated TCC, Coordinadora and Interrapidísimo logistics services into the returns management workflow through REST APIs, implementing OAuth-based authentication.',
       'Developed logistics microservices with AI-assisted implementation using Claude Code, integrating Go, RabbitMQ and an existing Laravel ecosystem.',
       'Built Dropi-stack, a Docker Compose environment orchestrating more than ten internal services, including databases, Redis, RabbitMQ, consumers and retry workers.',
-      'Participated in the migration from AWS to Google Cloud Platform, implementing infrastructure configurations and application deployments.',
+      'Migrated the Estrellas MVP from AWS to Google Cloud Platform, reimplementing its infrastructure configuration and application deployments.',
     ],
     projectIds: [
       'ecom-scanner',
@@ -31,7 +31,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
       'logistics-microservices',
       'returns-carriers-integration',
       'dropi-web-logistics',
-      'aws-to-gcp-migration',
+      'estrellas-cloud-migration',
     ],
   },
   {
@@ -43,10 +43,11 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
       'Designed and developed the initial Estrellas.app mobile application using React Native and TypeScript.',
       'Independently developed its backend using Node.js, Express and MongoDB, including database modelling, APIs and integrations.',
       "Integrated the application with Dropi's logistics services to support existing order fulfilment workflows.",
-      'Configured backend infrastructure and deployments on Google Cloud Platform.',
+      'Configured backend infrastructure and deployments on AWS; the stack moved to Google Cloud Platform later, once I joined Dropi directly.',
+      'Built the web counterpart of the product with React on top of the same backend.',
       'Delivered the initial product version, subsequently published on Google Play.',
     ],
-    projectIds: ['estrellas-app'],
+    projectIds: ['estrellas-app', 'estrellas-web'],
   },
   {
     id: 'casapp',
@@ -85,7 +86,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     highlights: [
       'Developed an e-commerce coupon platform using Angular, PHP and MySQL, including its React Native mobile application.',
     ],
-    projectIds: ['coupons-platform'],
+    projectIds: ['tuvale'],
   },
   {
     id: 'victorum-group',

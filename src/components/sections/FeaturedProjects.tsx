@@ -1,13 +1,13 @@
 import { useState } from 'react';
 
 import { SectionHeading } from '@/components/ui';
-import { FEATURED_PROJECTS, PROJECTS } from '@/data';
+import { COMMERCIAL_PROJECTS, FEATURED_PROJECTS } from '@/data';
 
 import { ProjectCard } from './ProjectCard';
 
 export function FeaturedProjects() {
   const [showAll, setShowAll] = useState(false);
-  const rest = PROJECTS.filter((project) => !project.featured);
+  const rest = COMMERCIAL_PROJECTS.filter((project) => !project.featured);
   const visible = showAll ? [...FEATURED_PROJECTS, ...rest] : FEATURED_PROJECTS;
 
   return (
