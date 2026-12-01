@@ -9,7 +9,7 @@ import { ProjectVisual } from './ProjectVisual';
 interface ProjectCardProps {
   readonly project: Project;
   readonly index: number;
-  /** Alterna la composición para romper la simetría de la retícula. */
+  /** Flips the composition to break the symmetry of the grid. */
   readonly reversed?: boolean;
 }
 
@@ -36,11 +36,11 @@ export function ProjectCard({ project, index, reversed = false }: ProjectCardPro
 
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             <div>
-              <h4 className="eyebrow text-ink-subtle">Problema</h4>
+              <h4 className="eyebrow text-ink-subtle">Problem</h4>
               <p className="text-ink-muted mt-3 text-sm leading-relaxed">{project.problem}</p>
             </div>
             <div>
-              <h4 className="eyebrow text-ink-subtle">Mi participación</h4>
+              <h4 className="eyebrow text-ink-subtle">My contribution</h4>
               <ul className="mt-3 space-y-2">
                 {project.contribution.map((item) => (
                   <li key={item.slice(0, 32)} className="text-ink-muted flex gap-3 text-sm">

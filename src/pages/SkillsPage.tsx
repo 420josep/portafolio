@@ -52,14 +52,14 @@ export default function SkillsPage() {
   return (
     <>
       <section className="grain shell pt-20 pb-14">
-        <p className="eyebrow text-ink-subtle">Skills y tecnologías</p>
+        <p className="eyebrow text-ink-subtle">Skills and technologies</p>
         <h1 className="text-display-lg font-display mt-8 max-w-4xl">
-          Experiencia calculada, no declarada
+          Calculated experience, not claimed
         </h1>
         <p className="text-lead text-ink-muted mt-8 max-w-3xl">
-          Cada cifra de esta página se deriva de mi catálogo de proyectos y de sus periodos. No hay
-          porcentajes de dominio ni niveles asignados a mano: si un dato no se puede respaldar,
-          aparece como conocimiento declarado.
+          Every figure on this page is derived from my project catalog and its periods. There are
+          no proficiency percentages and no hand-assigned levels: when a number cannot be backed
+          up, it shows as declared knowledge.
         </p>
         <div className="mt-12">
           <SkillsSummary summary={summary} />
@@ -67,16 +67,16 @@ export default function SkillsPage() {
       </section>
 
       <section
-        aria-labelledby="evolucion-titulo"
+        aria-labelledby="evolution-title"
         className="bg-canvas-raised border-line border-y"
       >
         <div className="shell py-section">
-          <h2 id="evolucion-titulo" className="font-display text-display-md max-w-2xl">
-            Evolución del uso
+          <h2 id="evolution-title" className="font-display text-display-md max-w-2xl">
+            Usage over time
           </h2>
           <p className="text-ink-muted mt-5 max-w-2xl text-base">
-            Tramos reales de uso de las diez tecnologías con más meses registrados. Los huecos
-            indican periodos sin proyectos documentados con esa tecnología.
+            Real usage spans for the ten technologies with the most recorded months. Gaps mark
+            periods with no documented project using that technology.
           </p>
           <div className="mt-12">
             <ExperienceChart technologies={technologies} />
@@ -104,9 +104,9 @@ export default function SkillsPage() {
           </div>
         ) : (
           <div className="py-24 text-center">
-            <p className="font-display text-2xl">Sin resultados</p>
+            <p className="font-display text-2xl">No results</p>
             <p className="text-ink-muted mt-3 text-sm">
-              Ninguna tecnología coincide con los filtros aplicados.
+              No technology matches the current filters.
             </p>
             <button
               type="button"
@@ -117,7 +117,7 @@ export default function SkillsPage() {
               }}
               className="border-line-strong hover:border-ink mt-8 rounded-full border px-6 py-2.5 text-sm transition-colors"
             >
-              Limpiar filtros
+              Clear filters
             </button>
           </div>
         )}
@@ -130,10 +130,10 @@ export default function SkillsPage() {
       <section className="border-line bg-canvas-sunken border-t">
         <div className="shell flex flex-col items-start gap-6 py-20 lg:flex-row lg:items-center lg:justify-between">
           <p className="font-display max-w-2xl text-3xl leading-tight">
-            ¿Quieres ver estas tecnologías aplicadas a productos reales?
+            Want to see these technologies applied to real products?
           </p>
           <ActionLink to="/" showIcon={false}>
-            Ver proyectos
+            See the projects
           </ActionLink>
         </div>
       </section>

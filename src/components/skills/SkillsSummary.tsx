@@ -8,13 +8,13 @@ interface SkillsSummaryProps {
 
 export function SkillsSummary({ summary }: SkillsSummaryProps) {
   const stats = [
-    { value: formatMonths(summary.totalCalendarMonths), label: 'Experiencia registrada' },
+    { value: formatMonths(summary.totalCalendarMonths), label: 'Recorded experience' },
     {
       value: formatRange(summary.firstRecordedMonth, summary.lastRecordedMonth),
-      label: 'Rango documentado',
+      label: 'Documented range',
     },
-    { value: String(summary.technologiesWithProjects), label: 'Tecnologías con proyectos' },
-    { value: String(summary.declaredTechnologies), label: 'Conocimiento declarado' },
+    { value: String(summary.technologiesWithProjects), label: 'Technologies with projects' },
+    { value: String(summary.declaredTechnologies), label: 'Declared knowledge' },
   ];
 
   return (
@@ -29,7 +29,7 @@ export function SkillsSummary({ summary }: SkillsSummaryProps) {
       </dl>
 
       <div className="border-line mt-14 border-t pt-10">
-        <h2 className="eyebrow text-ink-subtle">Cómo se calcula</h2>
+        <h2 className="eyebrow text-ink-subtle">How this is calculated</h2>
         <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {METHODOLOGY_RULES.map((rule, index) => (
             <li key={rule.title}>

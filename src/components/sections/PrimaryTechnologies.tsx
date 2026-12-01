@@ -11,16 +11,16 @@ export function PrimaryTechnologies({ technologies }: PrimaryTechnologiesProps) 
   const max = primary.reduce((value, technology) => Math.max(value, technology.calendarMonths), 0);
 
   return (
-    <section id="tecnologias" aria-labelledby="tecnologias-titulo" className="shell py-section">
+    <section id="stack" aria-labelledby="stack-title" className="shell py-section">
       <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
-          index="03 — Tecnologías"
-          title="Stack principal"
-          id="tecnologias-titulo"
-          description="Meses de calendario calculados a partir de los proyectos en que se usó cada tecnología, sin duplicar periodos simultáneos."
+          index="03 — Technologies"
+          title="Primary stack"
+          id="stack-title"
+          description="Calendar months calculated from the projects each technology was used in, with no double counting of concurrent periods."
         />
         <ActionLink to="/skills" variant="inline">
-          Ver el desglose completo
+          See the full breakdown
         </ActionLink>
       </div>
 
@@ -37,7 +37,7 @@ export function PrimaryTechnologies({ technologies }: PrimaryTechnologiesProps) 
                 <div
                   className="bg-line relative h-px w-full"
                   role="img"
-                  aria-label={`${formatMonths(technology.calendarMonths)} de experiencia`}
+                  aria-label={`${formatMonths(technology.calendarMonths)} of experience`}
                 >
                   <span
                     className="bg-petrol absolute inset-y-0 left-0 block h-px"

@@ -16,7 +16,7 @@ import {
 
 interface TechnologyRowProps {
   readonly technology: TechnologyExperience;
-  /** Máximo global de meses: mantiene las barras comparables entre categorías. */
+  /** Global month maximum: keeps bars comparable across categories. */
   readonly scaleMax: number;
 }
 
@@ -42,13 +42,13 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
       <div className="col-span-12 sm:col-span-4">
         {isDeclared ? (
           <span className="text-ink-subtle font-mono text-[0.6875rem]">
-            Sin periodo verificable
+            No verifiable period
           </span>
         ) : (
           <div
             className="bg-line relative h-1.5 w-full rounded-full"
             role="img"
-            aria-label={`${formatMonths(technology.calendarMonths)} de experiencia registrada`}
+            aria-label={`${formatMonths(technology.calendarMonths)} of recorded experience`}
           >
             <span
               className="bg-petrol absolute inset-y-0 left-0 block rounded-full"
@@ -103,22 +103,22 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
       >
         <dl className="grid gap-6 sm:grid-cols-3">
           <div>
-            <dt className="eyebrow text-ink-subtle">Primer y último uso</dt>
+            <dt className="eyebrow text-ink-subtle">First and last use</dt>
             <dd className="mt-2 text-sm">
               {formatRange(technology.firstUse, technology.lastUse)}
             </dd>
           </div>
           <div>
-            <dt className="eyebrow text-ink-subtle">Esfuerzo acumulado</dt>
+            <dt className="eyebrow text-ink-subtle">Accumulated effort</dt>
             <dd className="mt-2 text-sm">
               {formatMonths(technology.effortMonths)}
               <span className="text-ink-subtle block text-xs">
-                Suma por proyecto, no meses de calendario
+                Sum per project, not calendar months
               </span>
             </dd>
           </div>
           <div>
-            <dt className="eyebrow text-ink-subtle">Nivel derivado</dt>
+            <dt className="eyebrow text-ink-subtle">Derived level</dt>
             <dd className="mt-2 text-sm">
               {formatLevel(technology.level)}
               <span className="text-ink-subtle block text-xs">
@@ -153,7 +153,7 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
 
         {technology.precision === 'approximate' ? (
           <p className="text-ink-subtle mt-5 font-mono text-[0.6875rem]">
-            Estimación aproximada: el periodo proviene del puesto, no del proyecto.
+            Approximate estimate: the period comes from the role, not from the project.
           </p>
         ) : null}
       </div>

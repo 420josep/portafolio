@@ -45,7 +45,7 @@ function Icon({ show }: { readonly show: boolean }) {
   );
 }
 
-/** Enlace de acción interno (React Router) o externo, con el mismo lenguaje visual. */
+/** Internal (React Router) or external action link sharing one visual language. */
 export function ActionLink(props: InternalProps | ExternalProps) {
   const { children, variant = 'solid', className, showIcon = true } = props;
   const classes = cn('group', VARIANTS[variant], className);

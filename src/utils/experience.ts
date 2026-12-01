@@ -17,9 +17,9 @@ import { boundsOf, calendarMonths, effortMonths, mergeIntervals } from './interv
 import { currentYearMonth, fromMonthIndex, toMonthIndex } from './year-month';
 
 /**
- * Umbrales del nivel derivado. Son reglas explícitas sobre datos medidos, no
- * una valoración subjetiva: se publican en la interfaz para que cualquiera
- * pueda comprobar por qué una tecnología cae en un nivel.
+ * Thresholds for the derived level. They are explicit rules over measured data
+ * rather than a subjective judgement, and they are published in the UI so that
+ * anyone can check why a technology lands on a given level.
  */
 export const LEVEL_THRESHOLDS = {
   core: { months: 36, projects: 3 },
@@ -50,14 +50,14 @@ export function deriveLevel(months: number, projectCount: number): ExperienceLev
   return 'foundational';
 }
 
-/** Traduce un periodo a índices de mes, resolviendo los periodos abiertos. */
+/** Translates a period into month indexes, resolving open-ended periods. */
 export function resolvePeriod(period: Period, referenceMonth: YearMonth): MonthInterval {
   const start = toMonthIndex(period.start);
   const end = toMonthIndex(period.end === 'present' ? referenceMonth : period.end);
 
   if (end < start) {
     throw new Error(
-      `Periodo inválido: ${period.start} termina antes de empezar (${String(period.end)}).`,
+      `Invalid period: ${period.start} ends before it starts (${String(period.end)}).`,
     );
   }
 
@@ -67,7 +67,7 @@ export function resolvePeriod(period: Period, referenceMonth: YearMonth): MonthI
 export interface TechnologyExperienceInput {
   readonly projects: readonly Project[];
   readonly technologies: Readonly<Record<TechnologyId, TechnologyDefinition>>;
-  /** Mes contra el que se resuelven los periodos abiertos. Por defecto, hoy. */
+  /** Month that open-ended periods resolve against. Defaults to today. */
   readonly referenceMonth?: YearMonth;
 }
 
@@ -78,17 +78,16 @@ interface TechnologyUsage {
 }
 
 /**
- * Calcula la experiencia por tecnología a partir del catálogo de proyectos.
+ * Computes per-technology experience from the project catalog.
  *
- * Reglas aplicadas:
- * 1. Los meses de calendario se obtienen uniendo intervalos: un mes en el que
- *    coinciden dos proyectos cuenta una sola vez.
- * 2. El esfuerzo acumulado por proyecto se calcula aparte (`effortMonths`) y no
- *    se presenta nunca como años de experiencia.
- * 3. Una tecnología sin proyectos con fechas queda como conocimiento declarado,
- *    con cero meses, en lugar de recibir una estimación.
- * 4. Si algún periodo asociado es aproximado, el resultado se marca como
- *    aproximado.
+ * Rules applied:
+ * 1. Calendar months come from merged intervals: a month where two projects
+ *    overlap counts once.
+ * 2. Effort accumulated per project is computed separately (`effortMonths`) and
+ *    is never presented as years of experience.
+ * 3. A technology with no dated projects stays as declared knowledge, with zero
+ *    months, instead of receiving an estimate.
+ * 4. If any attached period is approximate, the result is flagged approximate.
  */
 export function buildTechnologyExperience(
   input: TechnologyExperienceInput,
@@ -102,7 +101,7 @@ export function buildTechnologyExperience(
     for (const technologyId of project.technologies) {
       if (!(technologyId in input.technologies)) {
         throw new Error(
-          `El proyecto "${project.id}" referencia una tecnología inexistente: "${technologyId}".`,
+          `Project "${project.id}" references an unknown technology: "${technologyId}".`,
         );
       }
 
@@ -223,7 +222,7 @@ export function buildExperienceSummary(
   };
 }
 
-/** Tecnologías con experiencia respaldada por proyectos, de mayor a menor. */
+/** Technologies backed by project experience, highest first. */
 export function getPrimaryTechnologies(
   technologies: readonly TechnologyExperience[],
   limit: number,

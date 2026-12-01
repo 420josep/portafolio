@@ -3,11 +3,11 @@ import { PROFILE } from '@/data';
 
 export function About() {
   return (
-    <section id="sobre-mi" aria-labelledby="sobre-mi-titulo" className="shell py-section">
+    <section id="about" aria-labelledby="about-title" className="shell py-section">
       <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <SectionHeading index="01 — Sobre mí" title="Perfil" id="sobre-mi-titulo" />
+            <SectionHeading index="01 — About" title="Profile" id="about-title" />
           </div>
         </div>
 
@@ -28,7 +28,7 @@ export function About() {
           </Reveal>
 
           <h3 className="eyebrow text-ink-subtle border-line mt-16 border-t pt-8">
-            Áreas de especialización
+            Focus areas
           </h3>
           <ul className="mt-8 grid gap-10 sm:grid-cols-2">
             {PROFILE.focusAreas.map((area, index) => (
@@ -46,20 +46,20 @@ export function About() {
 
           <dl className="border-line mt-16 grid gap-8 border-t pt-8 sm:grid-cols-2">
             <div>
-              <dt className="eyebrow text-ink-subtle">Formación</dt>
+              <dt className="eyebrow text-ink-subtle">Education</dt>
               {PROFILE.education.map((item) => (
                 <dd key={item.id} className="mt-3 text-sm">
                   <span className="block">{item.qualification}</span>
                   <span className="text-ink-subtle block text-xs">
                     {item.institution} · {item.period.start.slice(0, 4)}–
-                    {item.period.end === 'present' ? 'actualidad' : item.period.end.slice(0, 4)}
+                    {item.period.end === 'present' ? 'present' : item.period.end.slice(0, 4)}
                     {item.note ? ` · ${item.note}` : ''}
                   </span>
                 </dd>
               ))}
             </div>
             <div>
-              <dt className="eyebrow text-ink-subtle">Certificaciones e idiomas</dt>
+              <dt className="eyebrow text-ink-subtle">Certifications and languages</dt>
               {PROFILE.certifications.map((item) => (
                 <dd key={item.id} className="mt-3 text-sm">
                   <span className="block">{item.name}</span>

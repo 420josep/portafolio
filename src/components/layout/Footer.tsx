@@ -14,7 +14,7 @@ export function Footer() {
       <div className="shell py-16">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <p className="eyebrow text-ink-subtle">Disponibilidad</p>
+            <p className="eyebrow text-ink-subtle">Availability</p>
             <p className="font-display mt-4 text-3xl leading-tight">{PROFILE.availability}</p>
           </div>
 
@@ -42,7 +42,7 @@ export function Footer() {
           <p>
             © {year} {PROFILE.name}. {PROFILE.location}.
           </p>
-          <nav aria-label="Navegación del pie" className="flex gap-6">
+          <nav aria-label="Footer navigation" className="flex gap-6">
             {NAVIGATION.map((item) => (
               <Link key={item.to} to={item.to} className="hover:text-ink transition-colors">
                 {item.label}

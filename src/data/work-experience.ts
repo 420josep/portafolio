@@ -1,8 +1,8 @@
 import type { WorkExperience } from '@/types';
 
 /**
- * Experiencia profesional tal como aparece en el CV. Las fechas son literales
- * del documento y por eso se marcan como `exact`.
+ * Professional experience exactly as my CV states it. These dates are literal,
+ * which is why every period is flagged `exact`.
  */
 export const WORK_EXPERIENCE: readonly WorkExperience[] = [
   {
@@ -11,16 +11,16 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     role: 'Fullstack & Mobile Developer',
     period: { start: '2024-01', end: '2026-10', precision: 'exact' },
     highlights: [
-      'Lideré la evolución de Ecom Scanner en su segunda y tercera versión con React Native y TypeScript.',
-      'Desarrollé la primera versión de Dropi App adaptando la aplicación móvil existente de Estrellas.app a los requerimientos de negocio de Dropi.',
-      'Construí flujos de escaneo de códigos de barras, operación de bodega, gestión de devoluciones y guías de envío integrados con múltiples proveedores logísticos.',
-      'Diseñé e implementé Ecom-web, un microfrontend en React para la operación de bodega con portátiles y lectores de códigos de barras.',
-      'Creé y publiqué @dropi/react-native-design-system, adoptado por el equipo móvil en las aplicaciones de la compañía.',
-      'Implementé mejoras de frontend y backend con Angular y Laravel en la plataforma web, sobre los módulos logísticos de guías de reposición.',
-      'Integré TCC, Coordinadora e Interrapidísimo en el flujo de devoluciones mediante APIs REST con autenticación OAuth.',
-      'Desarrollé microservicios de logística con implementación asistida por Claude Code, integrando Go, RabbitMQ y el ecosistema Laravel existente.',
-      'Construí Dropi-stack, un entorno con Docker Compose que orquesta más de diez servicios internos.',
-      'Participé en la migración de AWS a Google Cloud Platform, con configuración de infraestructura y despliegues.',
+      'Led the evolution of Ecom Scanner across its second and third versions using React Native and TypeScript.',
+      "Developed the first version of Dropi App by adapting and customising the existing Estrellas.app mobile application to meet Dropi's business requirements.",
+      'Developed barcode scanning, warehouse operations, returns management and shipping label workflows integrated with multiple logistics providers.',
+      'Designed and implemented Ecom-web, a React-based microfrontend for warehouse operations using laptops and barcode scanners.',
+      'Created and published @dropi/react-native-design-system, a reusable component library adopted by the mobile team across the company applications.',
+      "Implemented frontend and backend enhancements using Angular and Laravel for Dropi's web platform, particularly within logistics modules handling replacement shipping labels.",
+      'Integrated TCC, Coordinadora and Interrapidísimo logistics services into the returns management workflow through REST APIs, implementing OAuth-based authentication.',
+      'Developed logistics microservices with AI-assisted implementation using Claude Code, integrating Go, RabbitMQ and an existing Laravel ecosystem.',
+      'Built Dropi-stack, a Docker Compose environment orchestrating more than ten internal services, including databases, Redis, RabbitMQ, consumers and retry workers.',
+      'Participated in the migration from AWS to Google Cloud Platform, implementing infrastructure configurations and application deployments.',
     ],
     projectIds: [
       'ecom-scanner',
@@ -40,11 +40,11 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     role: 'Mobile & Fullstack Developer',
     period: { start: '2023-10', end: '2023-12', precision: 'exact' },
     highlights: [
-      'Diseñé y desarrollé la aplicación móvil inicial de Estrellas.app con React Native y TypeScript.',
-      'Desarrollé de forma autónoma su backend con Node.js, Express y MongoDB, incluyendo modelado de datos, APIs e integraciones.',
-      'Integré la aplicación con los servicios logísticos de Dropi para los flujos de fulfillment existentes.',
-      'Configuré la infraestructura de backend y los despliegues en Google Cloud Platform.',
-      'Entregué la versión inicial del producto, publicada posteriormente en Google Play.',
+      'Designed and developed the initial Estrellas.app mobile application using React Native and TypeScript.',
+      'Independently developed its backend using Node.js, Express and MongoDB, including database modelling, APIs and integrations.',
+      "Integrated the application with Dropi's logistics services to support existing order fulfilment workflows.",
+      'Configured backend infrastructure and deployments on Google Cloud Platform.',
+      'Delivered the initial product version, subsequently published on Google Play.',
     ],
     projectIds: ['estrellas-app'],
   },
@@ -54,12 +54,18 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     role: 'Fullstack Developer',
     period: { start: '2021-11', end: '2023-07', precision: 'exact' },
     highlights: [
-      'Desarrollé la aplicación móvil CrediRebaja desde cero con React Native.',
-      'Desarrollé las aplicaciones web de VAF Legal y AYH Grupo cubriendo frontend, backend, modelado de base de datos, arquitectura y despliegues.',
-      'Construí y mantuve módulos en aplicaciones Angular y React existentes.',
-      'Desarrollé funcionalidades para aplicaciones móviles de red social y de gestión de tarjetas de crédito.',
+      'Developed the CrediRebaja mobile application from scratch using React Native, implementing the functionality available in its published version.',
+      'Developed web applications for VAF Legal and AYH Grupo, covering frontend, backend, database modelling, architecture and deployments.',
+      'Built and maintained modules for existing Angular and React applications.',
+      'Developed features for social networking and credit card management mobile applications.',
     ],
-    projectIds: ['credirebaja-app', 'vaf-legal', 'ayh-grupo', 'casapp-modules', 'casapp-mobile-features'],
+    projectIds: [
+      'credirebaja-app',
+      'vaf-legal',
+      'ayh-grupo',
+      'casapp-modules',
+      'casapp-mobile-features',
+    ],
   },
   {
     id: 'infodec',
@@ -67,7 +73,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     role: 'Frontend Consultant',
     period: { start: '2021-08', end: '2021-10', precision: 'exact' },
     highlights: [
-      'Desarrollé funcionalidades de frontend para el módulo T-Resuelve dentro de la aplicación Angular de Claro.',
+      "Developed frontend functionality for the T-Resuelve module within Claro's Angular application.",
     ],
     projectIds: ['tresuelve'],
   },
@@ -77,7 +83,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     role: 'Fullstack Developer',
     period: { start: '2020-02', end: '2020-12', precision: 'exact' },
     highlights: [
-      'Desarrollé una plataforma de cupones para e-commerce con Angular, PHP y MySQL, junto con su aplicación móvil en React Native.',
+      'Developed an e-commerce coupon platform using Angular, PHP and MySQL, including its React Native mobile application.',
     ],
     projectIds: ['coupons-platform'],
   },
@@ -87,8 +93,8 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     role: 'Fullstack Developer',
     period: { start: '2019-01', end: '2019-11', precision: 'exact' },
     highlights: [
-      'Desarrollé interfaces web, landings y funcionalidades de aplicación con React, Angular, JavaScript y PHP.',
-      'Apoyé la gestión de bases de datos, el mantenimiento de aplicaciones móviles y la operación de servidores monolíticos.',
+      'Developed web interfaces, landing pages and application features using React, Angular, JavaScript and PHP.',
+      'Supported database management, mobile application maintenance and monolithic server operations.',
     ],
     projectIds: ['victorum-web', 'custos-app'],
   },
@@ -98,7 +104,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     role: 'Support Engineer & Data Analyst',
     period: { start: '2016-09', end: '2018-03', precision: 'exact' },
     highlights: [
-      'Desarrollé funcionalidades para aplicaciones web y Android, y generé reportes operativos con MySQL.',
+      'Developed web and Android application features and generated operational reports using MySQL.',
     ],
     projectIds: ['global-circuit-ops'],
   },
@@ -108,7 +114,7 @@ export const WORK_EXPERIENCE: readonly WorkExperience[] = [
     role: 'Support Engineer',
     period: { start: '2015-08', end: '2015-12', precision: 'exact' },
     highlights: [
-      'Apoyé el desarrollo y el mantenimiento de una aplicación web de retail basada en Angular.',
+      'Supported development and maintenance of an Angular-based retail web application.',
     ],
     projectIds: ['lead-is-retail'],
   },

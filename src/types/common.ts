@@ -1,4 +1,4 @@
-/** Mes del calendario en formato ISO reducido, por ejemplo `2024-01`. */
+/** Calendar month in reduced ISO format, for example `2024-01`. */
 export type Month =
   | '01'
   | '02'
@@ -15,19 +15,19 @@ export type Month =
 
 export type YearMonth = `${number}-${Month}`;
 
-/** Marca si un periodo proviene del CV de forma literal o si se derivó de otro dato. */
+/** Whether a period is literal in the CV or derived from another data point. */
 export type PeriodPrecision = 'exact' | 'approximate';
 
 export interface Period {
   readonly start: YearMonth;
-  /** `present` deja el periodo abierto y se resuelve contra el mes de referencia. */
+  /** `present` leaves the period open; it resolves against the reference month. */
   readonly end: YearMonth | 'present';
   readonly precision: PeriodPrecision;
-  /** Origen del dato cuando la fecha no aparece literal en el CV. */
+  /** Where the date comes from when the CV does not state it literally. */
   readonly note?: string;
 }
 
-/** Intervalo cerrado expresado en índices de mes absolutos (año * 12 + mes). */
+/** Closed interval expressed in absolute month indexes (year * 12 + month). */
 export interface MonthInterval {
   readonly start: number;
   readonly end: number;

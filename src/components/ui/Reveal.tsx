@@ -10,8 +10,8 @@ interface RevealProps {
 }
 
 /**
- * Entrada sutil al aparecer en pantalla. Cuando el sistema pide movimiento
- * reducido, el contenido se renderiza sin animación en lugar de atenuarse.
+ * Subtle entrance when the element scrolls into view. When the system asks for
+ * reduced motion the content renders with no animation at all.
  */
 export function Reveal({ children, delay = 0, className }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();

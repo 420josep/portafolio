@@ -2,7 +2,7 @@ import type { Period } from './common';
 
 export type ContactChannelId = 'email' | 'phone' | 'linkedin' | 'github' | 'location';
 
-/** `pending` marca un canal identificado en el CV cuya URL aún no está disponible. */
+/** `pending` marks a channel named in the CV whose URL is not available yet. */
 export type ContactStatus = 'available' | 'pending';
 
 export interface ContactChannel {
@@ -26,7 +26,7 @@ export interface Certification {
   readonly id: string;
   readonly name: string;
   readonly issuer: string;
-  /** El CV indica que existe verificación, pero no incluye la URL. */
+  /** The CV states a verification link exists but does not include the URL. */
   readonly verificationUrl: string | null;
 }
 

@@ -19,17 +19,17 @@ export function Hero({ summary }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const stats: readonly Stat[] = [
-    { value: formatMonths(summary.totalCalendarMonths), label: 'Experiencia registrada' },
-    { value: String(summary.projectCount), label: 'Proyectos documentados' },
-    { value: String(WORK_EXPERIENCE.length), label: 'Equipos y clientes' },
-    { value: '100K+', label: 'Descargas de Dropi App' },
+    { value: formatMonths(summary.totalCalendarMonths), label: 'Recorded experience' },
+    { value: String(summary.projectCount), label: 'Documented projects' },
+    { value: String(WORK_EXPERIENCE.length), label: 'Teams and clients' },
+    { value: '100K+', label: 'Dropi App downloads' },
   ];
 
   const headline = PROFILE.name.split(' ');
 
   return (
     <section className="grain relative overflow-hidden">
-      {/* Filete vertical con la especialidad: identidad sin ornamento. */}
+      {/* Vertical rule carrying the speciality: identity without ornament. */}
       <div className="pointer-events-none absolute top-0 left-0 hidden h-full w-16 items-center justify-center lg:flex">
         <span className="eyebrow text-ink-subtle [writing-mode:vertical-rl] rotate-180">
           {PROFILE.title} · {PROFILE.location}
@@ -64,14 +64,14 @@ export function Hero({ summary }: HeroProps) {
           </p>
 
           <div className="lg:col-span-4 lg:col-start-9">
-            <p className="eyebrow text-ink-subtle">Disponibilidad</p>
+            <p className="eyebrow text-ink-subtle">Availability</p>
             <p className="mt-3 text-base">{PROFILE.availability}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ActionLink to="/skills" showIcon={false}>
-                Ver skills y experiencia
+                Skills and experience
               </ActionLink>
-              <ActionLink href="/#proyectos" variant="outline" showIcon={false}>
-                Proyectos
+              <ActionLink href="/#projects" variant="outline" showIcon={false}>
+                Projects
               </ActionLink>
             </div>
           </div>

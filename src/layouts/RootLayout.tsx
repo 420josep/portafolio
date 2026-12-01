@@ -8,7 +8,7 @@ import { SkipLink } from '@/components/layout/SkipLink';
 function RouteFallback() {
   return (
     <div className="shell py-section" role="status" aria-live="polite">
-      <p className="eyebrow text-ink-subtle">Cargando</p>
+      <p className="eyebrow text-ink-subtle">Loading</p>
     </div>
   );
 }
@@ -28,7 +28,7 @@ export function RootLayout() {
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
       <Header />
-      <main id="contenido" className="flex-1">
+      <main id="main-content" className="flex-1">
         <Suspense fallback={<RouteFallback />}>
           <Outlet />
         </Suspense>

@@ -15,9 +15,9 @@ export interface ExperienceData {
 }
 
 /**
- * Deriva toda la experiencia tecnológica del catálogo de proyectos. Un solo
- * punto de cálculo evita que cada sección repita el trabajo y garantiza que
- * inicio y skills muestren exactamente las mismas cifras.
+ * Derives all technology experience from the project catalog. A single
+ * calculation point keeps sections from repeating the work and guarantees that
+ * home and skills show exactly the same figures.
  */
 export function useExperienceData(referenceMonth?: YearMonth): ExperienceData {
   return useMemo(() => {

@@ -5,14 +5,14 @@ export interface NavigationItem {
 }
 
 export const NAVIGATION: readonly NavigationItem[] = [
-  { label: 'Inicio', to: '/', description: 'Perfil, proyectos y trayectoria' },
-  { label: 'Skills', to: '/skills', description: 'Experiencia calculada por tecnología' },
+  { label: 'Home', to: '/', description: 'Profile, projects and career' },
+  { label: 'Skills', to: '/skills', description: 'Experience calculated per technology' },
 ];
 
-/** Secciones de la página de inicio accesibles desde el menú. */
+/** Home page sections reachable from the menu. */
 export const HOME_SECTIONS: readonly NavigationItem[] = [
-  { label: 'Sobre mí', to: '/#sobre-mi', description: 'Trayectoria y enfoque' },
-  { label: 'Proyectos', to: '/#proyectos', description: 'Trabajo destacado' },
-  { label: 'Experiencia', to: '/#experiencia', description: 'Línea de tiempo profesional' },
-  { label: 'Contacto', to: '/#contacto', description: 'Canales disponibles' },
+  { label: 'About', to: '/#about', description: 'Background and approach' },
+  { label: 'Projects', to: '/#projects', description: 'Selected work' },
+  { label: 'Experience', to: '/#experience', description: 'Professional timeline' },
+  { label: 'Contact', to: '/#contact', description: 'Available channels' },
 ];

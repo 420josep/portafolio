@@ -3,23 +3,23 @@ import type { YearMonth } from '@/types';
 const YEAR_MONTH_PATTERN = /^(\d{4})-(0[1-9]|1[0-2])$/;
 
 const MONTH_LABELS = [
-  'ene',
-  'feb',
-  'mar',
-  'abr',
-  'may',
-  'jun',
-  'jul',
-  'ago',
-  'sep',
-  'oct',
-  'nov',
-  'dic',
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ] as const;
 
 export interface YearMonthParts {
   readonly year: number;
-  /** Mes en base 1 (1 = enero). */
+  /** One-based month (1 = January). */
   readonly month: number;
 }
 
@@ -33,15 +33,15 @@ export function parseYearMonth(value: string): YearMonthParts {
   const month = match?.[2];
 
   if (!year || !month) {
-    throw new Error(`Fecha inválida: "${value}". Se espera el formato AAAA-MM.`);
+    throw new Error(`Invalid date: "${value}". Expected the YYYY-MM format.`);
   }
 
   return { year: Number(year), month: Number(month) };
 }
 
 /**
- * Convierte un mes de calendario en un índice absoluto y continuo, de forma que
- * la aritmética entre fechas no dependa de objetos Date ni de zonas horarias.
+ * Turns a calendar month into a continuous absolute index so that date
+ * arithmetic never depends on Date objects or time zones.
  */
 export function toMonthIndex(value: string): number {
   const { year, month } = parseYearMonth(value);
@@ -51,7 +51,7 @@ export function toMonthIndex(value: string): number {
 
 export function fromMonthIndex(index: number): YearMonth {
   if (!Number.isInteger(index) || index < 0) {
-    throw new Error(`Índice de mes inválido: ${index}.`);
+    throw new Error(`Invalid month index: ${index}.`);
   }
 
   const year = Math.floor(index / 12);
@@ -68,7 +68,7 @@ export function compareYearMonth(a: string, b: string): number {
   return toMonthIndex(a) - toMonthIndex(b);
 }
 
-/** Número de meses de calendario entre dos fechas, ambas incluidas. */
+/** Calendar months between two dates, both ends included. */
 export function monthSpan(start: string, end: string): number {
   const span = toMonthIndex(end) - toMonthIndex(start) + 1;
 
@@ -80,7 +80,7 @@ export function formatYearMonth(value: string): string {
   const label = MONTH_LABELS[month - 1];
 
   if (!label) {
-    throw new Error(`Mes inválido en la fecha "${value}".`);
+    throw new Error(`Invalid month in date "${value}".`);
   }
 
   return `${label} ${year}`;
