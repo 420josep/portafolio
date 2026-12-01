@@ -20,11 +20,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # This repository stores objects in SHA-256, and resolving the commit
-          # by oid fails on the runner; checking out the branch avoids it.
-          ref: ${{ github.ref }}
+      - name: Check out the repository
+        # This repository stores objects in SHA-256. actions/checkout runs
+        # `git init` with the runner's default (SHA-1) and then fails with
+        # "mismatched algorithms", so clone instead: `git clone` adopts the
+        # object format the server advertises.
+        run: |
+          git clone --depth 1 --branch "$GITHUB_REF_NAME" \
+            "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" .
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - uses: actions/setup-node@v4
         with:
