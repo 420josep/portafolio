@@ -134,6 +134,11 @@ empty and the gap is recorded in `pending`.
   does not exist.
 - **Motion.** Entrances are short and directional, and `prefers-reduced-motion`
   removes them entirely rather than shortening them.
+- **Light and dark.** Both themes are the same design with a different set of
+  semantic tokens: components carry no `dark:` variants. The theme follows the
+  system setting until the visitor picks one, a boot script in `index.html`
+  applies it before first paint to avoid a flash, and every pairing in the dark
+  palette was measured against WCAG AA as well.
 
 ## Accessibility
 
@@ -148,7 +153,7 @@ every chart. WCAG 2.2 AA is the target.
 npm test
 ```
 
-67 unit tests cover the date maths, interval merging, the experience engine, the
+The suite covers the date maths, interval merging, the experience engine, the
 formatters and the integrity of the CV data (no duplicate ids, no unknown
 technologies, every project inside its role period, declared list consistent
 with the calculation).

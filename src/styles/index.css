@@ -61,6 +61,51 @@
   --spacing-section: clamp(5rem, 11vh, 9rem);
 }
 
+/*
+ * Dark theme. Only the semantic tokens are swapped, so every utility built on
+ * them follows without a single `dark:` variant in the components.
+ *
+ * The attribute is written by a boot script in index.html before first paint,
+ * which is what keeps the page from flashing the light theme.
+ */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-canvas: #121617;
+    --color-canvas-raised: #191e1f;
+    --color-canvas-sunken: #0c0f10;
+
+    --color-ink: #ece7dc;
+    --color-ink-muted: #aab2b0;
+    --color-ink-subtle: #848d8b;
+    --color-ink-inverse: #0c0f10;
+
+    --color-petrol: #6bb3bb;
+    --color-petrol-deep: #8ccbd2;
+    --color-petrol-soft: #4e8f97;
+
+    --color-olive: #9fb37c;
+    --color-olive-soft: #c0ce9f;
+
+    --color-clay: #e08a63;
+    --color-clay-soft: #f0b396;
+
+    --color-line: #2a3132;
+    --color-line-strong: #3f4749;
+  }
+
+  /* On a dark canvas the grain has to lighten instead of darken. */
+  html[data-theme='dark'] .grain::after {
+    opacity: 0.06;
+    mix-blend-mode: screen;
+  }
+}
+
 @layer base {
   *,
   *::before,

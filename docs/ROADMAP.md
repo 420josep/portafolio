@@ -19,6 +19,11 @@ Delivery log for the portfolio. Each line is one pull request against `main`.
 - [x] **#13** `feat(a11y,seo): add metadata, favicon, sitemap and an accessibility pass`
 - [x] **#14** `docs: add README and project roadmap`
 
+## In review
+
+- [ ] **#15** `fix(content): correct CV data, add verification links and separate primary from supporting use`
+- [ ] **#16** `feat(theme): add a dark theme with a light/dark switch`
+
 ## Next steps
 
 - [ ] Run `npm install` and `npm run build`, then fix anything the full
@@ -32,4 +37,3 @@ Delivery log for the portfolio. Each line is one pull request against `main`.
 - [ ] Set `VITE_SITE_URL` to the production origin and deploy.
 - [ ] Optional: self-host Fraunces and Inter as subset woff2 files to drop the
       Google Fonts request.
-- [ ] Optional: add a dark colour scheme on top of the existing tokens.
