@@ -28,7 +28,7 @@ export function SkillsFilters({
 }: SkillsFiltersProps) {
   const options: readonly { readonly id: CategoryFilter; readonly label: string }[] = [
     { id: 'all', label: 'All' },
-    ...categories.map((item) => ({ id: item.id as CategoryFilter, label: item.label })),
+    ...categories.map((item) => ({ id: item.id, label: item.label })),
   ];
 
   return (

@@ -35,13 +35,16 @@ export function Header() {
       }
     };
 
+    // Captured now: by cleanup time the ref may point somewhere else.
+    const toggle = toggleRef.current;
+
     window.addEventListener('keydown', onKeyDown);
     panelRef.current?.focus();
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       // Returning focus to the toggle keeps keyboard navigation in place.
-      toggleRef.current?.focus();
+      toggle?.focus();
     };
   }, [open]);
 
