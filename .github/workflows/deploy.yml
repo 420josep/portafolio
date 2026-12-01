@@ -21,6 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # This repository stores objects in SHA-256, and resolving the commit
+          # by oid fails on the runner; checking out the branch avoids it.
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-node@v4
         with:
