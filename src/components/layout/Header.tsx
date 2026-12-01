@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 
+import { ThemeToggle } from '@/components/ui';
 import { HOME_SECTIONS, NAVIGATION } from '@/constants/navigation';
 import { DURATION, EASE_EDITORIAL } from '@/constants/motion';
 import { PROFILE } from '@/data';
@@ -94,23 +95,27 @@ export function Header() {
           >
             Contact
           </a>
+          <ThemeToggle />
         </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          className="border-line-strong hover:border-ink flex size-11 items-center justify-center rounded-full border transition-colors duration-200 md:hidden"
-        >
-          {open ? (
-            <X aria-hidden="true" className="size-5" />
-          ) : (
-            <Menu aria-hidden="true" className="size-5" />
-          )}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="border-line-strong hover:border-ink flex size-11 items-center justify-center rounded-full border transition-colors duration-200"
+          >
+            {open ? (
+              <X aria-hidden="true" className="size-5" />
+            ) : (
+              <Menu aria-hidden="true" className="size-5" />
+            )}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
