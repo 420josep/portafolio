@@ -6,7 +6,9 @@ import { SkillsFilters, type CategoryFilter } from '@/components/skills/SkillsFi
 import { SkillsSummary } from '@/components/skills/SkillsSummary';
 import { SpecializationBlock } from '@/components/skills/SpecializationBlock';
 import { ActionLink } from '@/components/ui';
+import { PAGE_META } from '@/constants/seo';
 import { TECHNOLOGY_CATEGORIES } from '@/data';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useExperienceData } from '@/hooks/useExperienceData';
 import { groupTechnologiesByCategory } from '@/utils';
 
@@ -19,6 +21,9 @@ function normalize(value: string): string {
 
 export default function SkillsPage() {
   const { technologies, summary } = useExperienceData();
+
+  useDocumentMeta(PAGE_META.skills);
+
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [query, setQuery] = useState('');
   const [includeDeclared, setIncludeDeclared] = useState(true);
