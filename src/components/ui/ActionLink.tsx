@@ -59,8 +59,14 @@ export function ActionLink(props: InternalProps | ExternalProps) {
     );
   }
 
+  const isExternal = /^(https?:|mailto:|tel:)/.test(props.href);
+
   return (
-    <a href={props.href} target="_blank" rel="noopener noreferrer" className={classes}>
+    <a
+      href={props.href}
+      className={classes}
+      {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
       {children}
       <Icon show={showIcon} />
     </a>
