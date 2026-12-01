@@ -28,9 +28,9 @@ Delivery log for the portfolio. Each line is one pull request against `main`.
 
 ## Next steps
 
-- [ ] Run `npm install` and `npm run build`, then fix anything the full
+- [ ] Run `yarn install` and `yarn build`, then fix anything the full
       type-check surfaces (the project was authored without a local
-      `node_modules`).
+      `node_modules`), and commit `yarn.lock`.
 - [ ] Review both pages in a browser at 390px, 768px, 1280px and 1920px.
 - [ ] Fill in the pending data listed in the README (framework used on VAF
       Legal and AYH Grupo, stack of the Casapp mobile features and the Global

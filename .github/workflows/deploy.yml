@@ -25,22 +25,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          # Once yarn.lock is committed, add `cache: yarn` here and switch the
+          # install step to `yarn install --frozen-lockfile`.
 
       - name: Install dependencies
-        run: npm install
+        run: yarn install
 
       - name: Lint
-        run: npm run lint
+        run: yarn lint
 
       - name: Test
-        run: npm test
+        run: yarn test
 
       - name: Build
         env:
           # Project pages are served from /<repo>/, so assets need that prefix.
           BASE_PATH: /${{ github.event.repository.name }}/
           VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-        run: npm run build
+        run: yarn build
 
       - uses: actions/configure-pages@v5
 
