@@ -63,7 +63,23 @@ export function About() {
               {PROFILE.certifications.map((item) => (
                 <dd key={item.id} className="mt-3 text-sm">
                   <span className="block">{item.name}</span>
-                  <span className="text-ink-subtle block text-xs">{item.issuer}</span>
+                  <span className="text-ink-subtle block text-xs">
+                    {item.issuer}
+                    {item.verificationUrl ? (
+                      <>
+                        {' · '}
+                        <a
+                          href={item.verificationUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-clay border-ink/30 hover:border-clay border-b pb-0.5 transition-colors duration-200"
+                        >
+                          Verify
+                          <span className="sr-only"> {item.name} certificate</span>
+                        </a>
+                      </>
+                    ) : null}
+                  </span>
                 </dd>
               ))}
               <dd className="text-ink-subtle mt-4 text-xs">
