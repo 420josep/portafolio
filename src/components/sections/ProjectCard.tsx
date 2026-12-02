@@ -1,5 +1,7 @@
+import { Link } from 'react-router';
+
 import { Reveal, Tag } from '@/components/ui';
-import { getTechnologyName } from '@/data';
+import { getCompanyPath, getTechnologyName } from '@/data';
 import type { Project } from '@/types';
 import { cn } from '@/utils/cn';
 import { formatMetric, formatPeriod } from '@/utils';
@@ -14,6 +16,10 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index, reversed = false }: ProjectCardProps) {
+  /* Resolved from the role, not from the label: "Own project" names no employer
+     and has no page to point at. */
+  const companyPath = getCompanyPath(project.jobId);
+
   return (
     <Reveal>
       <article className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
@@ -32,7 +38,18 @@ export function ProjectCard({ project, index, reversed = false }: ProjectCardPro
           </div>
 
           <h3 className="font-display mt-4 text-2xl leading-tight sm:text-3xl">{project.name}</h3>
-          <p className="text-ink-subtle mt-2 text-sm">{project.company}</p>
+          <p className="text-ink-subtle mt-2 text-sm">
+            {companyPath ? (
+              <Link
+                to={companyPath}
+                className="hover:text-clay border-ink/30 hover:border-clay border-b pb-0.5 transition-colors duration-200"
+              >
+                {project.company}
+              </Link>
+            ) : (
+              project.company
+            )}
+          </p>
 
           <p className="text-ink-muted mt-6 text-base leading-relaxed">{project.summary}</p>
 

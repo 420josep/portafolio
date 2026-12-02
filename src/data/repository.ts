@@ -1,4 +1,6 @@
 import type {
+  Company,
+  CompanyRole,
   Job,
   JobRecord,
   Profile,
@@ -12,7 +14,9 @@ import type {
   YearMonth,
 } from '@/types';
 import { resolvePeriod } from '@/utils/experience';
-import { sortProjectsByRecency } from '@/utils/project-order';
+import { sortProjectsByDate, sortProjectsByRecency } from '@/utils/project-order';
+import { toSlug } from '@/utils/slug';
+import { toMonthIndex } from '@/utils/year-month';
 
 import { JOBS } from './source/jobs';
 import { DATA_AS_OF } from './source/meta';
@@ -48,6 +52,8 @@ export interface PortfolioData {
   readonly featuredProjects: readonly Project[];
   /** Client and employer work, which is what the project showcase lists. */
   readonly commercialProjects: readonly Project[];
+  /** Roles grouped by employer, most recent employer first. */
+  readonly companies: readonly Company[];
   readonly profile: Profile;
 }
 
@@ -170,6 +176,54 @@ function resolveUsage(
 }
 
 /**
+ * Groups the roles by employer so each company can be read as one body of work.
+ *
+ * The grouping key is the company name, which is why the two freelance stretches
+ * land on one page — but they stay two roles inside it, six years apart. A role
+ * with no projects is dropped, and so is a company left empty by that: there is
+ * nothing for a page to show.
+ */
+function resolveCompanies(
+  jobs: readonly Job[],
+  projects: readonly Project[],
+  asOf: YearMonth,
+): readonly Company[] {
+  const byName = new Map<string, CompanyRole[]>();
+
+  for (const job of jobs) {
+    const jobProjects = projects.filter((project) => project.jobId === job.id);
+
+    if (jobProjects.length === 0) {
+      continue;
+    }
+
+    const roles = byName.get(job.company) ?? [];
+
+    roles.push({ job, projects: sortProjectsByDate(jobProjects, asOf) });
+    byName.set(job.company, roles);
+  }
+
+  return [...byName.entries()]
+    .map(([name, roles]): Company => {
+      const ordered = [...roles].sort(
+        (a, b) => toMonthIndex(b.job.period.start) - toMonthIndex(a.job.period.start),
+      );
+
+      return {
+        slug: toSlug(name),
+        name,
+        roles: ordered,
+        projectCount: ordered.reduce((total, role) => total + role.projects.length, 0),
+      };
+    })
+    .sort(
+      (a, b) =>
+        toMonthIndex(b.roles[0]?.job.period.start ?? '1970-01') -
+        toMonthIndex(a.roles[0]?.job.period.start ?? '1970-01'),
+    );
+}
+
+/**
  * Resolves the payload into the shape the app consumes. Pure, so the module
  * path and a future `fetch` path share everything but the transport.
  */
@@ -219,6 +273,7 @@ export function resolvePortfolioData(payload: PortfolioPayload): PortfolioData {
     projects,
     featuredProjects: projects.filter((project) => project.featured),
     commercialProjects: projects.filter((project) => project.context !== 'non-commercial'),
+    companies: resolveCompanies(jobs, projects, payload.asOf),
     profile: payload.profile,
   };
 }
