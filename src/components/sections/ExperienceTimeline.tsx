@@ -1,5 +1,7 @@
+import { Link } from 'react-router';
+
 import { Reveal, SectionHeading } from '@/components/ui';
-import { JOBS } from '@/data';
+import { JOBS, getCompanyPath } from '@/data';
 import { formatMonths, formatPeriod, monthSpan } from '@/utils';
 
 const VISIBLE_HIGHLIGHTS = 3;
@@ -21,6 +23,8 @@ export function ExperienceTimeline() {
               job.period.end === 'present' ? job.period.start : job.period.end,
             );
             const extra = job.highlights.slice(VISIBLE_HIGHLIGHTS);
+            // Only roles with projects behind them have a page to open.
+            const companyPath = getCompanyPath(job.id);
 
             return (
               <Reveal key={job.id}>
@@ -35,7 +39,18 @@ export function ExperienceTimeline() {
                       <span className="font-mono text-xs text-clay">
                         {String(JOBS.length - index).padStart(2, '0')}
                       </span>
-                      <h3 className="font-display text-2xl leading-tight">{job.company}</h3>
+                      <h3 className="font-display text-2xl leading-tight">
+                        {companyPath ? (
+                          <Link
+                            to={companyPath}
+                            className="hover:text-clay border-ink/30 hover:border-clay border-b pb-0.5 transition-colors duration-200"
+                          >
+                            {job.company}
+                          </Link>
+                        ) : (
+                          job.company
+                        )}
+                      </h3>
                     </div>
                     <p className="text-ink-muted mt-2 text-sm">{job.role}</p>
 

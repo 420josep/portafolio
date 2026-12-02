@@ -7,6 +7,7 @@ import { RootLayout } from '@/layouts/RootLayout';
    downloaded until someone visits it. */
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const SkillsPage = lazy(() => import('@/pages/SkillsPage'));
+const CompanyPage = lazy(() => import('@/pages/CompanyPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 /**
@@ -19,6 +20,7 @@ export function AppRoutes() {
       <Route path="/" element={<RootLayout />}>
         <Route index element={<HomePage />} />
         <Route path="skills" element={<SkillsPage />} />
+        <Route path="work/:slug" element={<CompanyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

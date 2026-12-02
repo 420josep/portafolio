@@ -1,4 +1,5 @@
 export { withBase } from './base-path';
+export { formatCompanyYears } from './company';
 export {
   LEVEL_THRESHOLDS,
   buildExperienceSummary,
@@ -26,8 +27,9 @@ export {
 export { boundsOf, calendarMonths, mergeIntervals } from './intervals';
 export { describeDownloads, formatDownloadTotal, sumDownloads } from './metrics';
 export type { DownloadTotal } from './metrics';
-export { sortProjectsByRecency } from './project-order';
+export { sortProjectsByDate, sortProjectsByRecency } from './project-order';
 export type { ProjectOrderContext } from './project-order';
+export { toSlug } from './slug';
 export {
   compareYearMonth,
   currentYearMonth,

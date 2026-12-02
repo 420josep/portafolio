@@ -1,4 +1,6 @@
 import { PROFILE } from '@/data';
+import type { Company } from '@/types';
+import { formatCompanyYears, formatProjectCount } from '@/utils';
 
 export interface PageMeta {
   readonly title: string;
@@ -47,3 +49,17 @@ export const PAGE_META = {
     path: '/404',
   },
 } as const satisfies Record<string, PageMeta>;
+
+/**
+ * Metadata for a company page. There is one per employer, so it is built from
+ * the data rather than written out above.
+ */
+export function buildCompanyMeta(company: Company): PageMeta {
+  const role = company.roles[0]?.job.role ?? 'Developer';
+
+  return {
+    title: `${company.name} — projects | ${PROFILE.name}`,
+    description: `${formatProjectCount(company.projectCount)} built at ${company.name} as ${role} (${formatCompanyYears(company)}), most recent first: the problem each one solved, what I contributed and the stack behind it.`,
+    path: `/work/${company.slug}`,
+  };
+}
