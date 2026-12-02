@@ -28,15 +28,31 @@ Delivery log for the portfolio. Each line is one pull request against `main`.
 
 ## Next steps
 
-- [ ] Run `yarn install` and `yarn build`, then fix anything the full
+- [x] Run `yarn install` and `yarn build`, then fix anything the full
       type-check surfaces (the project was authored without a local
       `node_modules`), and commit `yarn.lock`.
 - [ ] Review both pages in a browser at 390px, 768px, 1280px and 1920px.
-- [ ] Fill in the pending data listed in the README (framework used on VAF
+- [x] Fill in the pending data listed in the README (framework used on VAF
       Legal and AYH Grupo, stack of the Casapp mobile features and the Global
       Circuit applications).
-- [ ] Replace the inherited employer periods with real project dates where they
-      are known, and switch those entries to `precision: 'exact'`.
+- [x] Stop treating an employer period as the measure of a technology:
+      `src/data/source/jobs.ts` now declares the months each technology was
+      actually used in each role, and the skills page reports those months
+      against the role window instead of crediting the whole window.
+- [ ] Replace the remaining seeded usage figures with real ones. Each is
+      marked `monthsSource: 'estimated'` and surfaces as "estimated" in the UI;
+      the count on the skills page is the remaining work.
+- [ ] Decide whether Git belongs as declared knowledge. It is the only tool in
+      the registry with no declared months, which reads oddly for a developer:
+      either declare it across the roles or drop it from the registry.
+- [ ] Reconcile the Victorum Group stack. The CV-derived catalog had React and
+      JavaScript as its primary stack; the figures now state Angular and
+      TypeScript, with React and JavaScript kept as supporting estimates.
+- [ ] Add a `period` to a usage record wherever the dates inside a role are
+      known (Go from 2026-02, for instance). It narrows the window so the
+      timeline bar stops being drawn as a sparse pattern across the whole role.
+- [ ] Decide whether `LEVEL_THRESHOLDS` should move now that levels are fed by
+      declared months rather than inherited role length.
 - [ ] Enable GitHub Pages with the GitHub Actions source so the workflow can publish.
 - [ ] Optional: self-host Fraunces and Inter as subset woff2 files to drop the
       Google Fonts request.

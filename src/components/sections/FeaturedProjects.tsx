@@ -1,14 +1,19 @@
 import { useState } from 'react';
 
 import { SectionHeading } from '@/components/ui';
-import { COMMERCIAL_PROJECTS, FEATURED_PROJECTS } from '@/data';
+import { FEATURED_PROJECTS, PROJECTS } from '@/data';
 
 import { ProjectCard } from './ProjectCard';
 
 export function FeaturedProjects() {
   const [showAll, setShowAll] = useState(false);
-  const rest = COMMERCIAL_PROJECTS.filter((project) => !project.featured);
-  const visible = showAll ? [...FEATURED_PROJECTS, ...rest] : FEATURED_PROJECTS;
+  const rest = PROJECTS.filter((project) => !project.featured);
+  /*
+   * Expanded, the full catalog is shown in its own order. Appending the rest
+   * after the featured ones restarted the timeline halfway down the list, which
+   * put a 2022 project from one employer next to a 2026 one from another.
+   */
+  const visible = showAll ? PROJECTS : FEATURED_PROJECTS;
 
   return (
     <section

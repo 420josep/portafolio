@@ -1,6 +1,6 @@
 import { LEVEL_CRITERIA, METHODOLOGY_RULES } from '@/constants/methodology';
 import type { ExperienceSummary } from '@/types';
-import { formatMonths, formatRange } from '@/utils';
+import { formatMonths, formatRange, formatYearMonth } from '@/utils';
 
 interface SkillsSummaryProps {
   readonly summary: ExperienceSummary;
@@ -8,12 +8,14 @@ interface SkillsSummaryProps {
 
 export function SkillsSummary({ summary }: SkillsSummaryProps) {
   const stats = [
-    { value: formatMonths(summary.totalCalendarMonths), label: 'Recorded experience' },
+    // Time employed comes from the roles. Per-technology months are never
+    // added up to produce it: several tools share the same months by design.
+    { value: formatMonths(summary.totalCalendarMonths), label: 'Time employed' },
     {
       value: formatRange(summary.firstRecordedMonth, summary.lastRecordedMonth),
       label: 'Documented range',
     },
-    { value: String(summary.technologiesWithProjects), label: 'Technologies with projects' },
+    { value: String(summary.technologiesWithUsage), label: 'Technologies with declared use' },
     { value: String(summary.declaredTechnologies), label: 'Declared knowledge' },
   ];
 
@@ -29,7 +31,7 @@ export function SkillsSummary({ summary }: SkillsSummaryProps) {
       </dl>
 
       <div className="border-line mt-14 border-t pt-10">
-        <h2 className="eyebrow text-ink-subtle">How this is calculated</h2>
+        <h2 className="eyebrow text-ink-subtle">How these figures are built</h2>
         <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {METHODOLOGY_RULES.map((rule, index) => (
             <li key={rule.title}>
@@ -40,6 +42,12 @@ export function SkillsSummary({ summary }: SkillsSummaryProps) {
           ))}
         </ul>
         <p className="text-ink-subtle mt-8 max-w-3xl text-sm">{LEVEL_CRITERIA}</p>
+        <p className="text-ink-subtle mt-4 max-w-3xl font-mono text-xs">
+          Data as of {formatYearMonth(summary.asOf)}.
+          {summary.estimatedUsageCount > 0
+            ? ` ${String(summary.estimatedUsageCount)} usage figures are still estimates, marked as such on every technology they affect.`
+            : ''}
+        </p>
       </div>
     </div>
   );

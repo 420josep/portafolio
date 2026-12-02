@@ -8,8 +8,8 @@ export function Contact() {
         <div className="lg:col-span-5">
           <SectionHeading index="05 — Contact" title="Let’s talk" id="contact-title" />
           <p className="text-ink-muted mt-8 max-w-md text-base leading-relaxed">
-            {PROFILE.availability}. Email is the fastest way to reach me, and WhatsApp works
-            just as well. My code is on GitHub.
+            {PROFILE.availability}. Email is the fastest way to reach me, and WhatsApp works just as
+            well. My code is on GitHub.
           </p>
         </div>
 

@@ -1,9 +1,10 @@
 import { Search } from 'lucide-react';
 
-import type { TechnologyCategory, TechnologyCategoryId } from '@/types';
+import type { TechnologyCategory } from '@/types';
 import { cn } from '@/utils/cn';
 
-export type CategoryFilter = TechnologyCategoryId | 'all';
+/** A technology category id, or the `all` sentinel for no filtering. */
+export type CategoryFilter = string;
 
 interface SkillsFiltersProps {
   readonly categories: readonly TechnologyCategory[];
@@ -63,7 +64,7 @@ export function SkillsFilters({
             Include declared knowledge
           </label>
           <p aria-live="polite" className="text-ink-subtle font-mono text-xs">
-            {resultCount} results
+            {resultCount} {resultCount === 1 ? 'result' : 'results'}
           </p>
         </div>
       </div>

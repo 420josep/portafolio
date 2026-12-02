@@ -10,13 +10,7 @@ interface SectionHeadingProps {
   readonly className?: string;
 }
 
-export function SectionHeading({
-  index,
-  title,
-  description,
-  id,
-  className,
-}: SectionHeadingProps) {
+export function SectionHeading({ index, title, description, id, className }: SectionHeadingProps) {
   return (
     <header className={cn('max-w-3xl', className)}>
       <p className="eyebrow text-ink-subtle flex items-center gap-3">

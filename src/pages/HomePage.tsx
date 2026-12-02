@@ -16,7 +16,7 @@ export default function HomePage() {
 
   return (
     <>
-      <StructuredData />
+      <StructuredData technologies={technologies} />
       <Hero summary={summary} />
       <About />
       <FeaturedProjects />

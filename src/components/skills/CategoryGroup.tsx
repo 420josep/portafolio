@@ -1,4 +1,4 @@
-import { CATEGORY_ICONS } from '@/constants/categories';
+import { getCategoryIcon } from '@/constants/categories';
 import type { TechnologyCategoryGroup } from '@/types';
 
 import { TechnologyRow } from './TechnologyRow';
@@ -9,7 +9,7 @@ interface CategoryGroupProps {
 }
 
 export function CategoryGroup({ group, scaleMax }: CategoryGroupProps) {
-  const Icon = CATEGORY_ICONS[group.category.id];
+  const Icon = getCategoryIcon(group.category.id);
 
   return (
     <section aria-labelledby={`category-${group.category.id}`} className="py-10">
@@ -23,9 +23,7 @@ export function CategoryGroup({ group, scaleMax }: CategoryGroupProps) {
             <p className="text-ink-muted mt-1 max-w-xl text-sm">{group.category.description}</p>
           </div>
         </div>
-        <p className="eyebrow text-ink-subtle shrink-0">
-          {group.technologies.length} technologies
-        </p>
+        <p className="eyebrow text-ink-subtle shrink-0">{group.technologies.length} technologies</p>
       </header>
 
       <ul className="mt-2">

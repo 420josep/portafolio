@@ -10,17 +10,20 @@ import { PAGE_META } from '@/constants/seo';
 import { TECHNOLOGY_CATEGORIES } from '@/data';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useExperienceData } from '@/hooks/useExperienceData';
-import { groupTechnologiesByCategory } from '@/utils';
+import { groupTechnologiesByCategory, sortTechnologiesByRecency } from '@/utils';
 
 function normalize(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+  return value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
 
 export default function SkillsPage() {
-  const { technologies, summary } = useExperienceData();
+  const { technologies: byMonths, summary } = useExperienceData();
+
+  /*
+   * Most recently used first, so what is current reads before what is not. The
+   * figures are identical either way; only the order changes.
+   */
+  const technologies = useMemo(() => sortTechnologiesByRecency(byMonths), [byMonths]);
 
   useDocumentMeta(PAGE_META.skills);
 
@@ -29,8 +32,8 @@ export default function SkillsPage() {
   const [includeDeclared, setIncludeDeclared] = useState(true);
 
   const scaleMax = useMemo(
-    () => technologies.reduce((max, technology) => Math.max(max, technology.primaryMonths), 0),
-    [technologies],
+    () => byMonths.reduce((max, technology) => Math.max(max, technology.activeMonths), 0),
+    [byMonths],
   );
 
   const filtered = useMemo(() => {
@@ -59,29 +62,29 @@ export default function SkillsPage() {
       <section className="grain shell pt-20 pb-14">
         <p className="eyebrow text-ink-subtle">Skills and technologies</p>
         <h1 className="text-display-lg font-display mt-8 max-w-4xl">
-          Calculated experience, not claimed
+          Months declared per role, bounded by dates
         </h1>
         <p className="text-lead text-ink-muted mt-8 max-w-3xl">
-          Every figure on this page is derived from my project catalog and its periods. There are
-          no proficiency percentages and no hand-assigned levels: when a number cannot be backed
-          up, it shows as declared knowledge.
+          For each role I state how many months I actually used each technology, and every figure is
+          bounded by the role dates behind it. There are no proficiency percentages and no
+          hand-assigned levels: levels follow published thresholds, and a technology I never used
+          commercially shows as declared knowledge rather than receiving an estimate.
         </p>
         <div className="mt-12">
           <SkillsSummary summary={summary} />
         </div>
       </section>
 
-      <section
-        aria-labelledby="evolution-title"
-        className="bg-canvas-raised border-line border-y"
-      >
+      <section aria-labelledby="evolution-title" className="bg-canvas-raised border-line border-y">
         <div className="shell py-section">
           <h2 id="evolution-title" className="font-display text-display-md max-w-2xl">
-            Usage over time
+            When each technology was in use
           </h2>
           <p className="text-ink-muted mt-5 max-w-2xl text-base">
-            Real usage spans for the ten technologies with the most recorded months. Gaps mark
-            periods with no documented project using that technology.
+            Everything with declared use, most recently used first, so what is current reads before
+            what is not. Bar width is the window the use is bounded by; bar density is how much of
+            that window was real use — a wide, sparse bar means a tool touched now and then over
+            years.
           </p>
           <div className="mt-12">
             <ExperienceChart technologies={technologies} />

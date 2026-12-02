@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { useId, useState } from 'react';
 
-import { Tag } from '@/components/ui';
+import { MeasureBar, Tag } from '@/components/ui';
 import { getProjectById } from '@/data';
 import type { TechnologyExperience } from '@/types';
 import { cn } from '@/utils/cn';
@@ -16,21 +16,19 @@ import {
 
 interface TechnologyRowProps {
   readonly technology: TechnologyExperience;
-  /** Global primary-month maximum: keeps bars comparable across categories. */
+  /** Global declared-month maximum: keeps bars comparable across categories. */
   readonly scaleMax: number;
 }
-
-const clamp = (value: number): number => Math.min(Math.max(value, 0), 100);
 
 export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
   const [open, setOpen] = useState(false);
   const detailId = useId();
   const isDeclared = technology.evidence === 'declared';
 
-  const primaryWidth = scaleMax > 0 ? clamp((technology.primaryMonths / scaleMax) * 100) : 0;
-  const totalWidth = scaleMax > 0 ? clamp((technology.calendarMonths / scaleMax) * 100) : 0;
-  const headlineMonths =
-    technology.primaryMonths > 0 ? technology.primaryMonths : technology.calendarMonths;
+  // Solid bar: months actually declared. Ghost behind it: the window they sit in.
+  const activeFraction = scaleMax > 0 ? technology.activeMonths / scaleMax : 0;
+  const windowFraction = scaleMax > 0 ? technology.spanMonths / scaleMax : 0;
+  const isPartial = technology.activeMonths < technology.spanMonths;
 
   const projects = technology.projectIds
     .map((id) => getProjectById(id))
@@ -40,39 +38,38 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
     <div className="grid w-full grid-cols-12 items-center gap-x-4 gap-y-2 py-4">
       <div className="col-span-9 flex flex-wrap items-center gap-x-3 gap-y-1 sm:col-span-4">
         <span className="text-base">{technology.name}</span>
-        <Tag tone={isDeclared ? 'muted' : 'default'} className="shrink-0">
+        <Tag
+          tone={isDeclared || technology.hasEstimatedMonths ? 'muted' : 'default'}
+          className="shrink-0"
+        >
           {formatLevel(technology.level)}
         </Tag>
+        {technology.hasEstimatedMonths ? (
+          <span className="text-ink-subtle font-mono text-[0.625rem]">estimated</span>
+        ) : null}
       </div>
 
       <div className="col-span-12 sm:col-span-4">
         {isDeclared ? (
-          <span className="text-ink-subtle font-mono text-[0.6875rem]">No verifiable period</span>
+          <span className="text-ink-subtle font-mono text-[0.6875rem]">
+            No commercial use recorded
+          </span>
         ) : (
-          <div
-            className="bg-line relative h-1.5 w-full rounded-full"
-            role="img"
-            aria-label={
-              technology.supportingMonths > 0
-                ? `${formatMonths(technology.primaryMonths)} of primary use and ${formatMonths(technology.supportingMonths)} of supporting use`
-                : `${formatMonths(technology.calendarMonths)} of recorded experience`
+          <MeasureBar
+            className="h-1.5"
+            fraction={activeFraction}
+            windowFraction={isPartial ? windowFraction : undefined}
+            label={
+              isPartial
+                ? `${formatMonths(technology.activeMonths)} of declared use within a ${formatMonths(technology.spanMonths)} window`
+                : `${formatMonths(technology.activeMonths)} of declared use`
             }
-          >
-            {/* Lighter segment: months covered only by supporting use. */}
-            <span
-              className="bg-petrol/30 absolute inset-y-0 left-0 block rounded-full"
-              style={{ width: `${String(totalWidth)}%` }}
-            />
-            <span
-              className="bg-petrol absolute inset-y-0 left-0 block rounded-full"
-              style={{ width: `${String(primaryWidth)}%` }}
-            />
-          </div>
+          />
         )}
       </div>
 
       <span className="text-ink-muted col-span-7 text-sm sm:col-span-2">
-        {isDeclared ? '—' : formatMonths(headlineMonths)}
+        {isDeclared ? '—' : formatMonths(technology.activeMonths)}
       </span>
 
       <span className="text-ink-subtle col-span-2 text-right text-xs sm:col-span-1">
@@ -120,20 +117,26 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
             <dd className="mt-2 text-sm">{formatRange(technology.firstUse, technology.lastUse)}</dd>
           </div>
           <div>
-            <dt className="eyebrow text-ink-subtle">Supporting use</dt>
+            <dt className="eyebrow text-ink-subtle">Declared use</dt>
             <dd className="mt-2 text-sm">
-              {technology.supportingMonths > 0 ? formatMonths(technology.supportingMonths) : '—'}
+              {formatMonths(technology.activeMonths)}
               <span className="text-ink-subtle block text-xs">
-                Months covered only by secondary work
+                {technology.supportingMonths > 0
+                  ? `${formatMonths(technology.primaryMonths)} primary · ${formatMonths(technology.supportingMonths)} supporting`
+                  : 'All of it primary use'}
               </span>
             </dd>
           </div>
           <div>
-            <dt className="eyebrow text-ink-subtle">Accumulated effort</dt>
+            <dt className="eyebrow text-ink-subtle">Window</dt>
             <dd className="mt-2 text-sm">
-              {formatMonths(technology.effortMonths)}
+              {formatMonths(technology.spanMonths)}
               <span className="text-ink-subtle block text-xs">
-                Sum per project, not calendar months
+                {technology.spans.length > 1
+                  ? `Across ${String(technology.spans.length)} periods, gaps excluded`
+                  : isPartial
+                    ? 'Calendar the use sits inside, not filled by it'
+                    : 'Used throughout the window'}
               </span>
             </dd>
           </div>
@@ -167,7 +170,7 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
                   {isSupporting ? (
                     <span className="text-ink-subtle font-mono text-[0.625rem]"> · supporting</span>
                   ) : null}
-                  {project.context === 'academic' ? (
+                  {project.context === 'non-commercial' ? (
                     <span className="text-ink-subtle font-mono text-[0.625rem]">
                       {' '}
                       · non-commercial
@@ -182,9 +185,13 @@ export function TechnologyRow({ technology, scaleMax }: TechnologyRowProps) {
           })}
         </ul>
 
-        {technology.precision === 'approximate' ? (
+        {technology.hasEstimatedMonths ? (
           <p className="text-ink-subtle mt-5 font-mono text-[0.6875rem]">
-            Approximate estimate: the period comes from the role, not from the project.
+            Estimated: the months were seeded from the role's length and are still to be confirmed.
+          </p>
+        ) : technology.precision === 'approximate' ? (
+          <p className="text-ink-subtle mt-5 font-mono text-[0.6875rem]">
+            The window comes from the role dates; the CV does not date individual projects.
           </p>
         ) : null}
       </div>

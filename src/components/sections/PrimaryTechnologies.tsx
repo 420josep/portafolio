@@ -1,4 +1,5 @@
-import { ActionLink, Reveal, SectionHeading } from '@/components/ui';
+import { ActionLink, MeasureBar, Reveal, SectionHeading } from '@/components/ui';
+import { STAGGER } from '@/constants/motion';
 import type { TechnologyExperience } from '@/types';
 import { formatMonths, formatProjectCount, getPrimaryTechnologies } from '@/utils';
 
@@ -7,8 +8,16 @@ interface PrimaryTechnologiesProps {
 }
 
 export function PrimaryTechnologies({ technologies }: PrimaryTechnologiesProps) {
-  const primary = getPrimaryTechnologies(technologies, 8);
-  const max = primary.reduce((value, technology) => Math.max(value, technology.primaryMonths), 0);
+  /*
+   * Tools and languages only: practices keep their own section rather than
+   * competing with what they were practised with. Long enough that the
+   * databases are all visible, not just the top few.
+   */
+  const primary = getPrimaryTechnologies(
+    technologies.filter((technology) => technology.category !== 'practices'),
+    16,
+  );
+  const max = primary.reduce((value, technology) => Math.max(value, technology.activeMonths), 0);
 
   return (
     <section id="stack" aria-labelledby="stack-title" className="shell py-section">
@@ -17,7 +26,7 @@ export function PrimaryTechnologies({ technologies }: PrimaryTechnologiesProps) 
           index="03 — Technologies"
           title="Primary stack"
           id="stack-title"
-          description="Calendar months calculated from the projects each technology was used in, with no double counting of concurrent periods."
+          description="Months of real use declared per role, so the ranking reflects what I actually worked with rather than how long I was employed."
         />
         <ActionLink to="/skills" variant="inline">
           See the full breakdown
@@ -34,22 +43,16 @@ export function PrimaryTechnologies({ technologies }: PrimaryTechnologiesProps) 
               <span className="col-span-10 text-base sm:col-span-4">{technology.name}</span>
 
               <div className="col-span-12 sm:col-span-4">
-                <div
-                  className="bg-line relative h-px w-full"
-                  role="img"
-                  aria-label={`${formatMonths(technology.primaryMonths)} of experience`}
-                >
-                  <span
-                    className="bg-petrol absolute inset-y-0 left-0 block h-px"
-                    style={{
-                      width: max > 0 ? `${String((technology.primaryMonths / max) * 100)}%` : '0%',
-                    }}
-                  />
-                </div>
+                <MeasureBar
+                  className="h-px"
+                  fraction={max > 0 ? technology.activeMonths / max : 0}
+                  delay={index * STAGGER}
+                  label={`${formatMonths(technology.activeMonths)} of declared use`}
+                />
               </div>
 
               <span className="text-ink-muted col-span-7 text-sm sm:col-span-2">
-                {formatMonths(technology.primaryMonths)}
+                {formatMonths(technology.activeMonths)}
               </span>
               <span className="text-ink-subtle col-span-5 text-right text-xs sm:col-span-1">
                 {formatProjectCount(technology.projectCount)}

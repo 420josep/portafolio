@@ -1,7 +1,12 @@
 import { useMemo } from 'react';
 
-import { COMMERCIAL_PROJECTS, PROJECTS, TECHNOLOGIES, TECHNOLOGY_CATEGORIES } from '@/data';
-import type { ExperienceSummary, TechnologyCategoryGroup, TechnologyExperience, YearMonth } from '@/types';
+import { loadPortfolioData } from '@/data';
+import type {
+  ExperienceSummary,
+  TechnologyCategoryGroup,
+  TechnologyExperience,
+  YearMonth,
+} from '@/types';
 import {
   buildExperienceSummary,
   buildTechnologyExperience,
@@ -15,27 +20,34 @@ export interface ExperienceData {
 }
 
 /**
- * Derives all technology experience from the project catalog. A single
+ * Derives all technology experience from the declared usage records. A single
  * calculation point keeps sections from repeating the work and guarantees that
  * home and skills show exactly the same figures.
  *
- * Technology experience counts every project, non-commercial work included,
- * because the practice is real. The headline summary counts only commercial
- * work, so "recorded experience" never reads as more professional time than
- * there actually is.
+ * Technology experience counts every declared use, non-commercial work
+ * included, because the practice is real. The headline summary counts only
+ * commercial roles and projects, so "time employed" never reads as more
+ * professional time than there actually was.
  */
 export function useExperienceData(referenceMonth?: YearMonth): ExperienceData {
   return useMemo(() => {
+    const data = loadPortfolioData();
+
     const technologies = buildTechnologyExperience({
-      projects: PROJECTS,
-      technologies: TECHNOLOGIES,
-      referenceMonth,
+      technologies: data.technologies,
+      usage: data.usage,
     });
 
     return {
       technologies,
-      groups: groupTechnologiesByCategory(technologies, TECHNOLOGY_CATEGORIES),
-      summary: buildExperienceSummary(technologies, COMMERCIAL_PROJECTS, referenceMonth),
+      groups: groupTechnologiesByCategory(technologies, data.technologyCategories),
+      summary: buildExperienceSummary({
+        technologies,
+        jobs: data.jobs,
+        projects: data.commercialProjects,
+        usage: data.usage,
+        asOf: referenceMonth ?? data.asOf,
+      }),
     };
   }, [referenceMonth]);
 }

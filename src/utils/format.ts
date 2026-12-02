@@ -1,5 +1,6 @@
-import type { ExperienceLevel, Period, PeriodPrecision, YearMonth } from '@/types';
+import type { ExperienceLevel, Period, PeriodPrecision, ProjectMetric, YearMonth } from '@/types';
 
+import { LEVEL_THRESHOLDS } from './experience';
 import { formatYearMonth } from './year-month';
 
 const LEVEL_LABELS: Record<ExperienceLevel, string> = {
@@ -10,12 +11,20 @@ const LEVEL_LABELS: Record<ExperienceLevel, string> = {
   declared: 'Declared',
 };
 
+function describeThreshold(threshold: { readonly months: number; readonly roles: number }) {
+  return `${threshold.months} declared months or more as the main tool, across ${threshold.roles} roles or more.`;
+}
+
+/**
+ * Derived from the thresholds the engine actually applies, so the published
+ * criteria cannot drift from the rule that assigns the level.
+ */
 const LEVEL_DESCRIPTIONS: Record<ExperienceLevel, string> = {
-  core: '36 months or more across 3 projects or more.',
-  advanced: '18 months or more across 2 projects or more.',
-  intermediate: '6 months or more of recorded experience.',
-  foundational: 'Less than 6 months of recorded experience.',
-  declared: 'Listed in my CV, with no dated projects attached.',
+  core: describeThreshold(LEVEL_THRESHOLDS.core),
+  advanced: describeThreshold(LEVEL_THRESHOLDS.advanced),
+  intermediate: `${LEVEL_THRESHOLDS.intermediate.months} declared months or more as the main tool.`,
+  foundational: `Less than ${LEVEL_THRESHOLDS.intermediate.months} declared months as the main tool, or supporting use only.`,
+  declared: 'Listed in my CV, with no commercial use recorded.',
 };
 
 /** Readable duration: "3 years 2 months", "11 months", "1 month". */
@@ -55,10 +64,6 @@ export function formatMonthsCompact(months: number): string {
   return remainder === 0 ? `${years}y` : `${years}y ${remainder}m`;
 }
 
-export function formatYears(months: number): string {
-  return `${(months / 12).toFixed(1)} years`;
-}
-
 export function formatPeriod(period: Period, referenceLabel = 'present'): string {
   const start = formatYearMonth(period.start);
   const end = period.end === 'present' ? referenceLabel : formatYearMonth(period.end);
@@ -94,4 +99,30 @@ export function formatProjectCount(count: number): string {
   }
 
   return `${count} ${count === 1 ? 'project' : 'projects'}`;
+}
+
+/**
+ * Published figure with its floor marker: `5000` with `approximate` reads
+ * `5K+`, which is how the store listings state it. Rounding never happens
+ * here — a number that is not a whole thousand is printed as it is.
+ */
+export function formatApproximateCount(amount: number, approximate = false): string {
+  const suffix = approximate ? '+' : '';
+
+  if (amount >= 1000 && amount % 1000 === 0) {
+    return `${amount / 1000}K${suffix}`;
+  }
+
+  return `${amount}${suffix}`;
+}
+
+/** Display string for a project metric, derived from its structured fields. */
+export function formatMetric(metric: ProjectMetric): string {
+  if (metric.kind === 'text') {
+    return metric.text ?? '';
+  }
+
+  const amount = formatApproximateCount(metric.amount ?? 0, metric.approximate);
+
+  return metric.kind === 'downloads' ? `${amount} downloads` : amount;
 }
