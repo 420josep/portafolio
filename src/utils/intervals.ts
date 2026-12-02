@@ -42,15 +42,6 @@ export function calendarMonths(intervals: readonly MonthInterval[]): number {
   );
 }
 
-/**
- * Sum of every interval's length without merging overlaps. It represents effort
- * accumulated per project and must never be presented as calendar years of
- * experience.
- */
-export function effortMonths(intervals: readonly MonthInterval[]): number {
-  return intervals.reduce((total, interval) => total + (interval.end - interval.start + 1), 0);
-}
-
 export function boundsOf(intervals: readonly MonthInterval[]): MonthInterval | null {
   if (intervals.length === 0) {
     return null;

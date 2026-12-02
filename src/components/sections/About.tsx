@@ -27,9 +27,7 @@ export function About() {
             </div>
           </Reveal>
 
-          <h3 className="eyebrow text-ink-subtle border-line mt-16 border-t pt-8">
-            Focus areas
-          </h3>
+          <h3 className="eyebrow text-ink-subtle border-line mt-16 border-t pt-8">Focus areas</h3>
           <ul className="mt-8 grid gap-10 sm:grid-cols-2">
             {PROFILE.focusAreas.map((area, index) => (
               <Reveal key={area.title} delay={index * 0.06}>

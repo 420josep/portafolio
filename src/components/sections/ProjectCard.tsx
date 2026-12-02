@@ -2,7 +2,7 @@ import { Reveal, Tag } from '@/components/ui';
 import { getTechnologyName } from '@/data';
 import type { Project } from '@/types';
 import { cn } from '@/utils/cn';
-import { formatPeriod } from '@/utils';
+import { formatMetric, formatPeriod } from '@/utils';
 
 import { ProjectVisual } from './ProjectVisual';
 
@@ -21,7 +21,9 @@ export function ProjectCard({ project, index, reversed = false }: ProjectCardPro
           <ProjectVisual project={project} />
         </div>
 
-        <div className={cn('lg:col-span-6', reversed ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7')}>
+        <div
+          className={cn('lg:col-span-6', reversed ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7')}
+        >
           <div className="flex items-baseline gap-4">
             <span className="font-mono text-xs text-clay">
               {String(index + 1).padStart(2, '0')}
@@ -57,7 +59,7 @@ export function ProjectCard({ project, index, reversed = false }: ProjectCardPro
               {project.metrics.map((metric) => (
                 <div key={metric.label}>
                   <dt className="eyebrow text-ink-subtle">{metric.label}</dt>
-                  <dd className="font-display mt-1 text-lg">{metric.value}</dd>
+                  <dd className="font-display mt-1 text-lg">{formatMetric(metric)}</dd>
                 </div>
               ))}
             </dl>

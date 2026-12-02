@@ -17,8 +17,8 @@ export function SpecializationBlock({ technologies }: SpecializationBlockProps) 
         Primary specialisation
       </h2>
       <p className="text-ink-muted mt-4 max-w-2xl text-sm">
-        As stated in my CV. Next to each technology sits the figure measured from projects, so the
-        claim can be checked.
+        As stated in my CV. Next to each technology sits the use declared per role, so the claim can
+        be checked against a figure.
       </p>
 
       <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-6">
@@ -26,8 +26,8 @@ export function SpecializationBlock({ technologies }: SpecializationBlockProps) 
           <li key={technology.id}>
             <p className="font-display text-lg">{technology.name}</p>
             <p className="text-ink-subtle font-mono text-[0.6875rem]">
-              {technology.evidence === 'project'
-                ? formatMonths(technology.calendarMonths)
+              {technology.evidence === 'usage'
+                ? formatMonths(technology.activeMonths)
                 : 'Declared knowledge'}
             </p>
           </li>

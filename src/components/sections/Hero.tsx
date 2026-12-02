@@ -2,9 +2,9 @@ import { motion, useReducedMotion } from 'motion/react';
 
 import { ActionLink } from '@/components/ui';
 import { DURATION, EASE_EDITORIAL } from '@/constants/motion';
-import { COMBINED_DOWNLOADS, PROFILE, WORK_EXPERIENCE } from '@/data';
+import { COMMERCIAL_PROJECTS, JOBS, PROFILE } from '@/data';
 import type { ExperienceSummary } from '@/types';
-import { formatMonths, withBase } from '@/utils';
+import { formatDownloadTotal, formatMonths, withBase } from '@/utils';
 
 interface HeroProps {
   readonly summary: ExperienceSummary;
@@ -21,8 +21,8 @@ export function Hero({ summary }: HeroProps) {
   const stats: readonly Stat[] = [
     { value: formatMonths(summary.totalCalendarMonths), label: 'Recorded experience' },
     { value: String(summary.projectCount), label: 'Documented projects' },
-    { value: String(WORK_EXPERIENCE.length), label: 'Teams and clients' },
-    { value: COMBINED_DOWNLOADS, label: 'Combined app downloads' },
+    { value: String(JOBS.length), label: 'Teams and clients' },
+    { value: formatDownloadTotal(COMMERCIAL_PROJECTS), label: 'Combined app downloads' },
   ];
 
   const headline = PROFILE.name.split(' ');
@@ -81,9 +81,7 @@ export function Hero({ summary }: HeroProps) {
           {stats.map((stat) => (
             <div key={stat.label}>
               <dt className="eyebrow text-ink-subtle">{stat.label}</dt>
-              <dd className="font-display mt-2 text-2xl leading-tight lg:text-3xl">
-                {stat.value}
-              </dd>
+              <dd className="font-display mt-2 text-2xl leading-tight lg:text-3xl">{stat.value}</dd>
             </div>
           ))}
         </dl>

@@ -1,5 +1,5 @@
 import { Reveal, SectionHeading } from '@/components/ui';
-import { WORK_EXPERIENCE } from '@/data';
+import { JOBS } from '@/data';
 import { formatMonths, formatPeriod, monthSpan } from '@/utils';
 
 const VISIBLE_HIGHLIGHTS = 3;
@@ -12,14 +12,10 @@ export function ExperienceTimeline() {
       className="bg-canvas-raised border-line border-y"
     >
       <div className="shell py-section">
-        <SectionHeading
-          index="04 — Career"
-          title="Professional experience"
-          id="experience-title"
-        />
+        <SectionHeading index="04 — Career" title="Professional experience" id="experience-title" />
 
         <ol className="mt-20">
-          {WORK_EXPERIENCE.map((job, index) => {
+          {JOBS.map((job, index) => {
             const months = monthSpan(
               job.period.start,
               job.period.end === 'present' ? job.period.start : job.period.end,
@@ -31,15 +27,13 @@ export function ExperienceTimeline() {
                 <li className="border-line grid gap-6 border-t py-10 lg:grid-cols-12 lg:gap-10">
                   <div className="lg:col-span-3">
                     <p className="eyebrow text-ink-subtle">{formatPeriod(job.period)}</p>
-                    <p className="text-ink-subtle mt-2 font-mono text-xs">
-                      {formatMonths(months)}
-                    </p>
+                    <p className="text-ink-subtle mt-2 font-mono text-xs">{formatMonths(months)}</p>
                   </div>
 
                   <div className="lg:col-span-8 lg:col-start-5">
                     <div className="flex items-baseline gap-4">
                       <span className="font-mono text-xs text-clay">
-                        {String(WORK_EXPERIENCE.length - index).padStart(2, '0')}
+                        {String(JOBS.length - index).padStart(2, '0')}
                       </span>
                       <h3 className="font-display text-2xl leading-tight">{job.company}</h3>
                     </div>
@@ -47,7 +41,10 @@ export function ExperienceTimeline() {
 
                     <ul className="mt-6 space-y-3">
                       {job.highlights.slice(0, VISIBLE_HIGHLIGHTS).map((highlight) => (
-                        <li key={highlight.slice(0, 32)} className="text-ink-muted flex gap-3 text-sm">
+                        <li
+                          key={highlight.slice(0, 32)}
+                          className="text-ink-muted flex gap-3 text-sm"
+                        >
                           <span
                             aria-hidden="true"
                             className="bg-line-strong mt-2.5 h-px w-3 shrink-0"

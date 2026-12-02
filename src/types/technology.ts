@@ -1,114 +1,93 @@
 import type { MonthInterval, PeriodPrecision, YearMonth } from './common';
+import type { MonthsSource, UsageRole } from './experience';
 
-export type TechnologyCategoryId =
-  | 'languages'
-  | 'frontend'
-  | 'frameworks'
-  | 'backend'
-  | 'databases'
-  | 'devops'
-  | 'tools'
-  | 'practices';
-
-export interface TechnologyCategory {
-  readonly id: TechnologyCategoryId;
+/**
+ * Ids are plain strings across the types: this is the shape a service payload
+ * has. Authoring safety comes from the `as const satisfies` declarations in
+ * `src/data/source`, which derive their own literal unions from the data
+ * itself, so no identifier list is ever maintained by hand.
+ */
+export interface TechnologyCategoryRecord {
+  readonly id: string;
   readonly label: string;
   readonly description: string;
   /** Display order on the skills page. */
   readonly order: number;
 }
 
-/**
- * Technology identifiers. Declared explicitly so that projects can only
- * reference technologies that exist, and so that the technology registry is
- * necessarily exhaustive.
- */
-export type TechnologyId =
-  | 'typescript'
-  | 'javascript'
-  | 'php'
-  | 'go'
-  | 'html5'
-  | 'css3'
-  | 'microfrontends'
-  | 'frontend-architecture'
-  | 'react'
-  | 'react-native'
-  | 'expo'
-  | 'nextjs'
-  | 'angular'
-  | 'express'
-  | 'laravel'
-  | 'apollo-server'
-  | 'apollo-client'
-  | 'nodejs'
-  | 'rest-apis'
-  | 'graphql'
-  | 'microservices'
-  | 'oauth'
-  | 'mongodb'
-  | 'mysql'
-  | 'postgresql'
-  | 'redis'
-  | 'rabbitmq'
-  | 'gcp'
-  | 'aws'
-  | 'docker'
-  | 'docker-compose'
-  | 'cicd'
-  | 'git'
-  | 'claude-code'
-  | 'npm'
-  | 'google-play'
-  | 'signnow'
-  | 'scrum'
-  | 'design-systems'
-  | 'ai-assisted-development'
-  | 'cross-platform-mobile'
-  | 'api-integration';
-
-/**
- * `project` means experience backed by dated projects.
- * `declared` means knowledge listed in the CV with no verifiable period.
- */
-export type TechnologyEvidence = 'project' | 'declared';
-
-export interface TechnologyDefinition {
+export interface TechnologyRecord {
+  readonly id: string;
   readonly name: string;
-  readonly category: TechnologyCategoryId;
+  readonly categoryId: string;
   /** Short note shown on the technology detail panel. */
   readonly note?: string;
 }
 
+/** Resolved category, identical in shape to its record. */
+export type TechnologyCategory = TechnologyCategoryRecord;
+
+/** Resolved technology, identical in shape to its record. */
+export type Technology = TechnologyRecord;
+
 /**
- * Level derived purely from data: months of experience and project count. No
- * level is ever assigned subjectively.
+ * `usage` means experience backed by declared months inside a dated role.
+ * `declared` means knowledge listed in the CV with no recorded use.
+ */
+export type TechnologyEvidence = 'usage' | 'declared';
+
+/**
+ * Level derived from the data: declared months of primary use and how many
+ * roles back them. No level is ever assigned subjectively.
  */
 export type ExperienceLevel = 'core' | 'advanced' | 'intermediate' | 'foundational' | 'declared';
 
+/**
+ * One window a technology was in use in, with the months declared inside it.
+ *
+ * The window is the only part with dates behind it. `activeMonths` says how
+ * much of that window was real use, which is why `intensity` exists: a wide
+ * window with few months must not be drawn as continuous work.
+ */
+export interface UsageSpan {
+  readonly interval: MonthInterval;
+  /** Declared months inside this window. Never longer than the window. */
+  readonly activeMonths: number;
+  readonly role: UsageRole;
+  /** `activeMonths` over the window's length, 0 to 1. */
+  readonly intensity: number;
+  readonly monthsSource: MonthsSource;
+}
+
 export interface TechnologyExperience {
-  readonly id: TechnologyId;
+  readonly id: string;
   readonly name: string;
-  readonly category: TechnologyCategoryId;
+  readonly category: string;
   readonly evidence: TechnologyEvidence;
-  /** Unique calendar months: merged intervals, with no double counting. */
-  readonly calendarMonths: number;
-  /** Calendar months where the technology was what the project was built with. */
+  /** The headline magnitude: declared months of real use. */
+  readonly activeMonths: number;
+  /** Declared months where the technology was what the work was built with. */
   readonly primaryMonths: number;
-  /** Calendar months covered only by secondary use. */
+  /** Declared months of secondary use only. */
   readonly supportingMonths: number;
-  /** Sum of months per project. Measures effort, not calendar time. */
-  readonly effortMonths: number;
+  /**
+   * Calendar months between first and last use, gaps excluded. This is a
+   * window, not a magnitude: it is always at least `activeMonths`.
+   */
+  readonly spanMonths: number;
   readonly firstUse: YearMonth | null;
   readonly lastUse: YearMonth | null;
-  /** Merged usage spans, used to draw the timeline with its real gaps. */
-  readonly intervals: readonly MonthInterval[];
+  /** Merged windows, used to draw the timeline with its real gaps. */
+  readonly spans: readonly UsageSpan[];
   readonly projectCount: number;
   readonly projectIds: readonly string[];
   /** Subset of `projectIds` where the use was secondary. */
   readonly supportingProjectIds: readonly string[];
-  /** `approximate` when any attached period is approximate. */
+  /** How many roles declare this technology. Feeds the level. */
+  readonly jobCount: number;
+  /** `approximate` when any attached window is approximate. */
   readonly precision: PeriodPrecision;
+  /** True while any contributing figure is still an estimate. */
+  readonly hasEstimatedMonths: boolean;
   readonly level: ExperienceLevel;
   readonly note?: string;
 }
@@ -116,17 +95,20 @@ export interface TechnologyExperience {
 export interface TechnologyCategoryGroup {
   readonly category: TechnologyCategory;
   readonly technologies: readonly TechnologyExperience[];
-  /** Highest primary month count in the group, used to scale the bars. */
-  readonly maxCalendarMonths: number;
 }
 
 export interface ExperienceSummary {
-  /** Unique calendar months covered by every project. */
+  /** Merged role periods: the one figure that means "time employed". */
   readonly totalCalendarMonths: number;
-  readonly technologiesWithProjects: number;
+  readonly jobCount: number;
+  readonly technologiesWithUsage: number;
   readonly declaredTechnologies: number;
   readonly projectCount: number;
   readonly firstRecordedMonth: YearMonth | null;
   readonly lastRecordedMonth: YearMonth | null;
   readonly hasApproximateData: boolean;
+  /** Usage figures still waiting to be confirmed. */
+  readonly estimatedUsageCount: number;
+  /** Month the data was last confirmed against the CV. */
+  readonly asOf: YearMonth;
 }

@@ -1,27 +1,22 @@
 import { useEffect } from 'react';
 
 import { getSiteUrl } from '@/constants/seo';
-import { PROFILE, TECHNOLOGIES } from '@/data';
-import type { TechnologyId } from '@/types';
+import { PROFILE } from '@/data';
+import type { TechnologyExperience } from '@/types';
+import { getPrimaryTechnologies } from '@/utils';
 
 const SCRIPT_ID = 'person-structured-data';
 
-const KNOWS_ABOUT: readonly TechnologyId[] = [
-  'react',
-  'react-native',
-  'typescript',
-  'nodejs',
-  'angular',
-  'laravel',
-  'docker',
-  'gcp',
-];
+interface StructuredDataProps {
+  /** Derived experience, so `knowsAbout` follows the measured stack. */
+  readonly technologies: readonly TechnologyExperience[];
+}
 
 /**
  * Person schema for search engines. The script node is built with the DOM API
  * instead of dangerouslySetInnerHTML, so no markup is ever injected as HTML.
  */
-export function StructuredData() {
+export function StructuredData({ technologies }: StructuredDataProps) {
   useEffect(() => {
     const origin = getSiteUrl();
     const sameAs = PROFILE.contact
@@ -37,7 +32,7 @@ export function StructuredData() {
       url: origin,
       address: { '@type': 'PostalAddress', addressLocality: PROFILE.location },
       sameAs,
-      knowsAbout: KNOWS_ABOUT.map((id) => TECHNOLOGIES[id].name),
+      knowsAbout: getPrimaryTechnologies(technologies, 8).map((technology) => technology.name),
       alumniOf: PROFILE.education.map((item) => ({
         '@type': 'EducationalOrganization',
         name: item.institution,
@@ -53,7 +48,7 @@ export function StructuredData() {
     return () => {
       script.remove();
     };
-  }, []);
+  }, [technologies]);
 
   return null;
 }

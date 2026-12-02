@@ -1,45 +1,54 @@
 import type {
   ExperienceLevel,
   ExperienceSummary,
+  Job,
   MonthInterval,
+  MonthsSource,
   Period,
   PeriodPrecision,
   Project,
+  ResolvedUsage,
+  Technology,
   TechnologyCategory,
   TechnologyCategoryGroup,
-  TechnologyDefinition,
   TechnologyExperience,
-  TechnologyId,
+  UsageRole,
+  UsageSpan,
   YearMonth,
 } from '@/types';
 
-import { boundsOf, calendarMonths, effortMonths, mergeIntervals } from './intervals';
+import { boundsOf, calendarMonths, mergeIntervals } from './intervals';
 import { currentYearMonth, fromMonthIndex, toMonthIndex } from './year-month';
 
 /**
- * Thresholds for the derived level. They are explicit rules over measured data
- * rather than a subjective judgement, and they are published in the UI so that
- * anyone can check why a technology lands on a given level.
+ * Thresholds for the derived level. They are explicit rules over the declared
+ * data rather than a subjective judgement, and they are published in the UI so
+ * that anyone can check why a technology lands on a given level.
+ *
+ * `roles` counts roles, not projects: three projects at one employer sharing a
+ * single declared figure are one piece of evidence, not three.
  */
 export const LEVEL_THRESHOLDS = {
-  core: { months: 36, projects: 3 },
-  advanced: { months: 18, projects: 2 },
-  intermediate: { months: 6, projects: 1 },
+  core: { months: 36, roles: 3 },
+  advanced: { months: 18, roles: 2 },
+  intermediate: { months: 6, roles: 1 },
 } as const;
 
-export function deriveLevel(months: number, projectCount: number): ExperienceLevel {
-  if (projectCount === 0) {
+/**
+ * The level describes depth as the main tool, so it is fed by primary months
+ * and primary roles only. `declared` means no recorded use at all; supporting
+ * use alone never reaches past the first level.
+ */
+export function deriveLevel(months: number, roleCount: number): ExperienceLevel {
+  if (roleCount === 0) {
     return 'declared';
   }
 
-  if (months >= LEVEL_THRESHOLDS.core.months && projectCount >= LEVEL_THRESHOLDS.core.projects) {
+  if (months >= LEVEL_THRESHOLDS.core.months && roleCount >= LEVEL_THRESHOLDS.core.roles) {
     return 'core';
   }
 
-  if (
-    months >= LEVEL_THRESHOLDS.advanced.months &&
-    projectCount >= LEVEL_THRESHOLDS.advanced.projects
-  ) {
+  if (months >= LEVEL_THRESHOLDS.advanced.months && roleCount >= LEVEL_THRESHOLDS.advanced.roles) {
     return 'advanced';
   }
 
@@ -65,145 +74,167 @@ export function resolvePeriod(period: Period, referenceMonth: YearMonth): MonthI
 }
 
 export interface TechnologyExperienceInput {
-  readonly projects: readonly Project[];
-  readonly technologies: Readonly<Record<TechnologyId, TechnologyDefinition>>;
-  /** Month that open-ended periods resolve against. Defaults to today. */
-  readonly referenceMonth?: YearMonth;
+  readonly technologies: readonly Technology[];
+  readonly usage: readonly ResolvedUsage[];
 }
 
-interface TechnologyUsage {
-  intervals: MonthInterval[];
-  primaryIntervals: MonthInterval[];
-  projectIds: string[];
-  supportingProjectIds: string[];
-  precision: PeriodPrecision;
+function lengthOf(interval: MonthInterval): number {
+  return interval.end - interval.start + 1;
+}
+
+function overlaps(a: MonthInterval, b: MonthInterval): boolean {
+  return a.start <= b.end && b.start <= a.end;
+}
+
+function sumMonths(records: readonly ResolvedUsage[]): number {
+  return records.reduce((total, record) => total + record.months, 0);
 }
 
 /**
- * Computes per-technology experience from the project catalog.
+ * Declared months, never allowed past the calendar.
+ *
+ * Months are self-reported, so overlapping roles could add up past the time
+ * that actually existed; the window is the ceiling. Exceeding it is a data
+ * error rather than something to paper over: the validator reports it, and
+ * this only keeps the UI from printing an impossible figure.
+ */
+function boundedMonths(records: readonly ResolvedUsage[]): number {
+  return Math.min(sumMonths(records), calendarMonths(records.map((record) => record.window)));
+}
+
+/**
+ * One span per merged window, carrying the months declared inside it.
+ *
+ * Declared months say how much, not when, so a span is never narrowed into a
+ * shorter bar: the window keeps its real dates and `intensity` records how
+ * much of it was actual use. Narrowing it would invent dates.
+ */
+function buildSpans(records: readonly ResolvedUsage[]): readonly UsageSpan[] {
+  return mergeIntervals(records.map((record) => record.window)).map((interval): UsageSpan => {
+    const inside = records.filter((record) => overlaps(record.window, interval));
+    const length = lengthOf(interval);
+    const activeMonths = Math.min(sumMonths(inside), length);
+    const role: UsageRole = inside.some((record) => record.role === 'primary')
+      ? 'primary'
+      : 'supporting';
+    const monthsSource: MonthsSource = inside.some((record) => record.monthsSource === 'estimated')
+      ? 'estimated'
+      : 'declared';
+
+    return {
+      interval,
+      activeMonths,
+      role,
+      intensity: length === 0 ? 0 : activeMonths / length,
+      monthsSource,
+    };
+  });
+}
+
+/**
+ * Computes per-technology experience from the declared usage records.
  *
  * Rules applied:
- * 1. Calendar months come from merged intervals: a month where two projects
- *    overlap counts once.
- * 2. Effort accumulated per project is computed separately (`effortMonths`) and
- *    is never presented as years of experience.
- * 3. A technology with no dated projects stays as declared knowledge, with zero
+ * 1. The magnitude is the months declared, not the length of the roles. Two
+ *    years at an employer never implies two years of every tool on its stack.
+ * 2. The window comes from dates and is reported separately, so a technology
+ *    touched occasionally over a decade shows a wide span and few months.
+ * 3. Declared months can never exceed their window: overlapping roles cannot
+ *    add up past the calendar.
+ * 4. Primary use — what the work was built with — is measured apart from
+ *    supporting use, so an occasional tool never outranks a daily one.
+ * 5. A technology with no declared usage stays declared knowledge, with zero
  *    months, instead of receiving an estimate.
- * 4. If any attached period is approximate, the result is flagged approximate.
- * 5. Primary use (what a project was built with) is measured apart from
- *    supporting use (a specific fix or a maintained module), so a technology
- *    touched occasionally over many years does not outrank a daily one.
  */
 export function buildTechnologyExperience(
   input: TechnologyExperienceInput,
 ): readonly TechnologyExperience[] {
-  const referenceMonth = input.referenceMonth ?? currentYearMonth();
-  const usageByTechnology = new Map<TechnologyId, TechnologyUsage>();
+  const byTechnology = new Map<string, ResolvedUsage[]>();
 
-  for (const project of input.projects) {
-    const interval = resolvePeriod(project.period, referenceMonth);
+  for (const record of input.usage) {
+    const records = byTechnology.get(record.technologyId) ?? [];
 
-    const entries: readonly (readonly [TechnologyId, boolean])[] = [
-      ...project.technologies.map((id) => [id, true] as const),
-      ...(project.supportingTechnologies ?? []).map((id) => [id, false] as const),
-    ];
-
-    for (const [technologyId, isPrimary] of entries) {
-      if (!(technologyId in input.technologies)) {
-        throw new Error(
-          `Project "${project.id}" references an unknown technology: "${technologyId}".`,
-        );
-      }
-
-      const usage = usageByTechnology.get(technologyId) ?? {
-        intervals: [],
-        primaryIntervals: [],
-        projectIds: [],
-        supportingProjectIds: [],
-        precision: 'exact',
-      };
-
-      usage.intervals.push(interval);
-
-      if (isPrimary) {
-        usage.primaryIntervals.push(interval);
-      }
-
-      if (!usage.projectIds.includes(project.id)) {
-        usage.projectIds.push(project.id);
-      }
-
-      if (!isPrimary && !project.technologies.includes(technologyId)) {
-        usage.supportingProjectIds.push(project.id);
-      }
-
-      if (project.period.precision === 'approximate') {
-        usage.precision = 'approximate';
-      }
-
-      usageByTechnology.set(technologyId, usage);
-    }
+    records.push(record);
+    byTechnology.set(record.technologyId, records);
   }
 
-  const entries = Object.entries(input.technologies) as [TechnologyId, TechnologyDefinition][];
+  return input.technologies
+    .map((technology): TechnologyExperience => {
+      const records = byTechnology.get(technology.id) ?? [];
 
-  return entries
-    .map(([id, definition]): TechnologyExperience => {
-      const usage = usageByTechnology.get(id);
-
-      if (!usage) {
+      if (records.length === 0) {
         return {
-          id,
-          name: definition.name,
-          category: definition.category,
+          id: technology.id,
+          name: technology.name,
+          category: technology.categoryId,
           evidence: 'declared',
-          calendarMonths: 0,
+          activeMonths: 0,
           primaryMonths: 0,
           supportingMonths: 0,
-          effortMonths: 0,
+          spanMonths: 0,
           firstUse: null,
           lastUse: null,
-          intervals: [],
+          spans: [],
           projectCount: 0,
           projectIds: [],
           supportingProjectIds: [],
+          jobCount: 0,
           precision: 'exact',
+          hasEstimatedMonths: false,
           level: 'declared',
-          note: definition.note,
+          note: technology.note,
         };
       }
 
-      const merged = mergeIntervals(usage.intervals);
-      const bounds = boundsOf(merged);
-      const months = calendarMonths(merged);
-      const primaryMonths = calendarMonths(usage.primaryIntervals);
-      const primaryProjectCount = usage.projectIds.length - usage.supportingProjectIds.length;
+      const windows = records.map((record) => record.window);
+      const bounds = boundsOf(windows);
+      const spanMonths = calendarMonths(windows);
+
+      const primaryRecords = records.filter((record) => record.role === 'primary');
+      const supportingRecords = records.filter((record) => record.role === 'supporting');
+
+      const primaryMonths = boundedMonths(primaryRecords);
+      // Supporting use takes only the calendar primary use has left.
+      const supportingMonths = Math.min(
+        boundedMonths(supportingRecords),
+        Math.max(0, spanMonths - primaryMonths),
+      );
+
+      const projectIds = [...new Set(records.flatMap((record) => record.projectIds))];
+      const primaryProjectIds = new Set(primaryRecords.flatMap((record) => record.projectIds));
 
       return {
-        id,
-        name: definition.name,
-        category: definition.category,
-        evidence: 'project',
-        calendarMonths: months,
+        id: technology.id,
+        name: technology.name,
+        category: technology.categoryId,
+        evidence: 'usage',
+        activeMonths: primaryMonths + supportingMonths,
         primaryMonths,
-        supportingMonths: months - primaryMonths,
-        effortMonths: effortMonths(usage.intervals),
+        supportingMonths,
+        spanMonths,
         firstUse: bounds ? fromMonthIndex(bounds.start) : null,
         lastUse: bounds ? fromMonthIndex(bounds.end) : null,
-        intervals: merged,
-        projectCount: usage.projectIds.length,
-        projectIds: usage.projectIds,
-        supportingProjectIds: usage.supportingProjectIds,
-        precision: usage.precision,
-        level: deriveLevel(primaryMonths, primaryProjectCount),
-        note: definition.note,
+        spans: buildSpans(records),
+        projectCount: projectIds.length,
+        projectIds,
+        supportingProjectIds: projectIds.filter((id) => !primaryProjectIds.has(id)),
+        jobCount: new Set(records.map((record) => record.jobId)).size,
+        precision: records.some((record) => record.precision === 'approximate')
+          ? 'approximate'
+          : 'exact',
+        hasEstimatedMonths: records.some((record) => record.monthsSource === 'estimated'),
+        level:
+          primaryRecords.length === 0
+            ? 'foundational'
+            : deriveLevel(primaryMonths, primaryRecords.length),
+        note: technology.note,
       };
     })
     .sort(
       (a, b) =>
+        b.activeMonths - a.activeMonths ||
         b.primaryMonths - a.primaryMonths ||
-        b.calendarMonths - a.calendarMonths ||
-        b.projectCount - a.projectCount ||
+        b.spanMonths - a.spanMonths ||
         a.name.localeCompare(b.name, 'en'),
     );
 }
@@ -214,47 +245,83 @@ export function groupTechnologiesByCategory(
 ): readonly TechnologyCategoryGroup[] {
   return [...categories]
     .sort((a, b) => a.order - b.order)
-    .map((category): TechnologyCategoryGroup => {
-      const items = technologies.filter((technology) => technology.category === category.id);
-
-      return {
-        category,
-        technologies: items,
-        maxCalendarMonths: items.reduce(
-          (max, technology) => Math.max(max, technology.primaryMonths),
-          0,
-        ),
-      };
-    })
+    .map((category): TechnologyCategoryGroup => ({
+      category,
+      technologies: technologies.filter((technology) => technology.category === category.id),
+    }))
     .filter((group) => group.technologies.length > 0);
 }
 
-export function buildExperienceSummary(
-  technologies: readonly TechnologyExperience[],
-  projects: readonly Project[],
-  referenceMonth: YearMonth = currentYearMonth(),
-): ExperienceSummary {
-  const intervals = projects.map((project) => resolvePeriod(project.period, referenceMonth));
+export interface ExperienceSummaryInput {
+  readonly technologies: readonly TechnologyExperience[];
+  readonly jobs: readonly Job[];
+  readonly projects: readonly Project[];
+  readonly usage: readonly ResolvedUsage[];
+  readonly asOf: YearMonth;
+}
+
+export function buildExperienceSummary(input: ExperienceSummaryInput): ExperienceSummary {
+  const { technologies, jobs, projects, usage, asOf } = input;
+  /*
+   * Time employed comes from the roles, merged. It is the only figure that
+   * means that, and per-technology months must never be added up to produce
+   * it: several tools share the same months by definition.
+   */
+  const intervals = jobs.map((job) => resolvePeriod(job.period, asOf));
   const bounds = boundsOf(mergeIntervals(intervals));
+  const precisions: readonly PeriodPrecision[] = [
+    ...jobs.map((job) => job.period.precision),
+    ...projects.map((project) => project.period.precision),
+  ];
 
   return {
     totalCalendarMonths: calendarMonths(intervals),
-    technologiesWithProjects: technologies.filter(
-      (technology) => technology.evidence === 'project',
-    ).length,
+    jobCount: jobs.length,
+    technologiesWithUsage: technologies.filter((technology) => technology.evidence === 'usage')
+      .length,
     declaredTechnologies: technologies.filter((technology) => technology.evidence === 'declared')
       .length,
     projectCount: projects.length,
     firstRecordedMonth: bounds ? fromMonthIndex(bounds.start) : null,
     lastRecordedMonth: bounds ? fromMonthIndex(bounds.end) : null,
-    hasApproximateData: projects.some((project) => project.period.precision === 'approximate'),
+    hasApproximateData: precisions.includes('approximate'),
+    estimatedUsageCount: usage.filter((record) => record.monthsSource === 'estimated').length,
+    asOf,
   };
 }
 
-/** Technologies backed by project experience, highest first. */
+/** Technologies backed by declared usage, highest first. */
 export function getPrimaryTechnologies(
   technologies: readonly TechnologyExperience[],
   limit: number,
 ): readonly TechnologyExperience[] {
-  return technologies.filter((technology) => technology.evidence === 'project').slice(0, limit);
+  return technologies.filter((technology) => technology.evidence === 'usage').slice(0, limit);
+}
+
+/** Reference month for open-ended periods when the payload states none. */
+export function defaultReferenceMonth(): YearMonth {
+  return currentYearMonth();
+}
+
+/**
+ * Orders technologies by how recently they were used, then by how much.
+ *
+ * Recency is quantised to the year on purpose. Sorting by the exact month puts
+ * two months of Vite above five years of React Native, which tells the reader
+ * nothing; grouping by the year of last use keeps the main tools at the top
+ * while a database untouched since 2021 sinks to where it belongs.
+ */
+export function sortTechnologiesByRecency(
+  technologies: readonly TechnologyExperience[],
+): readonly TechnologyExperience[] {
+  const yearOf = (technology: TechnologyExperience): number =>
+    technology.lastUse === null ? 0 : Number(technology.lastUse.slice(0, 4));
+
+  return [...technologies].sort(
+    (a, b) =>
+      yearOf(b) - yearOf(a) ||
+      b.activeMonths - a.activeMonths ||
+      b.spanMonths - a.spanMonths ||
+      a.name.localeCompare(b.name, 'en'),
+  );
 }

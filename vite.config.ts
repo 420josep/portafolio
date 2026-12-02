@@ -21,9 +21,25 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    /*
+     * The default `threads` pool cannot run a test in this environment: even an
+     * empty suite dies with "Cannot read properties of undefined (reading
+     * 'config')". `vmThreads` keeps per-file isolation and creates the jsdom
+     * environment once per worker, which the page tests need anyway.
+     */
+    pool: 'vmThreads',
     coverage: {
       provider: 'v8',
-      include: ['src/utils/**/*.ts', 'src/components/**/*.tsx'],
+      /*
+       * The tests drive the real pages, so they exercise the data layer and the
+       * experience engine through them. Coverage covers what they reach.
+       */
+      include: [
+        'src/data/**/*.ts',
+        'src/utils/**/*.ts',
+        'src/components/**/*.tsx',
+        'src/pages/**/*.tsx',
+      ],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**'],
     },
   },
